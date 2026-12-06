@@ -37,8 +37,16 @@ The demos and tests require no installed packages. The recorded Review 3 develop
 | [#17](https://github.com/cocv22/is117_group_business/pull/17) | Aswath cross-examined the Version A design, including availability, transfer rules and the planned save flow. |
 | [#19](https://github.com/cocv22/is117_group_business/pull/19) | Codex prepared the guided board and shared save/reload at Cesar’s request. |
 | [#20](https://github.com/cocv22/is117_group_business/pull/20) | Cesar and Codex prepared the homepage links and Build A/B project record. |
+| [#24](https://github.com/cocv22/is117_group_business/pull/24) | Difficulty ratings added to Version A.
+| [#25](https://github.com/cocv22/is117_group_business/pull/25) | Slider usability improvement in both versions, based on outside-team feedback, followed by a successful reviewer retest. |
 
-Teammate runtime cross-checks, uncoached outside-team observations, measured completion times, the feedback decision and retry, and the provisional launch choice are pending. Record the outside-team results in [feedback issue #18](https://github.com/cocv22/is117_group_business/issues/18).
+### Review 3 launch decision and outside-team feedback — December 6, 2026
+
+**Version A is the selected launch version.** Both versions completed the uncoached outside-team save/reload task, but the reviewer preferred A because it adds task difficulty ratings to the comparison of assigned hours and availability. Both remain working published alternatives; Version B offers guided suggestions and explicit approval, while Version A gives direct control.
+
+The outside reviewer found manual hour entry tedious. **Decision: fix.** [Merged PR #25](https://github.com/cocv22/is117_group_business/pull/25) adds capacity-aware hour sliders to both versions and a difficulty slider to Version A. The same reviewer retested the new hour selection and reported that it was easier. The full observation and resolution are in [closed feedback issue #18](https://github.com/cocv22/is117_group_business/issues/18).
+
+Cesar reported live Version A checks for reassignment, task editing and restrictions, persistence, validation, overload handling, slider recalculation, and 375px layout. A teammate reported that Version B's checking process worked, but individual hands-on results and any independent change remain to be documented in [issue #22](https://github.com/cocv22/is117_group_business/issues/22). Codex development and scripted checks are recorded separately from the human observations. The participant's browser/device, version order, and completion times were not captured; no timing claim is made. See the [updated Build A/B project record](https://cocv22.github.io/is117_group_business/build.html#build) for the evidence table.
 
 ## Review 2 archive — December 6, 2026
 
