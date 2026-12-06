@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FairLoad Version B: review a suggested reassignment on a fictional workload board.">
+  <title>FairLoad — Version B Guided Workload Board</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="version-a.css">
+  <script src="fairload-core.js" defer></script>
+  <script src="fairload-storage.js" defer></script>
+  <script src="version-b.js" defer></script>
+  <script src="version-a.js" defer></script>
+</head>
+<body data-demo-version="B">
+  <a class="skip-link" href="#main">Skip to the workload board</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="index.html" aria-label="FairLoad homepage"><span class="mark" aria-hidden="true">≍</span><span>Fair<span class="brand-accent">Load</span></span></a>
+      <nav aria-label="Navigation"><a href="index.html">Concept</a><a href="research.html">Research</a><a href="plan.html#plan">Plan</a><a href="version-a.html">Version A</a><a href="version-b.html" aria-current="page">Version B</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="board-hero">
+      <div class="shell board-hero-inner">
+        <div>
+          <p class="eyebrow">FairLoad · Version B demo</p>
+          <h1>Review a suggested reassignment.</h1>
+          <p>See the current workload, then request a suggested transfer. Review the proposed hours, edit or reject the move, or approve the new assignment.</p>
+        </div>
+        <div class="board-scope">
+          <strong>Guided workload board</strong>
+          <p>Use fictional classroom data. Save Plan keeps this demo in the current browser. No teammate is notified.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell board-layout">
+      <section class="board-section" aria-labelledby="summary-title">
+        <div class="board-section-head">
+          <div>
+            <p class="eyebrow">Step 1 · Current workload</p>
+            <h2 id="summary-title">Hours and availability</h2>
+            <p>Fairness depends on time available, not everyone having the same number of assigned hours.</p>
+          </div>
+          <button type="button" id="reset-demo" class="board-secondary" aria-describedby="reset-note">Reset example</button>
+        </div>
+        <div id="workload-summary" class="board-summary" aria-label="Workload by member"></div>
+        <p class="board-hint">Percentage = unfinished task hours ÷ available hours. More than 100% means more work is assigned than that person has time for.</p>
+        <p class="board-hint" id="reset-note">Reset clears this version’s saved plan and restores the starter example.</p>
+      </section>
+
+      <section class="board-section board-guidance" aria-labelledby="guidance-title">
+        <div class="board-section-head">
+          <div>
+            <h2 id="guidance-title">Review a proposed move</h2>
+            <p>FairLoad suggests an eligible move that brings two members’ utilization closer without overloading the recipient. You approve the change.</p>
+          </div>
+          <button type="button" id="suggest-move" class="board-primary">Suggest One Move</button>
+        </div>
+        <p class="board-status" id="suggestion-status" role="status">Select Suggest One Move to review a proposed transfer.</p>
+        <div id="move-review" hidden>
+          <div class="board-field">
+            <label for="move-options">Edit proposed move</label>
+            <select id="move-options"></select>
+          </div>
+          <div class="guidance-actions">
+            <button type="button" id="approve-move" class="board-primary">Approve move</button>
+            <button type="button" id="reject-move" class="board-secondary">Reject move</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="board-section" aria-labelledby="tasks-title">
+        <div class="board-section-head">
+          <div>
+            <p class="eyebrow">Step 2 · Edit the work</p>
+            <h2 id="tasks-title">Tasks and assignments</h2>
+            <p>Approve a proposed move to change the owner of an <strong>unfinished, transferable</strong> task. Mark completed work to remove it from the remaining workload totals.</p>
+          </div>
+        </div>
+        <div id="task-list" class="board-tasks"></div>
+      </section>
+
+      <section class="board-section" aria-labelledby="add-title">
+        <div class="board-section-head">
+          <div>
+            <p class="eyebrow">Step 3 · Add work</p>
+            <h2 id="add-title">Add a sample task</h2>
+            <p>Use fictional task names only. No personal profiles or due dates are collected.</p>
+          </div>
+        </div>
+        <form id="add-task-form" class="board-form">
+          <div class="board-field">
+            <label for="new-task-title">Task description</label>
+            <input id="new-task-title" type="text" name="title" maxlength="100" placeholder="e.g., Check the page layout" required>
+          </div>
+          <div class="board-field">
+            <label for="new-task-hours">Estimated hours</label>
+            <input id="new-task-hours" type="number" name="hours" min="0.01" step="0.01" max="1000" placeholder="e.g., 2" required>
+          </div>
+          <div class="board-field">
+            <label for="new-task-owner">Assigned member</label>
+            <select id="new-task-owner" name="owner" required></select>
+          </div>
+          <div class="board-field board-field-checkbox">
+            <label for="new-task-transferable"><input id="new-task-transferable" type="checkbox" name="transferable" checked> Can be reassigned</label>
+          </div>
+          <button class="board-primary" type="submit">Add task</button>
+        </form>
+      </section>
+
+      <section class="board-finish" aria-labelledby="finish-title">
+        <div>
+          <p class="eyebrow">Next step · Save a reviewed plan</p>
+          <h2 id="finish-title">A plan the team can review</h2>
+          <p>Review the assignments and totals above, then save this fictional plan in your browser.</p>
+          <p class="board-save-status" id="plan-status" role="status">Select Save Plan to keep your demo changes after reload.</p>
+        </div>
+        <button type="button" id="save-plan" class="board-primary">Save Plan</button>
+      </section>
+
+      <p class="board-status" id="action-status" role="status" aria-live="polite">Ready to edit the fictional workload.</p>
+      <p class="board-footnote">FairLoad does not grade teammates, assign due dates, or automatically move work. Changes in this demonstration do not notify anyone.</p>
+    </div>
+  </main>
+  <footer class="footer"><div class="shell footer-row"><span>FairLoad · Version B</span><span>Fictional classroom demo</span></div></footer>
+</body>
+</html>
