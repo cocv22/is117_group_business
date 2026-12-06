@@ -37,7 +37,7 @@ The demos and tests require no installed packages. The recorded Review 3 develop
 | [#17](https://github.com/cocv22/is117_group_business/pull/17) | Aswath cross-examined the Version A design, including availability, transfer rules and the planned save flow. |
 | [#19](https://github.com/cocv22/is117_group_business/pull/19) | Codex prepared the guided board and shared save/reload at Cesar’s request. |
 | [#20](https://github.com/cocv22/is117_group_business/pull/20) | Cesar and Codex prepared the homepage links and Build A/B project record. |
-| [#24](https://github.com/cocv22/is117_group_business/pull/24) | Difficulty ratings added to Version A.
+| [#24](https://github.com/cocv22/is117_group_business/pull/24) | Difficulty ratings added to Version A. |
 | [#25](https://github.com/cocv22/is117_group_business/pull/25) | Slider usability improvement in both versions, based on outside-team feedback, followed by a successful reviewer retest. |
 
 ### Review 3 launch decision and outside-team feedback — December 6, 2026
