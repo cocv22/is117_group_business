@@ -3,10 +3,27 @@
 **Working direction (proposed December 6, 2026):** FairLoad is a student-team workload-balancing service. It aims to help groups see uneven task assignments and suggest manageable, team-approved redistribution of unfinished work.
 
 - **Published concept page:** https://cocv22.github.io/is117_group_business/
+- **New FairLoad research record:** https://cocv22.github.io/is117_group_business/research.html (original vendor sources checked December 6, 2026; publication pending merge)
 - **Shared repository:** https://github.com/cocv22/is117_group_business
-- **Status:** Concept / documentation only. There is **no working balancing model, customer research for FairLoad, saved-plan workflow, A/B implementation, or FairLoad user test** yet. The team has not approved or tested the pivot together.
+- **Status:** Concept / documentation only. A **source-based FairLoad research comparison is now documented**, but there is no working balancing model, student customer interview, saved-plan workflow, A/B implementation, or FairLoad user test. The team has not approved or tested the pivot together.
 - **Suggested scope:** Team members and available hours → unfinished tasks and estimated effort → workload visualization → rule-based redistribution suggestion → human review → saved demo plan and reload check.
 - **Principle:** Consider availability, task complexity, skills, and transferability. Do not label a teammate “incompetent,” infer motive from workload, or automatically reassign completed tasks.
+
+## New FairLoad research — December 6, 2026
+
+[Read the shared research record](research.html). Original vendor help pages were inspected for three direct/adjacent workload references:
+
+1. **[Asana Workload](https://help.asana.com/s/article/reporting-with-workload?language=en_US)** — shows team capacity, effort measured by task counts or hours, and reassignment opportunities. **Design implication:** estimate effort in hours instead of only counting tasks.
+2. **[ClickUp Workload](https://help.clickup.com/hc/en-us/articles/6310449699735-Use-Workload-view)** and [capacity guidance](https://help.clickup.com/hc/en-us/articles/30799838221335-Measure-availability-or-capacity-in-Workload-view) — considers time estimates, member schedules, and capacity. **Design implication:** show assigned/available hours separately for each member.
+3. **[monday.com Workload Widget](https://support.monday.com/hc/en-us/articles/360010699760-The-Workload-Widget)** and [resource management](https://support.monday.com/hc/en-us/articles/360010166559-Resource-management-with-Workload) — shows effort, capacity and task reallocation options. **Design implication:** make the transfer proposal reviewable, editable and optional.
+
+**Source check date:** December 6, 2026. All three are published vendor descriptions, not original FairLoad customer interviews or hands-on testing of paid features. They do not establish student demand or guarantee FairLoad effectiveness.
+
+**Two persona hypotheses:** (1) a student who feels overloaded by unfinished project tasks; (2) a student coordinating assignments and availability. Neither has been validated.
+
+**Two positions:** A, a transparent manual task board; B, a guided suggestion with a full task list and approval control. **Provisional choice:** B, while preserving the transparency and editability of A. Actual team approval and peer checks are pending.
+
+**Traceable research-to-check examples:** Asana → estimated-hours field → 4h+1h+1h totals 6h; ClickUp → individual capacity → 4h/4h is 100% while 4h/8h is 50%; monday.com → approve/reject reassignment → rejection changes nothing, approval persists after reload. These are **planned checks, not executed results**.
 
 ## Example — hypothetical, not actual contribution data
 
@@ -18,6 +35,8 @@ If two members have equal availability and one has eight estimated hours of unfi
 - **B — Guided rebalance:** users can review, edit, or reject a rule-based suggestion.
 
 Both versions should support the same complete task and save the team-approved plan in browser storage so a reviewer can find it after reloading. No real payment or AI model training is required.
+
+**FairLoad review request:** [Issue #7](https://github.com/cocv22/is117_group_business/issues/7) asks a peer to trace an original source to a feature and planned check. Feedback, a decision, implementation and reviewer retry are pending.
 
 ## Team contribution status
 
@@ -36,12 +55,12 @@ The group originally documented a motivational white T-shirt concept called **Ne
 - [Asu245's earlier feedback #3](https://github.com/cocv22/is117_group_business/issues/3)
 - [Asu245's earlier feedback #4](https://github.com/cocv22/is117_group_business/issues/4)
 
-The three apparel sources researched for that earlier concept **do not constitute FairLoad-specific competitor research**. FairLoad still needs its own research, positions, and persona hypotheses documented before that checkpoint can be considered fulfilled for the new direction.
+The three apparel sources researched for that earlier concept **do not constitute FairLoad-specific competitor research**. FairLoad now has its own source-based research, positions, and persona hypotheses in [research.html](research.html); team review and actual user verification remain pending.
 
 ## Next project steps
 
 1. Agree on FairLoad's customer problem, audience and one customer workflow with the teammate.
-2. Research three relevant/adjacent sources; separately label observations, assumptions, design decisions and planned checks.
+2. Review and verify the new FairLoad source comparison with the teammate; record feedback and decisions.
 3. Write 3–5 user stories and measurable acceptance checks; assign comparable design, code and review responsibilities.
 4. Build two working versions on GitHub Pages, demonstrate the same workflow, save/reload test where applicable, and record actual results.
 5. Ask an outside-team peer to try the selected version, fix a meaningful problem and document the retest. Cross-review teammate work too.

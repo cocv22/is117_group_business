@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="FairLoad group business research: three original workload-management sources, audience hypotheses, alternatives and planned acceptance checks.">
+  <meta name="theme-color" content="#102e37">
+  <title>FairLoad — Research and Evidence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">≍</span><span>Fair<span class="brand-accent">Load</span></span></a>
+      <nav aria-label="Research navigation"><a href="index.html">Concept</a><a href="#references">References</a><a href="#audience">Audience</a><a href="#decision">Decision</a><a href="#review">Review</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="research-hero">
+      <div class="shell">
+        <p class="eyebrow">IS117 · Group Business · Research checkpoint</p>
+        <h1>FairLoad: research &amp; evidence</h1>
+        <p class="research-lead">How can a small student project team <strong>recognize an uneven distribution of unfinished work</strong> and agree on a fairer assignment without blaming teammates or ignoring availability?</p>
+        <p class="research-status"><strong>Record status:</strong> New FairLoad research prepared December 6, 2026. Original-source observations were checked against providers' published help pages. The proposed audience, design decisions and checks are hypotheses; teammate approval, customer interviews and hands-on user testing are <strong>pending</strong>.</p>
+        <div class="actions"><a class="button button-primary" href="#references">View source comparison</a><a class="button button-outline" href="index.html">Back to concept</a></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="question">
+      <div class="section-heading"><p class="eyebrow">01 / Customer problem</p><h2>One need, one complete workflow.</h2></div>
+      <div class="two-col">
+        <div><p class="intro">A student team may have the right number of assigned tasks but the wrong distribution of estimated effort. FairLoad would help members see the difference and review an adjustment.</p></div>
+        <div class="soft-panel"><h3>Proposed customer workflow</h3><ol class="compact-list"><li>Enter members and available hours.</li><li>List unfinished tasks, owners, estimated hours and transferability.</li><li>Review workloads and a proposed reassignment.</li><li>Approve or edit the plan, save it, and find it again after a reload.</li></ol><p class="small-note">No real accounts, payments, ML model, or performance ratings are required for this prototype.</p></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="references">
+      <div class="section-heading"><p class="eyebrow">02 / Original-source comparison</p><h2>Three existing workload tools.</h2><p>Original vendor help pages checked on <strong>December 6, 2026</strong>. These are relevant professional project-management references, not student survey responses or hands-on tests of paid features.</p></div>
+      <div class="research-grid">
+        <article class="research-source">
+          <span class="source-kind">Direct workload reference</span>
+          <h3>Asana — Workload</h3>
+          <p><strong>Original source:</strong> <a href="https://help.asana.com/s/article/reporting-with-workload?language=en_US">Asana Help Center · Reporting with workload</a> (checked December 6, 2026).</p>
+          <p><strong>Observed:</strong> Asana describes a centralized view of team capacity and says the effort field can represent task counts or hours required. It also describes setting maximum individual capacity and reassigning work to address bottlenecks.</p>
+          <p><strong>Interpretation:</strong> Counting assignments alone may obscure the work needed to finish them. This is our interpretation, not a measured result about students.</p>
+          <p><strong>Design implication:</strong> Require an editable <em>estimated hours</em> value for each unfinished task, show team totals, and allow a user to inspect the underlying tasks.</p>
+          <p><strong>Planned check:</strong> Enter a 4-hour task and two 1-hour tasks; the system should display 6 estimated hours, not just three equally weighted tasks.</p>
+          <p class="source-limit"><strong>Limit:</strong> Asana's professional workload feature does not validate demand for a separate student-focused service.</p>
+        </article>
+        <article class="research-source">
+          <span class="source-kind">Direct workload reference</span>
+          <h3>ClickUp — Workload View</h3>
+          <p><strong>Original sources:</strong> <a href="https://help.clickup.com/hc/en-us/articles/6310449699735-Use-Workload-view">ClickUp Help · Use Workload view</a> and <a href="https://help.clickup.com/hc/en-us/articles/30799838221335-Measure-availability-or-capacity-in-Workload-view">Measure availability or capacity</a> (checked December 6, 2026).</p>
+          <p><strong>Observed:</strong> ClickUp describes workload views based on time estimates and capacity, including each member's work schedule and availability. People can have different capacity limits.</p>
+          <p><strong>Interpretation:</strong> Identical assigned hours do not necessarily create equally manageable work when available time differs.</p>
+          <p><strong>Design implication:</strong> Record each team member's available hours and show assigned work <em>relative to available capacity</em>, not only raw hours.</p>
+          <p><strong>Planned check:</strong> If two students each have four estimated work hours but one has 4 hours available and the other has 8, display 100% versus 50% utilization. Do not force a 50/50 hours split.</p>
+          <p class="source-limit"><strong>Limit:</strong> Availability entered by a user is an estimate; FairLoad cannot independently know a person's real schedule.</p>
+        </article>
+        <article class="research-source">
+          <span class="source-kind">Direct workload reference</span>
+          <h3>monday.com — Workload</h3>
+          <p><strong>Original sources:</strong> <a href="https://support.monday.com/hc/en-us/articles/360010699760-The-Workload-Widget">monday.com Support · The Workload Widget</a> and <a href="https://support.monday.com/hc/en-us/articles/360010166559-Resource-management-with-Workload">Resource management with Workload</a> (checked December 6, 2026).</p>
+          <p><strong>Observed:</strong> monday.com describes effort and capacity, distinguishes counting items from estimated effort, and lets teams view capacity and reassign tasks. It also distinguishes splitting work on a shared item from counting total effort for both people.</p>
+          <p><strong>Interpretation:</strong> A proposed reassignment needs transparent task details so members can judge whether it is realistic.</p>
+          <p><strong>Design implication:</strong> Show the specific unfinished task proposed for reassignment, its estimated hours, and before/after workloads. Let a team member approve, edit or reject the suggestion.</p>
+          <p><strong>Planned check:</strong> Rejecting a suggestion leaves ownership unchanged; approving it changes the displayed assignments and updates saved plan totals after reload.</p>
+          <p class="source-limit"><strong>Limit:</strong> These published capabilities do not establish that monday.com or FairLoad automatically decides what distribution is ethically fair.</p>
+        </article>
+      </div>
+      <div class="research-warning"><strong>Evidence boundary:</strong> These are descriptions found in the providers' original documentation. We have not independently operated their paid workload features, interviewed their customers, or verified user satisfaction, product superiority, or demand for FairLoad.</div>
+    </section>
+
+    <section class="section shell" id="audience">
+      <div class="section-heading"><p class="eyebrow">03 / Proposed audience</p><h2>Two persona hypotheses.</h2><p>Neither persona is based on a real interview. Each describes a possible user need that we can later test.</p></div>
+      <div class="two-versions">
+        <article class="version"><span class="version-tag">Hypothesis 1</span><h3>The overloaded contributor</h3><p>A student working on a 2–5-person assignment who believes the hours needed to finish the project are unevenly distributed.</p><p><strong>Goal:</strong> Show concrete task estimates and request a fair adjustment.</p><p><strong>Concern:</strong> Being seen as blaming a peer instead of solving the project problem.</p></article>
+        <article class="version"><span class="version-tag">Hypothesis 2</span><h3>The team coordinator</h3><p>A student trying to organize shared assignments while balancing different schedules and skill levels.</p><p><strong>Goal:</strong> Make responsibilities and changes clear enough that the group can agree.</p><p><strong>Concern:</strong> A suggested split may ignore deadlines, availability, or a member's ability to perform a task.</p></article>
+      </div>
+      <p class="note"><strong>Proposed primary audience:</strong> coordinators and contributors in small student project teams. This is a working hypothesis, not an established market segment or tested demand.</p>
+    </section>
+
+    <section class="section shell" id="alternatives">
+      <div class="section-heading"><p class="eyebrow">04 / Two design positions</p><h2>Transparency first or guidance first?</h2></div>
+      <div class="two-versions">
+        <article class="version"><span class="version-tag">Position A</span><h3>Manual workload board</h3><p>Show a task table, time estimates and utilization. Team members manually move tasks between owners.</p><p><strong>Potential benefit:</strong> Maximum user control and fewer algorithm assumptions.</p><p><strong>Risk:</strong> A student already overloaded still has to find a good adjustment.</p></article>
+        <article class="version"><span class="version-tag">Position B</span><h3>Guided, editable recommendation</h3><p>Show the same task and workload information plus one suggested move. Explain the capacity effect and ask for approval.</p><p><strong>Potential benefit:</strong> Helps a team start a difficult redistribution discussion.</p><p><strong>Risk:</strong> A recommendation could seem authoritative even when the inputs are wrong.</p></article>
+      </div>
+      <p class="note"><strong>Provisional choice:</strong> Prefer <strong>Position B</strong> with Position A's transparent task list and full editing controls. The choice is a team-review proposal; a peer could reasonably prefer A after a usability comparison.</p>
+    </section>
+
+    <section class="section shell" id="decision">
+      <div class="section-heading"><p class="eyebrow">05 / Research → design → check</p><h2>What this research actually changes.</h2></div>
+      <div class="table-scroll">
+        <table class="evidence-table">
+          <thead><tr><th scope="col">Grounded source finding</th><th scope="col">Proposed FairLoad feature</th><th scope="col">Observable planned check</th></tr></thead>
+          <tbody>
+            <tr><td>Asana measures effort as counts or estimated hours.</td><td>Estimated task hours with a workload breakdown.</td><td>Tasks estimated at 4h + 1h + 1h total 6h.</td></tr>
+            <tr><td>ClickUp compares assigned work with individual capacity.</td><td>Member-specific availability and utilization.</td><td>4h assigned / 4h available = 100%; 4h / 8h = 50%.</td></tr>
+            <tr><td>monday.com visualizes workload and allows task reassignment.</td><td>Show the proposed owner change, support approve/edit/reject.</td><td>Reject makes no change; approval updates assignments and persists after reload.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="soft-panel space-top">
+        <h3>Next user story (planned)</h3>
+        <p><strong>As a student coordinating a group assignment,</strong> I want to see remaining task hours and a reversible proposal for transferring suitable work, <strong>so that</strong> I can discuss a more realistic plan with the team.</p>
+        <p><strong>Proposed acceptance check:</strong> Given two members and at least one transferable unfinished task, the reviewer can see each person's original workload, inspect one suggested ownership change, reject it without changes, or approve it and find the same saved plan after reloading the page.</p>
+        <p class="small-note">This is not a completed implementation or executed test. The later Plan milestone will expand this into 3–5 stories with explicit task ownership.</p>
+      </div>
+      <h3>Guardrails for the proposed model</h3>
+      <ul class="compact-list">
+        <li>Do not move completed, blocked, or nontransferable tasks automatically.</li>
+        <li>Compare assigned effort against available time; do not assume equal hours are always fair.</li>
+        <li>Display estimates as estimates and allow corrections.</li>
+        <li>Require a person to approve a change. No individual performance rating or insulting labels.</li>
+        <li>Keep the demonstration local to the browser; avoid collecting sensitive personal information.</li>
+      </ul>
+    </section>
+
+    <section class="section shell" id="review">
+      <div class="section-heading"><p class="eyebrow">06 / Review and contributions</p><h2>What has been done, and what is pending.</h2></div>
+      <div class="two-col">
+        <div>
+          <h3>Research contribution status</h3>
+          <p><strong>cocv22:</strong> Chose the FairLoad pivot and requested this AI-assisted research comparison for human review. Source observations and proposed design directions are documented here.</p>
+          <p><strong>Asu245:</strong> Previously gave feedback on the archived Never Say Never idea in <a href="https://github.com/cocv22/is117_group_business/issues/3">issue #3</a> and <a href="https://github.com/cocv22/is117_group_business/issues/4">issue #4</a>. FairLoad-specific research, implementation and testing from Asu245 are still pending.</p>
+          <p><strong>AI acknowledgment:</strong> ChatGPT assisted with finding, comparing and drafting observations based on original vendor documentation. The team is responsible for checking sources and deciding which ideas to adopt.</p>
+        </div>
+        <div class="record-links">
+          <h3>Shared project evidence</h3>
+          <a href="index.html">FairLoad concept page <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/cocv22/is117_group_business">Group GitHub repository <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/cocv22/is117_group_business/issues/7">FairLoad source-tracing review request #7 <span aria-hidden="true">↗</span></a>
+          <a href="archive/never-say-never/index.html">Earlier submitted research (archived) <span aria-hidden="true">↗</span></a>
+          <p><strong>Requested peer check:</strong> Open one original source, confirm the observed feature, trace it to our proposed design and acceptance check, then challenge an assumption or suggest a change.</p>
+          <p class="small-note">Peer feedback, a documented accept/investigate/defer/decline decision, actual retest and teammate approval have not yet occurred for FairLoad.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-row"><span>FairLoad · Source-based research</span><span>Last source check: December 6, 2026</span></div></footer>
+</body>
+</html>
