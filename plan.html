@@ -22,7 +22,7 @@
         <p class="eyebrow">IS117-005 · Group Business · Review 2 · December 6, 2026</p>
         <h1>Plan one task.<br>Compare two paths.</h1>
         <p class="research-lead">FairLoad helps a student team review <strong>unfinished task hours</strong>, make an agreed reassignment, and keep a demo plan visible after reloading.</p>
-        <p class="research-status"><strong>Status:</strong> Written plan only. Versions A and B, saved-plan functionality, peer testing and teammate acceptance are <strong>not yet implemented or verified</strong>. The work split below is proposed, not a claim about completed work.</p>
+        <p class="research-status"><strong>Status:</strong> Written plan only. Versions A and B and saved-plan functionality are <strong>not implemented</strong>. One reviewer reported wording concerns; a full task explain-back, reviewer retry, and teammate acceptance are <strong>not yet recorded</strong>. The work split below is proposed, not a claim about completed work.</p>
         <div class="actions"><a class="button button-primary" href="#approaches">Compare A and B</a><a class="button button-outline" href="#stories">Review the checks</a></div>
       </div>
     </section>
@@ -86,25 +86,42 @@
       <p class="note"><strong>Scope boundary:</strong> No teammate scoring, automatic reassignment, real member profiles, backend authentication, messages to teammates, or prediction of incompetence. A transfer is a proposed change to the plan, not proof that someone has agreed to perform it.</p>
     </section>
     <section class="section shell" id="tools">
-      <div class="section-heading"><p class="eyebrow">04 / Tools, stored data and safeguards</p><h2>Small enough for GitHub Pages.</h2></div>
+      <div class="section-heading">
+        <p class="eyebrow">04 / How the website would work</p>
+        <h2>Simple to use. Easy to check.</h2>
+        <p>FairLoad is planned as a small classroom demo. Here is what people should expect, without needing to know how to code.</p>
+      </div>
       <div class="rule-grid">
-        <article class="rule"><h3>Implementation tools (planned)</h3><p>HTML for labels, tables and buttons; CSS for responsive layouts; vanilla JavaScript for validation, totals, suggestions and saved demo state; GitHub Pages for hosting. No server or ML framework needed.</p></article>
-        <article class="rule"><h3>Browser data (planned)</h3><p>Use <code>localStorage</code> with per-version keys <code>fairload-demo-plan-v1-A</code> and <code>fairload-demo-plan-v1-B</code>. Save version, member IDs and available hours; unfinished task IDs, descriptions, estimates, owners and transferable flags; approved changes and a saved-at timestamp. Reload with <code>getItem</code> and recalculate totals. Include Reset Demo.</p></article>
-        <article class="rule"><h3>Privacy and transparency</h3><p>Use fictional Member A/B and sample tasks only; do not ask for names, contact details, grades or sensitive availability reasons. No network submission or cross-browser sync. Warn that browser storage remains on the device until cleared.</p></article>
+        <article class="rule">
+          <h3>Build a simple website</h3>
+          <p>Students would see their team's tasks and available hours, change who is assigned to unfinished work, and save a revised plan. We'll build the pages with HTML, style them for phones with CSS, and use JavaScript to calculate hours and remember choices. GitHub Pages will publish the demo.</p>
+        </article>
+        <article class="rule">
+          <h3>Remember saved choices</h3>
+          <p>After the user selects <strong>Save Plan</strong>, the demo should remember each fictional member's available hours, the tasks, who owns them, and any approved changes. When the page reloads in the same browser, those choices should still be there. <strong>Reset Demo</strong> starts over with the original example.</p>
+        </article>
+        <article class="rule">
+          <h3>Protect people's privacy</h3>
+          <p>We will use made-up members and sample tasks, not actual students' names, emails, grades, or personal schedules. The demo will not send information to a server or another person. A saved example stays in that browser until it is reset or cleared, so people using a shared computer should reset it afterward.</p>
+        </article>
       </div>
       <div class="two-col space-top">
         <div class="soft-panel">
-          <h3>Keyboard and phone checks — planned</h3>
-          <p><strong>Keyboard:</strong> Tab and Shift+Tab through every control; Enter/Space activates buttons; owner dropdown can be operated without dragging; focused element is obvious; errors are readable.</p>
-          <p><strong>Phone:</strong> inspect at 375px using browser DevTools; labels, task cards and Save button remain visible without horizontal page overflow. Tables may scroll inside their own container.</p>
+          <h3>Make sure everyone can use it — planned checks</h3>
+          <p><strong>Without a mouse:</strong> Use Tab and Shift+Tab to move through the page, then Enter or Space to use buttons. Check that a person can change a task's owner and read any error messages using only the keyboard.</p>
+          <p><strong>On a phone:</strong> Preview the site at about 375 pixels wide. Make sure the text, task choices, and Save button are readable and usable without the whole page sliding sideways.</p>
         </div>
         <div class="soft-panel">
-          <h3>One measure and its tool — planned</h3>
-          <p><strong>Measure:</strong> seconds needed to finish the same sample assignment-and-save task in A versus B.</p>
-          <p><strong>Tool:</strong> a stopwatch, with notes on where the reviewer hesitates. Reset the demo before each attempt and change version order across reviewers when possible.</p>
-          <p class="small-note">No timings or success rates have been recorded yet; this is a measurement plan only.</p>
+          <h3>One useful thing to measure — planned</h3>
+          <p>Use a stopwatch to record how long it takes a reviewer to move a suitable task, save the revised plan, and find it again after reloading. Compare the same task in Versions A and B, and note any confusing steps.</p>
+          <p class="small-note">These are future checks. No time measurements, phone results, keyboard tests, or saved-plan tests have been completed yet.</p>
         </div>
       </div>
+      <details class="technical-notes">
+        <summary>Technical details for the future build</summary>
+        <p>JavaScript will use <code>localStorage</code> with separate keys <code>fairload-demo-plan-v1-A</code> and <code>fairload-demo-plan-v1-B</code>. Each saved record will contain the version, fictional member IDs and available hours, unfinished task IDs and descriptions, estimated task hours, owners, transferability flags, approved owner changes, and a save timestamp. After reload, <code>getItem()</code> will read the record, validate it, and recalculate totals. If saving or loading fails, the interface must show an error instead of claiming success. Reset Demo removes that version's stored record and restores the sample.</p>
+        <p>No backend, login system, or trained machine-learning model is needed for the initial prototype.</p>
+      </details>
     </section>
     <section class="section shell" id="team">
       <div class="section-heading"><p class="eyebrow">05 / Fair division of work</p><h2>Different owners and reviewers.</h2><p><strong>Proposed responsibilities awaiting teammate confirmation.</strong> Each member should design, code and test a meaningful part; the reviewer is always the other member.</p></div>
@@ -129,7 +146,8 @@
         <div>
           <h3>Peer explain-back task</h3>
           <p>Ask a real classmate to read this plan and explain in their own words: <strong>Who is FairLoad for? What action do they take? What does a successful saved plan show? How do A and B differ?</strong></p>
-          <p><strong><a href="https://github.com/cocv22/is117_group_business/issues/9">GitHub Plan peer-review request #9</a>:</strong> open and awaiting a real reviewer. Record their actual words, date and one actionable suggestion. Respond <em>accept, investigate, defer or decline</em> with a reason; link any change and ask the reviewer to retry before closing.</p>
+          <p><strong><a href="https://github.com/cocv22/is117_group_business/issues/9">GitHub Plan feedback #9</a>:</strong> Feedback relayed by cocv22 on December 6, 2026: Section 4 was described as too technical; the general structure was considered reasonable, but the explanations could be more accessible. <strong>Decision: accept.</strong> We rewrote Section 4 in everyday language and moved implementation-specific details to an optional expandable note.</p>
+          <p><strong>Still pending:</strong> The reviewer's identity and complete explanation of the customer task were not supplied for the record. Ask the same reviewer to reread the revised section and report whether it is clearer before closing the issue.</p>
           <p>If a real reviewer is unavailable, keep the request open and contact Professor Williams privately. Do not claim simulated feedback is a real peer review.</p>
         </div>
         <div class="soft-panel">
