@@ -4,10 +4,24 @@
 
 - **Published concept page:** https://cocv22.github.io/is117_group_business/
 - **New FairLoad research record:** https://cocv22.github.io/is117_group_business/research.html (original vendor sources checked December 6, 2026; publication pending merge)
+- **Direct Review 2 Plan link:** https://cocv22.github.io/is117_group_business/plan.html#plan
 - **Shared repository:** https://github.com/cocv22/is117_group_business
 - **Status:** Concept / documentation only. A **source-based FairLoad research comparison is now documented**, but there is no working balancing model, student customer interview, saved-plan workflow, A/B implementation, or FairLoad user test. The team has not approved or tested the pivot together.
 - **Suggested scope:** Team members and available hours → unfinished tasks and estimated effort → workload visualization → rule-based redistribution suggestion → human review → saved demo plan and reload check.
 - **Principle:** Consider availability, task complexity, skills, and transferability. Do not label a teammate “incompetent,” infer motive from workload, or automatically reassign completed tasks.
+
+## Review 2 — Plan (December 6, 2026)
+
+[Open the Plan section of the shared project site](plan.html#plan). This is the single direct link to paste in Canvas once the Plan PR is merged and the site deployed.
+
+- **Customer:** a student coordinator of a small team; goal is to review uneven unfinished task hours and save a team-approved demo plan.
+- **Same task, two approaches:** A is a manual workload board and owner selector; B provides a transparent, optional suggestion with approve/edit/reject controls. Both have identical synthetic input data, a saved-plan format and success criteria.
+- **Five planned user stories:** explain the service; enter available capacity; enter unfinished tasks; review a reassignment; save and recover the plan after reload. Checks include invalid inputs and a hypothetical 8h/2h to 5h/5h transfer.
+- **Tools and safeguards:** HTML, CSS and vanilla JavaScript; localStorage with per-version keys; fictional task data only, no grades, private schedules, real coworker profiles, payment or remote submissions.
+- **Proposed division:** cocv22 handles manual board/task validation; Asu245 handles guided suggestions and plan storage. Each also has design tasks and cross-reviews the other's work. **The teammate has not yet confirmed or completed these assignments.**
+- **Real peer review requested:** [issue #9](https://github.com/cocv22/is117_group_business/issues/9). The issue is not evidence of a completed review; feedback and retest are pending.
+- **Checks and metric planned:** keyboard controls, 375px phone layout, post-reload persistence, and time-to-complete measured with a stopwatch. No real results have been recorded.
+- **AI use:** ChatGPT proposed alternatives and draft specifications from our documented research; students are responsible for reviewing and deciding what to implement before asking for code.
 
 ## New FairLoad research — December 6, 2026
 
