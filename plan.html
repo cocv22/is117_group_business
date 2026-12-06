@@ -13,7 +13,7 @@
   <header class="site-header">
     <div class="shell nav">
       <a class="brand" href="index.html" aria-label="FairLoad homepage"><span class="mark" aria-hidden="true">≍</span><span>Fair<span class="brand-accent">Load</span></span></a>
-      <nav aria-label="Project navigation"><a href="index.html">Concept</a><a href="research.html">Research</a><a href="#plan" aria-current="page">Plan</a><a href="#stories">Stories</a><a href="#team">Team</a></nav>
+      <nav aria-label="Project navigation"><a href="index.html">Concept</a><a href="research.html">Research</a><a href="#plan" aria-current="page">Plan</a><a href="#version-b-sketch">Version B sketch</a><a href="#stories">Stories</a><a href="#team">Team</a></nav>
     </div>
   </header>
   <main id="plan">
@@ -68,6 +68,20 @@
         <p><strong>Version B</strong> may be more helpful when a student cannot identify a reasonable transfer; however, both versions must expose the same editable task details and allow manual correction. We have <strong>not</strong> selected a final winner. The team and peer review will determine what to build and keep.</p>
         <p><strong>How fairness is estimated:</strong> Compare each person's assigned task hours with the hours they say they have available. For example, 4 assigned hours out of 4 available means a full workload (100%), while 4 assigned hours out of 8 available means half their capacity (50%). <strong>Equal assigned hours are not always equally manageable.</strong></p>
         <p><strong>Small, transparent suggestion rule:</strong> Consider only unfinished tasks marked transferable. Suggest a move that reduces overload relative to available time without exceeding the new owner's capacity; otherwise show “No suitable move found.” The team can edit or reject every suggestion. These are proposed rules, not functioning code.</p>
+      </div>
+    </section>
+    <section class="section shell" id="version-b-sketch">
+      <div class="section-heading"><p class="eyebrow">02a / Guided flow sketch</p><h2>Version B: suggest, approve, save.</h2><p>This is a written walkthrough of the proposed flow, not a working feature or a user test.</p></div>
+      <div class="soft-panel">
+        <h3>Illustrative walkthrough</h3>
+        <ol class="compact-list">
+          <li><strong>Set availability:</strong> Member A and Member B each have 5 available hours.</li>
+          <li><strong>Review the starting work:</strong> A has 8 estimated unfinished hours and B has 2. The example assumes the same total of 10 hours of work.</li>
+          <li><strong>Consider one optional suggestion:</strong> move one suitable, unfinished 3-hour task from A to B. This changes the proposed assignment from 8h / 2h to 5h / 5h.</li>
+          <li><strong>Approve:</strong> the coordinator approves the suggested move. A real interface should update task ownership and both workload totals only after that approval.</li>
+          <li><strong>Save and verify:</strong> the intended saved plan records the new owner and the 5h / 5h totals. After a reload, the same assignments and totals should still appear.</li>
+        </ol>
+        <p class="small-note"><strong>Sketch outcome:</strong> The walkthrough used 5 available hours per member, approved the proposed 3-hour transfer, and described the expected save/reload result. No browser data was saved and no persistence check was run; those steps require the feature to be implemented.</p>
       </div>
     </section>
     <section class="section shell" id="stories">
