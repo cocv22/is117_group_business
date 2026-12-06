@@ -1,29 +1,49 @@
-# Never Say Never — IS117 Group Business Research
+# FairLoad — IS117 Group Business
 
-**One shared research checkpoint**, not an implemented store or a duplicate individual assignment.
+**Working direction (proposed December 6, 2026):** FairLoad is a student-team workload-balancing service. It aims to help groups see uneven task assignments and suggest manageable, team-approved redistribution of unfinished work.
 
-- **Research page:** [index.html](index.html) — evidence, dates, three relevant or adjacent original business references, two market positions, two explicitly hypothetical personas, proposed audience, decision and planned check.
-- **Published site:** https://cocv22.github.io/is117_group_business/ (verify it loads before describing it as live).
-- **One useful proposed workflow:** choose an encouraging message → read its explanation → preview on a white T-shirt → check factual garment/size information → add to a demo bag. Not implemented for this research checkpoint.
-- **Earlier individual project:** https://github.com/cocv22/is117-brand-studio — related prior work, not proof of completed group work.
+- **Published concept page:** https://cocv22.github.io/is117_group_business/
+- **Shared repository:** https://github.com/cocv22/is117_group_business
+- **Status:** Concept / documentation only. There is **no working balancing model, customer research for FairLoad, saved-plan workflow, A/B implementation, or FairLoad user test** yet. The team has not approved or tested the pivot together.
+- **Suggested scope:** Team members and available hours → unfinished tasks and estimated effort → workload visualization → rule-based redistribution suggestion → human review → saved demo plan and reload check.
+- **Principle:** Consider availability, task complexity, skills, and transferability. Do not label a teammate “incompetent,” infer motive from workload, or automatically reassign completed tasks.
 
-## Original research references (checked November 15, 2026)
-1. [Life is Good — About Us](https://lifeisgood.com/pages/about-us?lang=en): how an apparel brand explains optimistic messaging.
-2. [Custom Ink — Design Lab](https://www.customink.com/ndx/?PK=3043201&SK=3043200&prefer_singles=false): text and graphic options with a live visual preview (adjacent customization reference).
-3. [UNIQLO — U Crew Neck Short-Sleeve T-Shirt](https://www.uniqlo.com/us/en/products/E452405-000/00): size selection, fit descriptions, material and care details (adjacent apparel reference).
+## Example — hypothetical, not actual contribution data
 
-The research does **not** establish customer demand, completed user testing, or verified Japanese text. Personas are hypothetical. The Japanese wording and translation must be independently verified before implementation.
+If two members have equal availability and one has eight estimated hours of unfinished work while the other has two, a three-hour transfer could create a five/five split **if the tasks are suitable for reassignment**. Different availability or skills may call for a different recommendation. This example is not an algorithm output or a real team assessment.
 
-## Group members and actual contribution status
-- **cocv22** — proposed using the existing Never Say Never white-T-shirt concept; created a shared group repository and requested the research draft. Draft documentation is AI-assisted and pending the student's own review and approval. Full name to confirm for Canvas.
-- **Asu245** — teammate invited by cocv22. Invite acceptance, research, review and design decisions have **not yet been confirmed**. Full name to confirm; contributions will be linked as actually made.
+## Planned A/B approaches
 
-Each team member should contribute identifiable research/review/decision work to the shared repository, via commits and issue discussions. Do not attribute work to someone who has not yet performed it.
+- **A — Manual workload board:** users inspect the task list and manually rebalance assignments.
+- **B — Guided rebalance:** users can review, edit, or reject a rule-based suggestion.
 
-## Peer review workflow
-Ask the reviewer to open an original source and trace one observed fact to the proposed feature and **planned** check in [the research page](index.html). Record feedback in GitHub issues. For each issue, add a decision (accept/investigate/defer/decline), explain why, link a documentation/code PR or commit, record *real* verification, and request reviewer retry before closing resolved issues. Keep unfinished issues open. No response or actual verification is implied until documented.
+Both versions should support the same complete task and save the team-approved plan in browser storage so a reviewer can find it after reloading. No real payment or AI model training is required.
 
-## Publish
-This static documentation site is at repository root. After the research PR merges, enable **Settings → Pages → Deploy from a branch → main → /(root)**, or use the included GitHub Actions Pages deployment workflow if Pages is configured for Actions. Verify the actual site in a browser.
+## Team contribution status
 
-**AI acknowledgment:** ChatGPT assisted with research organization and code/documentation drafting; the team checks original business sources and remains responsible for choices and accuracy.
+- **cocv22:** Proposed the FairLoad pivot and requested its initial documentation and concept-page draft with ChatGPT assistance. Future design and coding decisions need explicit review.
+- **Asu245:** Contributed earlier feedback on the previous Never Say Never research in [issue #3](https://github.com/cocv22/is117_group_business/issues/3) and [issue #4](https://github.com/cocv22/is117_group_business/issues/4). No FairLoad-specific design, implementation or testing is attributed yet.
+
+**Collaboration plan (not yet agreed):** Both members must make identifiable design, development, testing and review contributions. Changes should enter through a branch and pull request where possible. The project owner will review teammate changes before integrating them; contributions and checks will be recorded in the shared project document.
+
+## Earlier submitted research — preserved, not rewritten
+
+The group originally documented a motivational white T-shirt concept called **Never Say Never**. That submitted research remains available at:
+
+- [Archived Never Say Never page](archive/never-say-never/index.html)
+- [Original research PR #1](https://github.com/cocv22/is117_group_business/pull/1)
+- [Earlier peer-review request #2](https://github.com/cocv22/is117_group_business/issues/2)
+- [Asu245's earlier feedback #3](https://github.com/cocv22/is117_group_business/issues/3)
+- [Asu245's earlier feedback #4](https://github.com/cocv22/is117_group_business/issues/4)
+
+The three apparel sources researched for that earlier concept **do not constitute FairLoad-specific competitor research**. FairLoad still needs its own research, positions, and persona hypotheses documented before that checkpoint can be considered fulfilled for the new direction.
+
+## Next project steps
+
+1. Agree on FairLoad's customer problem, audience and one customer workflow with the teammate.
+2. Research three relevant/adjacent sources; separately label observations, assumptions, design decisions and planned checks.
+3. Write 3–5 user stories and measurable acceptance checks; assign comparable design, code and review responsibilities.
+4. Build two working versions on GitHub Pages, demonstrate the same workflow, save/reload test where applicable, and record actual results.
+5. Ask an outside-team peer to try the selected version, fix a meaningful problem and document the retest. Cross-review teammate work too.
+
+**AI disclosure:** ChatGPT assisted in producing this initial FairLoad documentation and website. Proposed model rules and requirements remain subject to human review and testing.
