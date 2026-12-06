@@ -13,7 +13,7 @@
   <header class="site-header">
     <div class="shell nav">
       <a class="brand" href="index.html" aria-label="FairLoad homepage"><span class="mark" aria-hidden="true">≍</span><span>Fair<span class="brand-accent">Load</span></span></a>
-      <nav aria-label="Project navigation"><a href="index.html">Concept</a><a href="research.html">Research</a><a href="#plan" aria-current="page">Plan</a><a href="#version-b-sketch">Version B sketch</a><a href="#stories">Stories</a><a href="#team">Team</a></nav>
+      <nav aria-label="Project navigation"><a href="index.html">Concept</a><a href="research.html">Research</a><a href="#plan" aria-current="page">Plan</a><a href="#version-a-review">Version A review</a><a href="#version-b-sketch">Version B sketch</a><a href="#stories">Stories</a><a href="#team">Team</a></nav>
     </div>
   </header>
   <main id="plan">
@@ -82,6 +82,22 @@
           <li><strong>Save and verify:</strong> the intended saved plan records the new owner and the 5h / 5h totals. After a reload, the same assignments and totals should still appear.</li>
         </ol>
         <p class="small-note"><strong>Sketch outcome:</strong> The walkthrough used 5 available hours per member, approved the proposed 3-hour transfer, and described the expected save/reload result. No browser data was saved and no persistence check was run; those steps require the feature to be implemented.</p>
+      </div>
+    </section>
+    <section class="section shell" id="version-a-review">
+      <div class="section-heading"><p class="eyebrow">02b / Design cross-examination</p><h2>Version A: test the manual-first approach.</h2><p>This review identifies design questions to answer before implementation. It is not a usability test.</p></div>
+      <div class="soft-panel">
+        <h3>Questions the design needs to answer</h3>
+        <ol class="compact-list">
+          <li><strong>Does it account for different schedules?</strong> Show assigned hours relative to each member's available hours, including both values and the resulting percentage. Equal task hours alone can give the wrong impression.</li>
+          <li><strong>Can a user tell which tasks are safe to move?</strong> Clearly label completed and nontransferable tasks, and disable their owner controls or explain why they cannot be changed.</li>
+          <li><strong>Does manual control leave a coordinator guessing?</strong> Make effort and transferability visible in the task list before the owner selector is used. A user may see an imbalance without knowing which move to try.</li>
+          <li><strong>When do totals change?</strong> Update totals after an owner change, show original and revised assignments, and make it easy to correct a change before saving.</li>
+          <li><strong>What happens with bad or missing data?</strong> Require positive available hours and valid task estimates. Show a clear error instead of a misleading workload percentage.</li>
+          <li><strong>Does Save Plan persist the decision?</strong> Implement and check the plan after a reload. Make clear that saving records the demo assignments and does not mean teammates agreed.</li>
+        </ol>
+        <p><strong>Design verdict:</strong> Version A offers clear user control and avoids an automatic recommendation. It needs a strong task list and an easy way to compare the proposed result. Its biggest open question is whether users can make a good reassignment without guidance.</p>
+        <p class="small-note">These are design-review findings based on the written plan. Version A has not been implemented or tested.</p>
       </div>
     </section>
     <section class="section shell" id="stories">
