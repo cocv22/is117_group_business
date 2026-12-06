@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FairLoad Review 2 plan: one customer goal, two website approaches, user stories, acceptance checks, team responsibilities, accessibility and privacy.">
+  <meta name="theme-color" content="#102e37">
+  <title>FairLoad — Review 2 Plan</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#plan">Skip to Plan</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="index.html" aria-label="FairLoad homepage"><span class="mark" aria-hidden="true">≍</span><span>Fair<span class="brand-accent">Load</span></span></a>
+      <nav aria-label="Project navigation"><a href="index.html">Concept</a><a href="research.html">Research</a><a href="#plan" aria-current="page">Plan</a><a href="#stories">Stories</a><a href="#team">Team</a></nav>
+    </div>
+  </header>
+  <main id="plan">
+    <section class="research-hero">
+      <div class="shell">
+        <p class="eyebrow">IS117-005 · Group Business · Review 2 · December 6, 2026</p>
+        <h1>Plan one task.<br>Compare two paths.</h1>
+        <p class="research-lead">FairLoad helps a student team review <strong>unfinished task hours</strong>, make an agreed reassignment, and keep a demo plan visible after reloading.</p>
+        <p class="research-status"><strong>Status:</strong> Written plan only. Versions A and B, saved-plan functionality, peer testing and teammate acceptance are <strong>not yet implemented or verified</strong>. The work split below is proposed, not a claim about completed work.</p>
+        <div class="actions"><a class="button button-primary" href="#approaches">Compare A and B</a><a class="button button-outline" href="#stories">Review the checks</a></div>
+      </div>
+    </section>
+    <section class="section shell" id="goal">
+      <div class="section-heading"><p class="eyebrow">01 / Shared customer goal</p><h2>One student, one meaningful outcome.</h2></div>
+      <div class="two-col">
+        <div>
+          <p class="intro"><strong>Primary customer:</strong> a student coordinating a two-to-five-person class project where unfinished work may be unevenly assigned.</p>
+          <p><strong>Need:</strong> understand each member's estimated remaining workload, check available time, and make a manageable team-approved change rather than blame a person.</p>
+          <p><strong>Brand promise:</strong> “Clear tasks. Fairer teamwork.” Character: helpful guide. Voice: <em>clear, respectful, practical</em>.</p>
+        </div>
+        <div class="soft-panel">
+          <h3>Definition of finished</h3>
+          <p>The user sees a <strong>saved demo plan</strong> listing task owners and before/after workloads. They can reopen the page in the same browser and still find the updated plan.</p>
+          <p>A saved plan means <strong>the user approved these demo assignments</strong>, not that real teammates agreed or were notified. No real team-performance judgment is made.</p>
+          <p class="small-note">Scope: a browser-only class prototype. No accounts, live invitations, email, payments, or AI model training.</p>
+        </div>
+      </div>
+      <div class="research-warning"><strong>Same demonstration task in both versions:</strong> Given a synthetic two-member team with ten estimated unfinished hours (A = 8h and B = 2h) and equal capacity, transfer a suitable 3-hour task, approve a 5h/5h assignment, save the plan, reload, and show the saved result. This is hypothetical—not a test of real teammates.</div>
+    </section>
+    <section class="section shell" id="approaches">
+      <div class="section-heading"><p class="eyebrow">02 / Two ways to complete the same task</p><h2>Manual control versus guided review.</h2><p>The goal, initial dataset, fields, labels, saved record and completion criteria remain the same. Only the method for finding an assignment change differs.</p></div>
+      <div class="two-versions">
+        <article class="version">
+          <span class="version-tag">Version A · Manual-first</span>
+          <h3>Workload Board</h3>
+          <ol class="compact-list"><li>See members, capacity bars and unfinished tasks together.</li><li>Choose a different owner for a transferable task using a labelled dropdown.</li><li>Review the updated before/after hours, then select Save Plan.</li></ol>
+          <p><strong>Needs:</strong> semantic HTML table/fields, responsive CSS, JavaScript totals and owner-change handlers, and browser storage.</p>
+          <p><strong>Likely strength:</strong> all decisions remain visible and user-controlled.</p>
+          <p><strong>Risk:</strong> a student may not know which move to try first.</p>
+        </article>
+        <article class="version">
+          <span class="version-tag">Version B · Guidance-first</span>
+          <h3>Suggested Rebalance</h3>
+          <ol class="compact-list"><li>See the same members, capacities and tasks.</li><li>Select Suggest One Move to view a clearly explained, optional task transfer.</li><li>Approve, edit or reject the suggestion, then select Save Plan.</li></ol>
+          <p><strong>Needs:</strong> the same HTML/CSS/data/storage, plus a small deterministic JavaScript suggestion rule and an approval step.</p>
+          <p><strong>Likely strength:</strong> gives an overloaded coordinator a starting point.</p>
+          <p><strong>Risk:</strong> a suggestion may look authoritative when the estimated effort is wrong.</p>
+        </article>
+      </div>
+      <div class="soft-panel space-top">
+        <h3>Provisional choice to evaluate</h3>
+        <p><strong>Version B</strong> may be more helpful when a student cannot identify a reasonable transfer; however, both versions must expose the same editable task details and allow manual correction. We have <strong>not</strong> selected a final winner. The team and peer review will determine what to build and keep.</p>
+        <p><strong>Small, transparent suggestion rule:</strong> Consider only unfinished tasks explicitly marked transferable. Propose a move from higher to lower capacity utilization when it improves the more heavily loaded member's situation and is permitted by the new owner's available hours. Otherwise say “No suitable move found.” Never apply the suggestion without approval. This is a planning rule, not implemented code.</p>
+      </div>
+    </section>
+    <section class="section shell" id="stories">
+      <div class="section-heading"><p class="eyebrow">03 / User stories and planned acceptance checks</p><h2>Five stories with observable outcomes.</h2><p>The following are specifications. Every check is <strong>planned</strong>, not a claimed test result.</p></div>
+      <div class="table-scroll">
+        <table class="evidence-table plan-table">
+          <thead><tr><th scope="col">Story / user need</th><th scope="col">Steps the user takes</th><th scope="col">Expected result / acceptance check</th></tr></thead>
+          <tbody>
+            <tr><td><strong>S1 — Understand FairLoad</strong><br>As a coordinator, I want to know what FairLoad does so I can decide whether the demo fits my project.</td><td>Open A or B; read the purpose, the demo-only status, and the main action.</td><td>User can identify the task as <strong>reviewing and saving assignments</strong>, not grading coworkers or automatically contacting them.</td></tr>
+            <tr><td><strong>S2 — Set team capacity</strong><br>As a coordinator, I want to enter available hours so estimates reflect different schedules.</td><td>View Member A and B; enter/edit available hours; attempt a blank, zero or invalid value.</td><td>Valid positive hours recalculate utilization; invalid or missing capacity shows a clear error and cannot produce a misleading percentage.</td></tr>
+            <tr><td><strong>S3 — Enter unfinished work</strong><br>As a member, I want to describe tasks and their effort so I can see a realistic workload.</td><td>Enter a task, estimated hours, owner, and transferability; edit or remove the task.</td><td>Tasks of 3h + 3h + 2h for A and 2h for B display <strong>8h and 2h</strong>. Invalid estimates are rejected; completed tasks are not eligible for automatic suggestion.</td></tr>
+            <tr><td><strong>S4 — Review and change assignments</strong><br>As a coordinator, I want to compare workloads and approve a reassignment so I can propose a manageable split.</td><td>In A, change a task owner manually; in B, request one suggestion and accept/edit/reject it.</td><td>A valid 3h transfer updates 8h/2h to <strong>5h/5h</strong>; rejecting B's suggestion leaves ownership unchanged. Both display the changed task and new totals.</td></tr>
+            <tr><td><strong>S5 — Save and revisit the plan</strong><br>As a coordinator, I want to recover my demo choices so they do not disappear when I refresh.</td><td>Select Save Plan; refresh the page; open the saved plan; optionally reset the demo.</td><td>The same task owners, estimates and totals reappear in the same browser. Missing storage permission is reported rather than falsely claiming success; reset restores the starter sample.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Scope boundary:</strong> No teammate scoring, automatic reassignment, real member profiles, backend authentication, messages to teammates, or prediction of incompetence. A transfer is a proposed change to the plan, not proof that someone has agreed to perform it.</p>
+    </section>
+    <section class="section shell" id="tools">
+      <div class="section-heading"><p class="eyebrow">04 / Tools, stored data and safeguards</p><h2>Small enough for GitHub Pages.</h2></div>
+      <div class="rule-grid">
+        <article class="rule"><h3>Implementation tools (planned)</h3><p>HTML for labels, tables and buttons; CSS for responsive layouts; vanilla JavaScript for validation, totals, suggestions and saved demo state; GitHub Pages for hosting. No server or ML framework needed.</p></article>
+        <article class="rule"><h3>Browser data (planned)</h3><p>Use <code>localStorage</code> with per-version keys <code>fairload-demo-plan-v1-A</code> and <code>fairload-demo-plan-v1-B</code>. Save version, member IDs and available hours; unfinished task IDs, descriptions, estimates, owners and transferable flags; approved changes and a saved-at timestamp. Reload with <code>getItem</code> and recalculate totals. Include Reset Demo.</p></article>
+        <article class="rule"><h3>Privacy and transparency</h3><p>Use fictional Member A/B and sample tasks only; do not ask for names, contact details, grades or sensitive availability reasons. No network submission or cross-browser sync. Warn that browser storage remains on the device until cleared.</p></article>
+      </div>
+      <div class="two-col space-top">
+        <div class="soft-panel">
+          <h3>Keyboard and phone checks — planned</h3>
+          <p><strong>Keyboard:</strong> Tab and Shift+Tab through every control; Enter/Space activates buttons; owner dropdown can be operated without dragging; focused element is obvious; errors are readable.</p>
+          <p><strong>Phone:</strong> inspect at 375px using browser DevTools; labels, task cards and Save button remain visible without horizontal page overflow. Tables may scroll inside their own container.</p>
+        </div>
+        <div class="soft-panel">
+          <h3>One measure and its tool — planned</h3>
+          <p><strong>Measure:</strong> seconds needed to finish the same sample assignment-and-save task in A versus B.</p>
+          <p><strong>Tool:</strong> a stopwatch, with notes on where the reviewer hesitates. Reset the demo before each attempt and change version order across reviewers when possible.</p>
+          <p class="small-note">No timings or success rates have been recorded yet; this is a measurement plan only.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section shell" id="team">
+      <div class="section-heading"><p class="eyebrow">05 / Fair division of work</p><h2>Different owners and reviewers.</h2><p><strong>Proposed responsibilities awaiting teammate confirmation.</strong> Each member should design, code and test a meaningful part; the reviewer is always the other member.</p></div>
+      <div class="table-scroll">
+        <table class="evidence-table plan-table">
+          <thead><tr><th scope="col">Task / deliverable</th><th scope="col">Proposed owner</th><th scope="col">Different reviewer</th><th scope="col">How it will be checked</th></tr></thead>
+          <tbody>
+            <tr><td>Sketch Version A's task board and responsive layout.</td><td>Cesar Carrillo · <code>cocv22</code></td><td>Aswath · <code>Asu245</code></td><td>Compare the mockup to S1–S4 and check 375px layout.</td></tr>
+            <tr><td>Implement task inputs, owner controls, validation and workload totals shared by A/B.</td><td>Cesar Carrillo · <code>cocv22</code></td><td>Aswath · <code>Asu245</code></td><td>Run 8h/2h sample, invalid field, and manual 5h/5h transfer.</td></tr>
+            <tr><td>Sketch Version B's guided suggestion and approval flow.</td><td>Aswath · <code>Asu245</code></td><td>Cesar Carrillo · <code>cocv22</code></td><td>Verify suggestion, reject, edit and approval states are understandable.</td></tr>
+            <tr><td>Implement suggestion review plus saved-plan storage/reload for both versions.</td><td>Aswath · <code>Asu245</code></td><td>Cesar Carrillo · <code>cocv22</code></td><td>Reject makes no change; Save then reload shows consistent owners and totals.</td></tr>
+            <tr><td>Cross-test Version B and record keyboard/phone outcomes.</td><td>Cesar Carrillo · <code>cocv22</code></td><td>Aswath · <code>Asu245</code></td><td>Log actual B failures and verify any related fixes.</td></tr>
+            <tr><td>Cross-test Version A and record keyboard/phone outcomes.</td><td>Aswath · <code>Asu245</code></td><td>Cesar Carrillo · <code>cocv22</code></td><td>Log actual A failures and verify any related fixes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Contribution record:</strong> <strong>cocv22</strong> selected the FairLoad pivot and requested AI-assisted research and this draft plan; see the repository changes. <strong>Asu245</strong> previously supplied actual feedback in <a href="https://github.com/cocv22/is117_group_business/issues/3">issue #3</a> and <a href="https://github.com/cocv22/is117_group_business/issues/4">issue #4</a> for the <em>former T-shirt concept</em>. No FairLoad code, teammate acceptance, or cross-test from Asu245 is claimed. Tasks above are <strong>proposed allocations, not completed contributions</strong>.</p>
+    </section>
+    <section class="section shell" id="feedback">
+      <div class="section-heading"><p class="eyebrow">06 / Feedback, AI review and next actions</p><h2>Real feedback is still necessary.</h2></div>
+      <div class="two-col">
+        <div>
+          <h3>Peer explain-back task</h3>
+          <p>Ask a real classmate to read this plan and explain in their own words: <strong>Who is FairLoad for? What action do they take? What does a successful saved plan show? How do A and B differ?</strong></p>
+          <p><strong><a href="https://github.com/cocv22/is117_group_business/issues/9">GitHub Plan peer-review request #9</a>:</strong> open and awaiting a real reviewer. Record their actual words, date and one actionable suggestion. Respond <em>accept, investigate, defer or decline</em> with a reason; link any change and ask the reviewer to retry before closing.</p>
+          <p>If a real reviewer is unavailable, keep the request open and contact Professor Williams privately. Do not claim simulated feedback is a real peer review.</p>
+        </div>
+        <div class="soft-panel">
+          <h3>AI-assisted reasoning and limits</h3>
+          <p>ChatGPT helped compare the Asana/ClickUp/monday.com research with the proposed A/B workflow, draft these user stories and suggest capacity-aware reassignment with a mandatory approval step.</p>
+          <p><strong>AI suggestion to check:</strong> using estimated hours plus available capacity is more defensible than equalizing task counts. The rule remains a <em>proposal</em>; the students need to inspect the constraints, revise the plan and approve what should be coded.</p>
+          <p><strong>Not checked yet:</strong> customer understanding, teammate agreement, algorithm correctness, accessibility, mobile behavior, storage persistence, or time-to-completion.</p>
+        </div>
+      </div>
+      <div class="record-links space-top">
+        <h3>Linked shared evidence</h3>
+        <a href="research.html">Research record — three original sources and design implications <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/cocv22/is117_group_business">GitHub source and change history <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/cocv22/is117_group_business/issues/7">FairLoad research peer request #7 (pending) <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/cocv22/is117_group_business/issues/9">FairLoad Plan peer request #9 (pending) <span aria-hidden="true">↗</span></a>
+        <a href="archive/never-say-never/index.html">Prior submitted T-shirt research (archive) <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-row"><span>FairLoad · Review 2 Plan</span><span>Review status: proposed · no functional prototype yet</span></div></footer>
+</body>
+</html>
