@@ -15,9 +15,16 @@
   const planStatus = document.getElementById("plan-status");
   const newTaskOwner = document.getElementById("new-task-owner");
   const newTaskDifficulty = document.getElementById("new-task-difficulty");
+  const newTaskHours = document.getElementById("new-task-hours");
+  const newTaskHoursValue = document.getElementById("new-task-hours-value");
+  const newTaskHoursLimit = document.getElementById("new-task-hours-limit");
+  const newTaskDifficultyValue = document.getElementById("new-task-difficulty-value");
+  const taskHourSliders = new Map();
 
   if (!core || !storage || !summary || !taskList || !form || !status || !reset ||
-      !save || !planStatus || !newTaskOwner || (isGuided && !window.FairLoadGuidance)) {
+      !save || !planStatus || !newTaskOwner || !newTaskHours || !newTaskHoursValue ||
+      !newTaskHoursLimit || (newTaskDifficulty && !newTaskDifficultyValue) ||
+      (isGuided && !window.FairLoadGuidance)) {
     throw new Error("The FairLoad page is missing a required element or helper.");
   }
 
@@ -58,16 +65,9 @@
     return Number.isInteger(rating) && rating >= 1 && rating <= 10;
   }
 
-  function difficultyOptions(select, rating) {
-    const unrated = element("option", null, "Unrated");
-    unrated.value = "";
-    select.append(unrated);
-    for (let points = 1; points <= 10; points++) {
-      const option = element("option", null, points);
-      option.value = String(points);
-      select.append(option);
-    }
-    select.value = validDifficulty(rating) ? String(rating) : "";
+  function difficultyText(value) {
+    const n = Number(value);
+    return validDifficulty(n) ? n + " / 10" : "Unrated";
   }
 
   function setDifficulty(task, value) {
@@ -151,6 +151,81 @@
     return wrapper;
   }
 
+  // Cap a new estimate at the selected member's availability. If an old saved task
+  // already exceeds that availability, keep its current value visible and editable
+  // instead of silently changing the stored plan.
+  function capacityFor(ownerId) {
+    const member = state.members.find(function (m) { return m.id === ownerId; });
+    return member ? member.availableHours : 8;
+  }
+
+  function hourBounds(ownerId, existingHours) {
+    const available = capacityFor(ownerId);
+    const current = core.validateHours(existingHours) || available;
+    const min = Math.min(0.25, available, current);
+    const max = Math.max(min, available, current);
+    const quarterAligned = Math.abs(Math.round((current - min) * 4) - (current - min) * 4) < 0.000001;
+    return { min: min, max: max, step: min === 0.25 && quarterAligned ? 0.25 : 0.01 };
+  }
+
+  function sliderField(parent, text, id, config, formatter, limitText) {
+    const slider = element("input", "task-slider");
+    slider.type = "range";
+    slider.id = id;
+    slider.min = String(config.min);
+    slider.max = String(config.max);
+    slider.step = String(config.step);
+    slider.value = String(config.value);
+    const wrapper = field(parent, text, slider);
+    wrapper.classList.add("task-field--slider");
+    const meta = element("div", "slider-meta");
+    const readout = element("output", "slider-value");
+    readout.htmlFor = id;
+    const limit = element("span", "slider-limit", limitText);
+    meta.append(readout, limit);
+    wrapper.append(meta);
+    function refresh() {
+      readout.textContent = formatter(slider.value);
+      slider.setAttribute("aria-valuetext", readout.textContent);
+    }
+    slider.addEventListener("input", refresh);
+    refresh();
+    return { input: slider, readout: readout, limit: limit, refresh: refresh };
+  }
+
+  function updateNewTaskHourDisplay() {
+    newTaskHoursValue.textContent = hoursText(Number(newTaskHours.value));
+    newTaskHours.setAttribute("aria-valuetext", newTaskHoursValue.textContent);
+  }
+
+  function updateHourLimits() {
+    for (const task of state.tasks) {
+      const control = taskHourSliders.get(task.id);
+      if (!control) continue;
+      const bounds = hourBounds(task.ownerId, task.estimatedHours);
+      control.input.min = String(bounds.min);
+      control.input.max = String(bounds.max);
+      control.input.step = String(bounds.step);
+      control.input.value = String(task.estimatedHours);
+      const available = capacityFor(task.ownerId);
+      control.limit.textContent = "Available: " + hoursText(available) +
+        (task.estimatedHours > available ? " · existing estimate exceeds capacity" : "");
+      control.refresh();
+    }
+
+    const available = capacityFor(newTaskOwner.value);
+    const bounds = hourBounds(newTaskOwner.value);
+    newTaskHours.min = String(bounds.min);
+    newTaskHours.max = String(available);
+    newTaskHours.step = String(bounds.step);
+    const candidate = Number(newTaskHours.value);
+    if (candidate > available || candidate < bounds.min) {
+      newTaskHours.value = String(Math.max(bounds.min, Math.min(available, candidate)));
+    }
+    newTaskHoursLimit.textContent = "Max " + hoursText(available) + " for this member";
+    updateNewTaskHourDisplay();
+  }
+
   function buildMemberCard(member) {
     const card = element("article", "board-member");
     card.id = "workload-" + member.id;
@@ -187,6 +262,7 @@
       member.availableHours = next;
       hours.value = String(next);
       updateWorkloads();
+      updateHourLimits();
       markChanged();
       say(member.label + " now has " + hoursText(next) + " available for this demo project.");
     });
@@ -214,39 +290,37 @@
     const nameWrap = field(grid, "Task description", title);
     nameWrap.classList.add("task-field--wide");
 
-    const estimate = element("input");
-    estimate.type = "number";
-    estimate.id = task.id + "-hours";
-    estimate.min = "0.01";
-    estimate.step = "0.01";
-    estimate.max = "1000";
-    estimate.required = true;
-    estimate.value = String(task.estimatedHours);
-    field(grid, "Estimated hours", estimate);
-    estimate.addEventListener("change", function () {
+    const bounds = hourBounds(task.ownerId, task.estimatedHours);
+    const estimateControl = sliderField(grid, "Estimated hours", task.id + "-hours", {
+      min: bounds.min, max: bounds.max, step: bounds.step, value: task.estimatedHours
+    }, function (value) { return hoursText(Number(value)); },
+    "Available: " + hoursText(capacityFor(task.ownerId)));
+    const estimate = estimateControl.input;
+    taskHourSliders.set(task.id, estimateControl);
+    estimate.addEventListener("input", function () {
       const next = core.validateHours(estimate.value);
-      if (next === null) {
-        estimate.value = String(task.estimatedHours);
-        say("Enter estimated task hours greater than zero, with up to two decimal places.", true);
-        return;
-      }
+      if (next === null) return;
       task.estimatedHours = next;
-      estimate.value = String(next);
       updateWorkloads();
       markChanged();
+    });
+    estimate.addEventListener("change", function () {
       say("Estimated hours updated. Remaining workloads have been recalculated.");
     });
 
     if (newTaskDifficulty) {
-      const difficulty = element("select");
-      difficulty.id = task.id + "-difficulty";
+      const difficultyControl = sliderField(grid, "Difficulty (0 = unrated, 1–10)",
+        task.id + "-difficulty", { min: 0, max: 10, step: 1,
+          value: validDifficulty(task.difficulty) ? task.difficulty : 0 },
+        difficultyText, "10 = hardest");
+      const difficulty = difficultyControl.input;
       difficulty.setAttribute("aria-describedby", "difficulty-scale");
-      difficultyOptions(difficulty, task.difficulty);
-      field(grid, "Difficulty (1–10)", difficulty);
-      difficulty.addEventListener("change", function () {
+      difficulty.addEventListener("input", function () {
         setDifficulty(task, difficulty.value);
         updateWorkloads();
         markChanged();
+      });
+      difficulty.addEventListener("change", function () {
         say("Task difficulty updated. Compare difficulty points in the workload summary.");
       });
     }
@@ -271,6 +345,7 @@
       }
       task.ownerId = newOwner.id;
       updateWorkloads();
+      updateHourLimits();
       markChanged();
       say("Assigned “" + task.title + "” to " + newOwner.label + ". Review the updated workloads.");
     });
@@ -363,11 +438,13 @@
   }
 
   function renderTasks() {
+    taskHourSliders.clear();
     taskList.replaceChildren(...state.tasks.map(buildTaskCard));
     if (state.tasks.length === 0) {
       taskList.append(element("p", "board-hint", "No tasks yet. Use the form below to add a sample task."));
     }
     updateWorkloads();
+    updateHourLimits();
   }
 
   function render() {
@@ -438,10 +515,20 @@
       move.task.ownerId = move.to.id;
       document.getElementById(move.task.id + "-owner").value = move.to.id;
       updateWorkloads();
+      updateHourLimits();
       markChanged();
     });
   }
 
-  if (newTaskDifficulty) difficultyOptions(newTaskDifficulty);
+  newTaskOwner.addEventListener("change", updateHourLimits);
+  newTaskHours.addEventListener("input", updateNewTaskHourDisplay);
+  if (newTaskDifficulty) {
+    function updateNewDifficultyDisplay() {
+      newTaskDifficultyValue.textContent = difficultyText(newTaskDifficulty.value);
+      newTaskDifficulty.setAttribute("aria-valuetext", newTaskDifficultyValue.textContent);
+    }
+    newTaskDifficulty.addEventListener("input", updateNewDifficultyDisplay);
+    updateNewDifficultyDisplay();
+  }
   render();
 })();
