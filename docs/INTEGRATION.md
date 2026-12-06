@@ -1,11 +1,11 @@
 # FairLoad — Version A / Version B Integration Contract (draft)
 
-**Status:** Proposed shared interface for integration. Created on `cesar-changes`; Aswath (`Asu245`) has not yet accepted or implemented this contract. If the other branch uses different fields, review both implementations together before merging.
+The Review 3 demos use this v1 interface. Teammate cross-review is pending.
 
 ## Responsibilities
 
 - **Cesar (`cocv22`), Version A:** manual task list, task entry/editing, task owner selector, member availability, workload calculations and display. No silent background suggestions.
-- **Aswath (`Asu245`), Version B:** suggested reassignment, confirm/edit/reject interaction, and saving/reloading approved plans. His exact implementation is his own choice until we agree on integration.
+- **Aswath (`Asu245`), Version B:** suggested reassignment, confirm/edit/reject interaction, and saving/reloading approved plans. Aswath contributed the design walkthrough. The Review 3 code proposal is available for teammate review.
 - **Both:** accessibility, phone checks, integrated testing and PR review. Do not push directly to `main`.
 
 ## Minimal data format (v1)
@@ -36,9 +36,9 @@
 - Completed work does **not** count toward remaining workload; completed or nontransferable tasks are ineligible for owner changes.
 - **Fair workload is relative to available hours, not equal hours.** The 8h/2h → 5h/5h example assumes equal member availability. Due-date assignment is **out of scope** for Version 1.
 
-## Contract for a future saved record (to discuss with Aswath)
+## Saved plan
 
-Recommended record shape:
+Record shape:
 
 ```js
 {
@@ -47,15 +47,13 @@ Recommended record shape:
   members: [ /* records above */ ],
   tasks: [ /* records above */ ],
   approvedChanges: [ /* optional human-approved owner-change log */ ],
-  savedAt: "2026-12-06T00:00:00.000Z" // actual save time when implemented
+  savedAt: "2026-12-06T00:00:00.000Z" // UTC time recorded on Save Plan
 }
 ```
 
-The Plan currently proposes separate browser storage keys `fairload-demo-plan-v1-A` and `fairload-demo-plan-v1-B`. Any integration must validate loaded data, handle storage failures and not claim an unsaved plan was saved.
+The demos use separate browser storage keys `fairload-demo-plan-v1-A` and `fairload-demo-plan-v1-B`. Any integration must validate loaded data, handle storage failures and not claim an unsaved plan was saved.
 
-**Important:** `cesar-changes` deliberately does **not** implement save/reload or Version B's recommendation engine. The Version A demo must clearly label unsaved edits as temporary until integration.
-
-## Shared calculation interface on this branch
+## Shared calculations and guidance
 
 `fairload-core.js` defines a `window.FairLoadCore` object:
 
@@ -66,11 +64,13 @@ The Plan currently proposes separate browser storage keys `fairload-demo-plan-v1
 - `formatHours(hours)` — readable display
 - `roundHours(hours)` — stable rounding for display
 
-The goal is to make it straightforward to adopt the same calculations in Version B **after both people review the proposed interface**.
+Both boards use `createDemo()` and `calculateWorkloads()`. The shared storage helper validates the saved plan before loading it, uses explicit Save Plan, and clears only the current version on reset. Invalid or blocked storage produces an error message.
 
-## Manual tests to run on Version A
+Both starter members have 8h of availability. Version B ranks moves by the reduction in the gap between the two members' utilization, while keeping the recipient within capacity. This allows a suitable move at 100% utilization and produces the required 5h/5h result from the 8h/2h sample. Ties follow the sample task and member order. Changing or rejecting a proposal leaves task ownership alone. Approval applies the move to the board, and Save Plan stores the reviewed plan.
 
-These are planned tests, not passed tests until actually run:
+## Acceptance checks
+
+See the Review 3 PRs for actual results from these scenarios:
 
 1. Initial sample: Member A = 8h, Member B = 2h; equal available hours = 8 each; utilization 100% and 25%.
 2. Move 3h unfinished transferable task from A to B → 5h/5h, both 62.5% capacity; no automatic approval.
@@ -86,4 +86,4 @@ These are planned tests, not passed tests until actually run:
 
 - [Shared Review 2 Plan](../plan.html#plan)
 - [Plan feedback issue #9](https://github.com/cocv22/is117_group_business/issues/9)
-- Peer review and teammate implementation will be linked after actual work, not anticipated.
+- The Build A/B project record tracks review and testing evidence.

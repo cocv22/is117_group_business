@@ -1,23 +1,38 @@
-/* FairLoad Version A — manual task assignment and workload dashboard.
- * This page is deliberately temporary: it does not write browser storage.
- * Future save/reload integration belongs to the shared team review.
- */
+/* Shared workload board for manual Version A and guided Version B. */
 (function () {
   "use strict";
 
   const core = window.FairLoadCore;
+  const storage = window.FairLoadStorage;
+  const version = document.body.dataset.demoVersion;
+  const isGuided = version === "B";
   const summary = document.getElementById("workload-summary");
   const taskList = document.getElementById("task-list");
   const form = document.getElementById("add-task-form");
   const status = document.getElementById("action-status");
   const reset = document.getElementById("reset-demo");
+  const save = document.getElementById("save-plan");
+  const planStatus = document.getElementById("plan-status");
+  const newTaskOwner = document.getElementById("new-task-owner");
 
-  if (!core || !summary || !taskList || !form || !status || !reset) {
-    throw new Error("The FairLoad Version A page is missing a required element or calculation helper.");
+  if (!core || !storage || !summary || !taskList || !form || !status || !reset ||
+      !save || !planStatus || !newTaskOwner || (isGuided && !window.FairLoadGuidance)) {
+    throw new Error("The FairLoad page is missing a required element or helper.");
   }
 
   let state = core.createDemo();
   let nextTaskId = 5;
+  let guidance;
+
+  try {
+    const saved = storage.load(version);
+    if (saved) {
+      state = saved;
+      sayPlan("Saved plan loaded from this browser.");
+    }
+  } catch {
+    sayPlan("Could not load a saved plan. The starter example is shown.", true);
+  }
 
   function element(tag, className, text) {
     const el = document.createElement(tag);
@@ -33,6 +48,24 @@
   function say(message, isError) {
     status.textContent = message;
     status.classList.toggle("error", Boolean(isError));
+  }
+
+  function sayPlan(message, isError) {
+    if (planStatus.textContent !== message) planStatus.textContent = message;
+    planStatus.classList.toggle("error", Boolean(isError));
+  }
+
+  function markChanged() {
+    sayPlan("Unsaved changes. Select Save Plan to keep them in this browser.");
+    if (guidance) guidance.invalidate();
+  }
+
+  function memberOptions(select) {
+    select.replaceChildren(...state.members.map(function (member) {
+      const option = element("option", null, member.label);
+      option.value = member.id;
+      return option;
+    }));
   }
 
   function updateWorkloads() {
@@ -78,7 +111,7 @@
     const percent = element("span", "utilization");
 
     const capacityWrap = element("div", "board-capacity");
-    const label = element("label", null, "Available hours");
+    const label = element("label", null, "Available hours for " + member.label);
     const hours = element("input");
     hours.type = "number";
     hours.id = "capacity-" + member.id;
@@ -98,6 +131,7 @@
       member.availableHours = next;
       hours.value = String(next);
       updateWorkloads();
+      markChanged();
       say(member.label + " now has " + hoursText(next) + " available for this demo project.");
     });
 
@@ -142,22 +176,20 @@
       task.estimatedHours = next;
       estimate.value = String(next);
       updateWorkloads();
+      markChanged();
       say("Estimated hours updated. Remaining workloads have been recalculated.");
     });
 
     const owner = element("select");
     owner.id = task.id + "-owner";
-    for (const member of state.members) {
-      const option = element("option", null, member.label);
-      option.value = member.id;
-      owner.append(option);
-    }
+    memberOptions(owner);
     owner.value = task.ownerId;
     field(grid, "Assigned to", owner);
     owner.addEventListener("change", function () {
-      if (!core.canTransfer(task)) {
+      if (isGuided || !core.canTransfer(task)) {
         owner.value = task.ownerId;
-        say("Only unfinished tasks marked transferable can change owner.", true);
+        say(isGuided ? "Approve a suggestion to change the owner." :
+          "Only unfinished tasks marked transferable can change owner.", true);
         return;
       }
       const newOwner = state.members.find(function (m) { return m.id === owner.value; });
@@ -168,7 +200,8 @@
       }
       task.ownerId = newOwner.id;
       updateWorkloads();
-      say("Assigned “" + task.title + "” to " + newOwner.label + ". Review workloads above. Changes are not saved yet.");
+      markChanged();
+      say("Assigned “" + task.title + "” to " + newOwner.label + ". Review the updated workloads.");
     });
 
     const progressSelect = element("select");
@@ -187,6 +220,7 @@
       task.status = progressSelect.value;
       updateTaskStatus();
       updateWorkloads();
+      markChanged();
       say(task.status === "completed"
         ? "Completed work no longer counts toward unfinished workload."
         : "The task is unfinished again and counts toward the owner's workload.");
@@ -205,8 +239,9 @@
     toggle.addEventListener("change", function () {
       task.transferable = toggle.checked;
       updateTaskStatus();
+      markChanged();
       say(task.transferable
-        ? "This unfinished task may be reassigned manually."
+        ? "This task can be reassigned while it is unfinished."
         : "This task is now protected from owner changes.");
     });
 
@@ -216,12 +251,15 @@
       const completed = task.status === "completed";
       progress.textContent = completed ? "Completed" : "Unfinished";
       progress.classList.toggle("done", completed);
-      owner.disabled = !core.canTransfer(task);
-      hint.textContent = completed
-        ? "Completed tasks are not counted as remaining work."
-        : task.transferable
-          ? "You may change this task's owner."
-          : "Owner is locked while this task is nontransferable.";
+      owner.disabled = isGuided || !core.canTransfer(task);
+      if (completed) {
+        hint.textContent = "Completed tasks are not counted as remaining work.";
+      } else if (!task.transferable) {
+        hint.textContent = "Owner is locked while this task is nontransferable.";
+      } else {
+        hint.textContent = isGuided ? "Review a suggestion to change this task’s owner." :
+          "You may change this task's owner.";
+      }
     }
     updateTaskStatus();
 
@@ -238,13 +276,15 @@
       task.title = text.slice(0, 100);
       title.value = task.title;
       remove.setAttribute("aria-label", "Remove " + task.title);
+      markChanged();
       say("Task description updated.");
     });
     remove.addEventListener("click", function () {
       state.tasks = state.tasks.filter(function (item) { return item.id !== task.id; });
       renderTasks();
       document.getElementById("new-task-title").focus();
-      say("Removed “" + task.title + "” from this temporary demo.");
+      markChanged();
+      say("Removed “" + task.title + "” from the demo.");
     });
     footer.append(hint, remove);
     card.append(heading, grid, footer);
@@ -261,6 +301,7 @@
 
   function render() {
     summary.replaceChildren(...state.members.map(buildMemberCard));
+    memberOptions(newTaskOwner);
     renderTasks();
   }
 
@@ -268,11 +309,14 @@
     event.preventDefault();
     const title = document.getElementById("new-task-title").value.trim();
     const hours = core.validateHours(document.getElementById("new-task-hours").value);
-    const owner = document.getElementById("new-task-owner").value;
+    const owner = newTaskOwner.value;
     const transferable = document.getElementById("new-task-transferable").checked;
     if (!title || title.length > 100 || hours === null || !state.members.some(function (m) { return m.id === owner; })) {
       say("Check the new task: enter a description, valid positive hours, and a team member.", true);
       return;
+    }
+    while (state.tasks.some(function (task) { return task.id === "task-" + nextTaskId; })) {
+      nextTaskId++;
     }
     state.tasks.push({
       id: "task-" + nextTaskId++,
@@ -285,17 +329,45 @@
     form.reset();
     renderTasks();
     document.getElementById("new-task-title").focus();
-    say("Added “" + title + "”. Totals updated; this change is not saved after refresh.");
+    markChanged();
+    say("Added “" + title + "”. The workload totals have updated.");
+  });
+
+  save.addEventListener("click", function () {
+    try {
+      storage.save(version, state);
+      sayPlan("Plan saved in this browser. Reload this page to see it again.");
+    } catch {
+      sayPlan("Could not save this plan. Your changes are still on this page.", true);
+    }
   });
 
   reset.addEventListener("click", function () {
+    try {
+      storage.clear(version);
+    } catch {
+      say("Could not clear the saved plan. Your board was kept as it is.", true);
+      sayPlan("Could not clear the saved plan. Your board was kept as it is.", true);
+      return;
+    }
     state = core.createDemo();
     nextTaskId = 5;
     form.reset();
     render();
     reset.focus();
+    if (guidance) guidance.reset();
+    sayPlan("Saved plan cleared. The starter example is shown.");
     say("Example reset to 8h for Member A and 2h for Member B, with 8h available each.");
   });
+
+  if (isGuided) {
+    guidance = window.FairLoadGuidance.connect(function () { return state; }, function (move) {
+      move.task.ownerId = move.to.id;
+      document.getElementById(move.task.id + "-owner").value = move.to.id;
+      updateWorkloads();
+      markChanged();
+    });
+  }
 
   render();
 })();

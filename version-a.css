@@ -68,3 +68,9 @@
 @media(max-width:680px){.board-tasks{grid-template-columns:1fr}.board-hero{padding:43px 0 38px}.board-layout{padding-top:20px}.board-section{margin:25px 0}.board-finish{flex-direction:column;align-items:flex-start}.board-form{grid-template-columns:1fr}.board-form .board-field:first-child{grid-column:auto}.board-member{padding:19px}}
 @media(max-width:390px){.task-grid{grid-template-columns:1fr}.task-field--wide{grid-column:auto}.board-member-foot{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.board-meter-fill{transition:none}}
+
+.board-guidance .board-field{max-width:34rem}
+.guidance-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.board-finish .board-primary{flex-shrink:0}
+.board-finish .board-save-status{margin-top:8px;font-weight:700}
+.board-finish .board-save-status.error{color:#993d30}
