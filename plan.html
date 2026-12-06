@@ -22,7 +22,7 @@
         <p class="eyebrow">IS117-005 · Group Business · Review 2 · December 6, 2026</p>
         <h1>Plan one task.<br>Compare two paths.</h1>
         <p class="research-lead">FairLoad helps a student team compare <strong>unfinished work with each member's available time</strong>, agree on a manageable reassignment, and keep a demo plan visible after reloading.</p>
-        <p class="research-status"><strong>Status:</strong> Written plan only. Versions A and B and saved-plan functionality are <strong>not implemented</strong>. A reviewer said the simpler Section 4 was easier to understand and explained the customer task. Their explanation revealed questions about equal workloads and due dates, which are clarified below. A retry on these new clarifications and teammate acceptance are <strong>still pending</strong>. The work split below is proposed, not a claim about completed work.</p>
+        <p class="research-status"><strong>Plan and development status:</strong> This is the published written Plan. A separate <a href="https://github.com/cocv22/is117_group_business/pull/13">Version A manual-board prototype (PR #13)</a> has been implemented on <code>cesar-changes</code> but is not merged or deployed. <a href="https://github.com/cocv22/is117_group_business/pull/14">Aswath's Version B walkthrough (PR #14)</a> is a design sketch, not a working Version B. The suggested moves and saved-plan reload are not implemented. Both students' proposed responsibilities were accepted according to the coordinator; the newest peer clarification retry and teammate cross-tests are still pending.</p>
         <div class="actions"><a class="button button-primary" href="#approaches">Compare A and B</a><a class="button button-outline" href="#stories">Review the checks</a></div>
       </div>
     </section>
@@ -115,7 +115,7 @@
         <div class="soft-panel">
           <h3>One useful thing to measure — planned</h3>
           <p>Use a stopwatch to record how long it takes a reviewer to move a suitable task, save the revised plan, and find it again after reloading. Compare the same task in Versions A and B, and note any confusing steps.</p>
-          <p class="small-note">These are future checks. No time measurements, phone results, keyboard tests, or saved-plan tests have been completed yet.</p>
+          <p class="small-note">This is the Plan's proposed comparison, not an A/B test result. Version A's open PR #13 reports Codex-run desktop and 375px browser checks, including keyboard behavior; these are development checks reported in that PR, not independently completed teammate cross-tests. No A/B stopwatch comparison or saved-plan reload test has been completed.</p>
         </div>
       </div>
       <details class="technical-notes">
@@ -125,10 +125,10 @@
       </details>
     </section>
     <section class="section shell" id="team">
-      <div class="section-heading"><p class="eyebrow">05 / Fair division of work</p><h2>Different owners and reviewers.</h2><p><strong>Proposed responsibilities awaiting teammate confirmation.</strong> Each member should design, code and test a meaningful part; the reviewer is always the other member.</p></div>
+      <div class="section-heading"><p class="eyebrow">05 / Fair division of work</p><h2>Different owners and reviewers.</h2><p><strong>Work split accepted by both teammates, as reported by cocv22 on December 6, 2026.</strong> These are agreed responsibilities, not claims that every task is completed. Both will design, code, test and cross-review meaningful portions.</p></div>
       <div class="table-scroll">
         <table class="evidence-table plan-table">
-          <thead><tr><th scope="col">Task / deliverable</th><th scope="col">Proposed owner</th><th scope="col">Different reviewer</th><th scope="col">How it will be checked</th></tr></thead>
+          <thead><tr><th scope="col">Task / deliverable</th><th scope="col">Agreed owner</th><th scope="col">Different reviewer</th><th scope="col">How it will be checked</th></tr></thead>
           <tbody>
             <tr><td>Sketch Version A's task board and responsive layout.</td><td>Cesar Carrillo · <code>cocv22</code></td><td>Aswath · <code>Asu245</code></td><td>Compare the mockup to S1–S4 and check 375px layout.</td></tr>
             <tr><td>Implement task inputs, owner controls, validation and workload totals shared by A/B.</td><td>Cesar Carrillo · <code>cocv22</code></td><td>Aswath · <code>Asu245</code></td><td>Run 8h/2h sample, invalid field, and manual 5h/5h transfer.</td></tr>
@@ -139,7 +139,7 @@
           </tbody>
         </table>
       </div>
-      <p class="note"><strong>Contribution record:</strong> <strong>cocv22</strong> selected the FairLoad pivot and requested AI-assisted research and this draft plan; see the repository changes. <strong>Asu245</strong> previously supplied actual feedback in <a href="https://github.com/cocv22/is117_group_business/issues/3">issue #3</a> and <a href="https://github.com/cocv22/is117_group_business/issues/4">issue #4</a> for the <em>former T-shirt concept</em>. No FairLoad code, teammate acceptance, or cross-test from Asu245 is claimed. Tasks above are <strong>proposed allocations, not completed contributions</strong>.</p>
+      <p class="note"><strong>Actual contributions (December 6, 2026):</strong> <strong>Cesar Carrillo (<code>cocv22</code>)</strong> coordinated the FairLoad concept, AI-assisted research and planning, accepted peer feedback decisions and built the manual Version A prototype on <a href="https://github.com/cocv22/is117_group_business/pull/13">PR #13</a> (task editing, calculations, responsive interface and focus fix). That PR documents local Codex browser and unit-test results; independent teammate review is pending. <strong>Aswath (<code>Asu245</code>)</strong> contributed a written Version B approval-flow sketch in <a href="https://github.com/cocv22/is117_group_business/pull/14">PR #14</a>; its guided application and storage/reload functionality remain future tasks. Both PRs are open and not merged. The division above was agreed according to cocv22; neither teammate cross-test is claimed complete. Aswath's earlier <a href="https://github.com/cocv22/is117_group_business/issues/3">issue #3</a> and <a href="https://github.com/cocv22/is117_group_business/issues/4">issue #4</a> concerned the archived T-shirt concept, not FairLoad.</p>
     </section>
     <section class="section shell" id="feedback">
       <div class="section-heading"><p class="eyebrow">06 / Feedback, AI review and next actions</p><h2>Real feedback is still necessary.</h2></div>
@@ -156,19 +156,21 @@
           <h3>AI-assisted reasoning and limits</h3>
           <p>ChatGPT helped compare the Asana/ClickUp/monday.com research with the proposed A/B workflow, draft these user stories and suggest capacity-aware reassignment with a mandatory approval step.</p>
           <p><strong>AI suggestion to check:</strong> using estimated hours plus available capacity is more defensible than equalizing task counts. The rule remains a <em>proposal</em>; the students need to inspect the constraints, revise the plan and approve what should be coded.</p>
-          <p><strong>Not checked yet:</strong> reviewer understanding of the newest fairness and due-date clarifications, teammate agreement, algorithm correctness, accessibility, mobile behavior, storage persistence or time-to-completion. The feedback described above is a review of the <em>plan</em>, not the working application.</p>
+          <p><strong>What remains to check:</strong> the outside peer's retry on the newest fairness and due-date clarifications; a teammate's independent review and cross-test of PR #13; actual Version B suggestion/approval and saved-plan functionality; and an A/B completion-time comparison. The work split has been accepted as reported by cocv22. PR #13 reports local tests but they do not establish a fully integrated or deployed application.</p>
         </div>
       </div>
       <div class="record-links space-top">
         <h3>Linked shared evidence</h3>
         <a href="research.html">Research record — three original sources and design implications <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/cocv22/is117_group_business">GitHub source and change history <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/cocv22/is117_group_business/pull/13">Cesar: Version A manual-board work and test report (open PR #13) <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/cocv22/is117_group_business/pull/14">Aswath: Version B written flow sketch (open PR #14) <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/cocv22/is117_group_business/issues/7">FairLoad research peer request #7 (pending) <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/cocv22/is117_group_business/issues/9">FairLoad Plan peer request #9 (pending) <span aria-hidden="true">↗</span></a>
         <a href="archive/never-say-never/index.html">Prior submitted T-shirt research (archive) <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="shell footer-row"><span>FairLoad · Review 2 Plan</span><span>Review status: proposed · no functional prototype yet</span></div></footer>
+  <footer class="footer"><div class="shell footer-row"><span>FairLoad · Review 2 Plan</span><span>Review status: Plan published · Version A in PR #13 · Version B sketch in PR #14</span></div></footer>
 </body>
 </html>
