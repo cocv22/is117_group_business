@@ -29,6 +29,10 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
+      # GitHub's artifact metadata endpoint can lag briefly behind a successful upload.
+      # Avoid deploying before the uploaded Pages artifact becomes discoverable.
+      - name: Allow Pages artifact metadata to settle
+        run: sleep 15
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
