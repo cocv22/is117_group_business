@@ -18,9 +18,9 @@
 - **Same task, two approaches:** A is a manual workload board and owner selector; B provides a transparent, optional suggestion with approve/edit/reject controls. Both have identical synthetic input data, a saved-plan format and success criteria.
 - **Five planned user stories:** explain the service; enter available capacity; enter unfinished tasks; review a reassignment; save and recover the plan after reload. The 8h/2h to 5h/5h example assumes equal capacity; with different availability, compare workloads relative to available hours. Due-date assignment is **deferred**.
 - **Tools and safeguards:** HTML, CSS and vanilla JavaScript; localStorage with per-version keys; fictional task data only, no grades, private schedules, real coworker profiles, payment or remote submissions.
-- **Proposed division:** cocv22 handles manual board/task validation; Asu245 handles guided suggestions and plan storage. Each also has design tasks and cross-reviews the other's work. **The teammate has not yet confirmed or completed these assignments.**
+- **Agreed division:** As reported by cocv22 on December 6, Aswath accepted the planned split: cocv22 handles the Version A manual board/task validation; Asu245 handles Version B's guided suggestions and planned storage/reload. Each is responsible for reviewing and testing the other's work. Agreement is recorded; completed coding and cross-tests are not assumed.
 - **Peer feedback on Plan:** [issue #9](https://github.com/cocv22/is117_group_business/issues/9) records the request to simplify Section 4, the reviewer's positive retry on that wording, and their customer-task explain-back. **Approved follow-up:** defer assigning due dates to a later version and explain fairness as assigned hours relative to each member's available hours, not necessarily equal hours. A reviewer retry on these newest clarifications and the reviewer's identity remain pending.
-- **Checks and metric planned:** keyboard controls, 375px phone layout, post-reload persistence, and time-to-complete measured with a stopwatch. No real results have been recorded.
+- **Checks and metric planned:** keyboard controls, 375px phone layout, post-reload persistence, and time-to-complete measured with a stopwatch. Version A's [PR #13](https://github.com/cocv22/is117_group_business/pull/13) reports local Codex browser and unit tests; teammate verification, B's working features, cross-version timing, and saved-plan reload are still pending.
 - **AI use:** ChatGPT proposed alternatives and draft specifications from our documented research; students are responsible for reviewing and deciding what to implement before asking for code.
 
 ## New FairLoad research — December 6, 2026
@@ -54,10 +54,10 @@ Both versions should support the same complete task and save the team-approved p
 
 ## Team contribution status
 
-- **cocv22:** Proposed the FairLoad pivot and requested its initial documentation and concept-page draft with ChatGPT assistance. Future design and coding decisions need explicit review.
-- **Asu245:** Contributed earlier feedback on the previous Never Say Never research in [issue #3](https://github.com/cocv22/is117_group_business/issues/3) and [issue #4](https://github.com/cocv22/is117_group_business/issues/4). No FairLoad-specific design, implementation or testing is attributed yet.
+- **cocv22:** Proposed FairLoad, coordinated AI-assisted research/Plan drafting and accepted the feedback decisions. Implemented Version A's fictional manual board, core workload calculations and keyboard-focus fix in [PR #13](https://github.com/cocv22/is117_group_business/pull/13), with Codex-reported local tests. The PR remains open pending cross-review.
+- **Asu245:** Contributed the written Version B suggested-move/approval walkthrough in [PR #14](https://github.com/cocv22/is117_group_business/pull/14). Aswath's guided interface, saving and cross-tests remain incomplete/unverified. Earlier feedback in [issue #3](https://github.com/cocv22/is117_group_business/issues/3) and [issue #4](https://github.com/cocv22/is117_group_business/issues/4) applies only to the archived Never Say Never project.
 
-**Collaboration plan (not yet agreed):** Both members must make identifiable design, development, testing and review contributions. Changes should enter through a branch and pull request where possible. The project owner will review teammate changes before integrating them; contributions and checks will be recorded in the shared project document.
+**Collaboration agreement (reported by cocv22 on December 6):** Both members accepted separate feature branches with meaningful design, development, test and review responsibilities. Both [PR #13](https://github.com/cocv22/is117_group_business/pull/13) and [PR #14](https://github.com/cocv22/is117_group_business/pull/14) are open. Reviews and tests must be documented before integration; the agreement itself is not evidence of completed cross-testing.
 
 ## Earlier submitted research — preserved, not rewritten
 
