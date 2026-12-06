@@ -10,6 +10,21 @@
 - **Suggested scope:** Team members and available hours → unfinished tasks and estimated effort → workload visualization → rule-based redistribution suggestion → human review → saved demo plan and reload check.
 - **Principle:** Consider availability, task complexity, skills, and transferability. Do not label a teammate “incompetent,” infer motive from workload, or automatically reassign completed tasks.
 
+## Independent Version A development (cesar-changes branch)
+
+**Author:** `cocv22`. **Status:** first working code draft; **not merged to `main` or deployed to GitHub Pages**. Aswath's Version B and shared saving functionality are not included.
+
+- [Version A page](version-a.html) — manual task dashboard, synthetic sample and explicit unsaved status.
+- [Version A interaction code](version-a.js) — add/edit/remove tasks; edit capacity, status, transferability, and task owners.
+- [Shared calculation draft](fairload-core.js) — computes remaining hours and percent of capacity.
+- [Version A styles](version-a.css) — responsive phone layout and keyboard focus styles.
+- [Proposed integration contract](docs/INTEGRATION.md) — data format and distinct owner/reviewer responsibilities; awaiting Aswath's review.
+- [Core calculation test file](tests/fairload-core.test.cjs) — can be run with `node --test tests/fairload-core.test.cjs`.
+
+**How to try locally:** Check out branch `cesar-changes` in VS Code and open `version-a.html` in a browser or using Live Server. Changing an unfinished transferable 3-hour task owner from Member A to B should update the remaining hours from 8h/2h to 5h/5h. Changing B's available hours from 8 to 4 should show 125% utilization for B. Use Reset example to start over.
+
+**Validation to date:** Source files were fetched and checked for expected IDs, asset links, and JavaScript parse validity; core calculations were exercised on the fictional sample and passed. Real keyboard/phone walkthroughs and the saved-plan reload test have **not** been run. Do not call this a fully working or published final A/B comparison until the partner's functionality is integrated and tested.
+
 ## Review 2 — Plan (December 6, 2026)
 
 [Open the Plan section of the shared project site](plan.html#plan). This is the single direct link to paste in Canvas once the Plan PR is merged and the site deployed.

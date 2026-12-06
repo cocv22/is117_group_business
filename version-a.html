@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FairLoad Version A: an interactive manual workload board with fictional project tasks and capacity-based workload totals.">
+  <title>FairLoad — Version A Manual Workload Board</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="version-a.css">
+  <script src="fairload-core.js" defer></script>
+  <script src="version-a.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the workload board</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="index.html" aria-label="FairLoad homepage"><span class="mark" aria-hidden="true">≍</span><span>Fair<span class="brand-accent">Load</span></span></a>
+      <nav aria-label="Navigation"><a href="index.html">Concept</a><a href="research.html">Research</a><a href="plan.html#plan">Plan</a><a href="version-a.html" aria-current="page">Version A</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="board-hero">
+      <div class="shell board-hero-inner">
+        <div>
+          <p class="eyebrow">FairLoad / Working prototype / Version A</p>
+          <h1>Make the workload make sense.</h1>
+          <p>See what is left to do, how many hours each person has available, and who is responsible for each task. In this version, <strong>you decide</strong> whether work should move.</p>
+        </div>
+        <div class="board-scope">
+          <strong>Manual board — in development</strong>
+          <p>This is a fictional classroom example. Changes update this page, but <strong>are not saved after reload yet</strong>. Saving will be added when we review and integrate the team's storage feature.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell board-layout">
+      <section class="board-section" aria-labelledby="summary-title">
+        <div class="board-section-head">
+          <div>
+            <p class="eyebrow">Step 1 · Current workload</p>
+            <h2 id="summary-title">Hours and availability</h2>
+            <p>Fairness depends on time available, not everyone having the same number of assigned hours.</p>
+          </div>
+          <button type="button" id="reset-demo" class="board-secondary">Reset example</button>
+        </div>
+        <div id="workload-summary" class="board-summary" aria-label="Workload by member"></div>
+        <p class="board-hint">Percentage = unfinished task hours ÷ available hours. More than 100% means more work is assigned than that person has time for.</p>
+      </section>
+
+      <section class="board-section" aria-labelledby="tasks-title">
+        <div class="board-section-head">
+          <div>
+            <p class="eyebrow">Step 2 · Edit the work</p>
+            <h2 id="tasks-title">Tasks and assignments</h2>
+            <p>Change the owner of any <strong>unfinished, transferable</strong> task. Mark completed work to remove it from the remaining workload totals.</p>
+          </div>
+        </div>
+        <div id="task-list" class="board-tasks"></div>
+      </section>
+
+      <section class="board-section" aria-labelledby="add-title">
+        <div class="board-section-head">
+          <div>
+            <p class="eyebrow">Step 3 · Add work</p>
+            <h2 id="add-title">Add a sample task</h2>
+            <p>Use fictional task names only. No personal profiles or due dates are collected.</p>
+          </div>
+        </div>
+        <form id="add-task-form" class="board-form">
+          <div class="board-field">
+            <label for="new-task-title">Task description</label>
+            <input id="new-task-title" type="text" name="title" maxlength="100" placeholder="e.g., Check the page layout" required>
+          </div>
+          <div class="board-field">
+            <label for="new-task-hours">Estimated hours</label>
+            <input id="new-task-hours" type="number" name="hours" min="0.01" step="0.01" max="1000" placeholder="e.g., 2" required>
+          </div>
+          <div class="board-field">
+            <label for="new-task-owner">Assigned member</label>
+            <select id="new-task-owner" name="owner" required>
+              <option value="member-a">Member A</option>
+              <option value="member-b">Member B</option>
+            </select>
+          </div>
+          <div class="board-field board-field-checkbox">
+            <label for="new-task-transferable"><input id="new-task-transferable" type="checkbox" name="transferable" checked> Can be reassigned</label>
+          </div>
+          <button class="board-primary" type="submit">Add task</button>
+        </form>
+      </section>
+
+      <section class="board-finish" aria-labelledby="finish-title">
+        <div>
+          <p class="eyebrow">Next step · Save a reviewed plan</p>
+          <h2 id="finish-title">A plan the team can review</h2>
+          <p>Your edits are reflected in the totals above. The <strong>Save Plan</strong> step is reserved for our shared integration work and is not available in this Version A draft. Refreshing the page restores the starter sample.</p>
+        </div>
+        <a href="plan.html#plan" class="board-secondary">See the agreed project plan</a>
+      </section>
+
+      <p class="board-status" id="action-status" role="status" aria-live="polite">Starting with a fictional 8-hour / 2-hour workload example.</p>
+      <p class="board-footnote">FairLoad does not grade teammates, assign due dates, or automatically move work. Changes in this demonstration do not notify anyone.</p>
+    </div>
+  </main>
+  <footer class="footer"><div class="shell footer-row"><span>FairLoad · Version A draft</span><span>Created on the independent cesar-changes branch</span></div></footer>
+</body>
+</html>
