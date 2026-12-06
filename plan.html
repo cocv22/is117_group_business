@@ -21,8 +21,8 @@
       <div class="shell">
         <p class="eyebrow">IS117-005 · Group Business · Review 2 · December 6, 2026</p>
         <h1>Plan one task.<br>Compare two paths.</h1>
-        <p class="research-lead">FairLoad helps a student team review <strong>unfinished task hours</strong>, make an agreed reassignment, and keep a demo plan visible after reloading.</p>
-        <p class="research-status"><strong>Status:</strong> Written plan only. Versions A and B and saved-plan functionality are <strong>not implemented</strong>. One reviewer reported wording concerns; a full task explain-back, reviewer retry, and teammate acceptance are <strong>not yet recorded</strong>. The work split below is proposed, not a claim about completed work.</p>
+        <p class="research-lead">FairLoad helps a student team compare <strong>unfinished work with each member's available time</strong>, agree on a manageable reassignment, and keep a demo plan visible after reloading.</p>
+        <p class="research-status"><strong>Status:</strong> Written plan only. Versions A and B and saved-plan functionality are <strong>not implemented</strong>. A reviewer said the simpler Section 4 was easier to understand and explained the customer task. Their explanation revealed questions about equal workloads and due dates, which are clarified below. A retry on these new clarifications and teammate acceptance are <strong>still pending</strong>. The work split below is proposed, not a claim about completed work.</p>
         <div class="actions"><a class="button button-primary" href="#approaches">Compare A and B</a><a class="button button-outline" href="#stories">Review the checks</a></div>
       </div>
     </section>
@@ -31,17 +31,17 @@
       <div class="two-col">
         <div>
           <p class="intro"><strong>Primary customer:</strong> a student coordinating a two-to-five-person class project where unfinished work may be unevenly assigned.</p>
-          <p><strong>Need:</strong> understand each member's estimated remaining workload, check available time, and make a manageable team-approved change rather than blame a person.</p>
+          <p><strong>Need:</strong> see how much unfinished work each member has <em>compared with the time they have available</em>, then discuss an appropriate change without judging anyone's ability or motivation.</p>
           <p><strong>Brand promise:</strong> “Clear tasks. Fairer teamwork.” Character: helpful guide. Voice: <em>clear, respectful, practical</em>.</p>
         </div>
         <div class="soft-panel">
           <h3>Definition of finished</h3>
-          <p>The user sees a <strong>saved demo plan</strong> listing task owners and before/after workloads. They can reopen the page in the same browser and still find the updated plan.</p>
+          <p>The user sees a <strong>saved demo plan</strong> listing the original members, assigned tasks, and before/after workload relative to available hours. The plan remains visible after reloading in the same browser. Hours <strong>do not have to be identical</strong> for the plan to be manageable.</p>
           <p>A saved plan means <strong>the user approved these demo assignments</strong>, not that real teammates agreed or were notified. No real team-performance judgment is made.</p>
-          <p class="small-note">Scope: a browser-only class prototype. No accounts, live invitations, email, payments, or AI model training.</p>
+          <p class="small-note"><strong>First-version scope:</strong> task ownership, estimated effort, available hours and a saved plan. <strong>Due-date assignment is deferred</strong> to a possible later version. No accounts, invitations, email, payments or AI model training.</p>
         </div>
       </div>
-      <div class="research-warning"><strong>Same demonstration task in both versions:</strong> Given a synthetic two-member team with ten estimated unfinished hours (A = 8h and B = 2h) and equal capacity, transfer a suitable 3-hour task, approve a 5h/5h assignment, save the plan, reload, and show the saved result. This is hypothetical—not a test of real teammates.</div>
+      <div class="research-warning"><strong>Same demonstration task in both versions:</strong> Given a fictional team with 10 estimated unfinished hours (A = 8h; B = 2h) and <strong>equal available time</strong>, transfer a suitable 3-hour task, approve a 5h/5h assignment, save it, reload, and show the result. <strong>Why equal hours here?</strong> Both members have equal capacity in this sample. When members have different available hours, FairLoad compares the work as a share of each person's time instead of forcing a 50/50 split. This is hypothetical—not a real team assessment.</div>
     </section>
     <section class="section shell" id="approaches">
       <div class="section-heading"><p class="eyebrow">02 / Two ways to complete the same task</p><h2>Manual control versus guided review.</h2><p>The goal, initial dataset, fields, labels, saved record and completion criteria remain the same. Only the method for finding an assignment change differs.</p></div>
@@ -66,7 +66,8 @@
       <div class="soft-panel space-top">
         <h3>Provisional choice to evaluate</h3>
         <p><strong>Version B</strong> may be more helpful when a student cannot identify a reasonable transfer; however, both versions must expose the same editable task details and allow manual correction. We have <strong>not</strong> selected a final winner. The team and peer review will determine what to build and keep.</p>
-        <p><strong>Small, transparent suggestion rule:</strong> Consider only unfinished tasks explicitly marked transferable. Propose a move from higher to lower capacity utilization when it improves the more heavily loaded member's situation and is permitted by the new owner's available hours. Otherwise say “No suitable move found.” Never apply the suggestion without approval. This is a planning rule, not implemented code.</p>
+        <p><strong>How fairness is estimated:</strong> Compare each person's assigned task hours with the hours they say they have available. For example, 4 assigned hours out of 4 available means a full workload (100%), while 4 assigned hours out of 8 available means half their capacity (50%). <strong>Equal assigned hours are not always equally manageable.</strong></p>
+        <p><strong>Small, transparent suggestion rule:</strong> Consider only unfinished tasks marked transferable. Suggest a move that reduces overload relative to available time without exceeding the new owner's capacity; otherwise show “No suitable move found.” The team can edit or reject every suggestion. These are proposed rules, not functioning code.</p>
       </div>
     </section>
     <section class="section shell" id="stories">
@@ -75,15 +76,15 @@
         <table class="evidence-table plan-table">
           <thead><tr><th scope="col">Story / user need</th><th scope="col">Steps the user takes</th><th scope="col">Expected result / acceptance check</th></tr></thead>
           <tbody>
-            <tr><td><strong>S1 — Understand FairLoad</strong><br>As a coordinator, I want to know what FairLoad does so I can decide whether the demo fits my project.</td><td>Open A or B; read the purpose, the demo-only status, and the main action.</td><td>User can identify the task as <strong>reviewing and saving assignments</strong>, not grading coworkers or automatically contacting them.</td></tr>
-            <tr><td><strong>S2 — Set team capacity</strong><br>As a coordinator, I want to enter available hours so estimates reflect different schedules.</td><td>View Member A and B; enter/edit available hours; attempt a blank, zero or invalid value.</td><td>Valid positive hours recalculate utilization; invalid or missing capacity shows a clear error and cannot produce a misleading percentage.</td></tr>
+            <tr><td><strong>S1 — Understand FairLoad</strong><br>As a coordinator, I want to know what FairLoad does so I can decide whether the demo fits my project.</td><td>Open A or B; read the purpose, the demo-only status, and the main action.</td><td>User identifies the task as <strong>reviewing and saving manageable assignments</strong>, not grading coworkers, contacting them or assigning due dates in this first version.</td></tr>
+            <tr><td><strong>S2 — Set team capacity</strong><br>As a coordinator, I want to enter available hours so estimates reflect different schedules.</td><td>View Member A and B; enter/edit available hours; attempt a blank, zero or invalid value.</td><td>Positive available hours recalculate each person's load as <strong>assigned hours ÷ available hours</strong>. Example: 4h/4h = 100%, 4h/8h = 50%. Invalid or missing hours show an error instead of a misleading percentage.</td></tr>
             <tr><td><strong>S3 — Enter unfinished work</strong><br>As a member, I want to describe tasks and their effort so I can see a realistic workload.</td><td>Enter a task, estimated hours, owner, and transferability; edit or remove the task.</td><td>Tasks of 3h + 3h + 2h for A and 2h for B display <strong>8h and 2h</strong>. Invalid estimates are rejected; completed tasks are not eligible for automatic suggestion.</td></tr>
-            <tr><td><strong>S4 — Review and change assignments</strong><br>As a coordinator, I want to compare workloads and approve a reassignment so I can propose a manageable split.</td><td>In A, change a task owner manually; in B, request one suggestion and accept/edit/reject it.</td><td>A valid 3h transfer updates 8h/2h to <strong>5h/5h</strong>; rejecting B's suggestion leaves ownership unchanged. Both display the changed task and new totals.</td></tr>
+            <tr><td><strong>S4 — Review and change assignments</strong><br>As a coordinator, I want to compare workloads and approve a reassignment so I can propose a manageable split.</td><td>In A, change a task owner manually; in B, request one suggestion and accept/edit/reject it.</td><td>With <strong>equal availability</strong>, a suitable 3h transfer updates 8h/2h to <strong>5h/5h</strong>. With different availability, the reviewer sees percentages and is <strong>not forced into equal hours</strong>. Rejecting B's suggestion leaves the owner unchanged; both views update the totals only after a user change.</td></tr>
             <tr><td><strong>S5 — Save and revisit the plan</strong><br>As a coordinator, I want to recover my demo choices so they do not disappear when I refresh.</td><td>Select Save Plan; refresh the page; open the saved plan; optionally reset the demo.</td><td>The same task owners, estimates and totals reappear in the same browser. Missing storage permission is reported rather than falsely claiming success; reset restores the starter sample.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note"><strong>Scope boundary:</strong> No teammate scoring, automatic reassignment, real member profiles, backend authentication, messages to teammates, or prediction of incompetence. A transfer is a proposed change to the plan, not proof that someone has agreed to perform it.</p>
+      <p class="note"><strong>Scope boundary:</strong> <strong>Due dates are deferred</strong> to a later enhancement; the first version handles task owners, estimated effort and available hours. No teammate scoring, automatic reassignment, real member profiles, backend authentication, messages to teammates or prediction of competence. A saved transfer is a proposed plan—not proof that a teammate agreed to do the work.</p>
     </section>
     <section class="section shell" id="tools">
       <div class="section-heading">
@@ -147,14 +148,15 @@
           <h3>Peer explain-back task</h3>
           <p>Ask a real classmate to read this plan and explain in their own words: <strong>Who is FairLoad for? What action do they take? What does a successful saved plan show? How do A and B differ?</strong></p>
           <p><strong><a href="https://github.com/cocv22/is117_group_business/issues/9">GitHub Plan feedback #9</a>:</strong> Feedback relayed by cocv22 on December 6, 2026: Section 4 was described as too technical; the general structure was considered reasonable, but the explanations could be more accessible. <strong>Decision: accept.</strong> We rewrote Section 4 in everyday language and moved implementation-specific details to an optional expandable note.</p>
-          <p><strong>Still pending:</strong> The reviewer's identity and complete explanation of the customer task were not supplied for the record. Ask the same reviewer to reread the revised section and report whether it is clearer before closing the issue.</p>
+          <p><strong>Reviewer retry and explain-back:</strong> The same reviewer reportedly found the rewritten Section 4 easier to understand. In their explanation they expected the model to divide tasks evenly, assign due dates and show updated team workloads. Their words are recorded in <a href="https://github.com/cocv22/is117_group_business/issues/9">issue #9</a>. <strong>Student decisions:</strong> defer due-date assignment; explain that fairness depends on available hours, not identical assignments. These decisions are now reflected in the plan.</p>
+          <p><strong>Still pending:</strong> Ask the reviewer to reread the new fairness/scope explanation and confirm whether they now understand that due dates are not part of Version 1 and equal hours are only an example. The reviewer's identity has not been provided for the record. Do not claim a functional test or a new reviewer retry yet.</p>
           <p>If a real reviewer is unavailable, keep the request open and contact Professor Williams privately. Do not claim simulated feedback is a real peer review.</p>
         </div>
         <div class="soft-panel">
           <h3>AI-assisted reasoning and limits</h3>
           <p>ChatGPT helped compare the Asana/ClickUp/monday.com research with the proposed A/B workflow, draft these user stories and suggest capacity-aware reassignment with a mandatory approval step.</p>
           <p><strong>AI suggestion to check:</strong> using estimated hours plus available capacity is more defensible than equalizing task counts. The rule remains a <em>proposal</em>; the students need to inspect the constraints, revise the plan and approve what should be coded.</p>
-          <p><strong>Not checked yet:</strong> customer understanding, teammate agreement, algorithm correctness, accessibility, mobile behavior, storage persistence, or time-to-completion.</p>
+          <p><strong>Not checked yet:</strong> reviewer understanding of the newest fairness and due-date clarifications, teammate agreement, algorithm correctness, accessibility, mobile behavior, storage persistence or time-to-completion. The feedback described above is a review of the <em>plan</em>, not the working application.</p>
         </div>
       </div>
       <div class="record-links space-top">
