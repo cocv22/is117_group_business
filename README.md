@@ -36,6 +36,8 @@ If two members have equal availability and one has eight estimated hours of unfi
 
 Both versions should support the same complete task and save the team-approved plan in browser storage so a reviewer can find it after reloading. No real payment or AI model training is required.
 
+**FairLoad review request:** [Issue #7](https://github.com/cocv22/is117_group_business/issues/7) asks a peer to trace an original source to a feature and planned check. Feedback, a decision, implementation and reviewer retry are pending.
+
 ## Team contribution status
 
 - **cocv22:** Proposed the FairLoad pivot and requested its initial documentation and concept-page draft with ChatGPT assistance. Future design and coding decisions need explicit review.
