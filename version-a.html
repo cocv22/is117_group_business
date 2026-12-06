@@ -40,13 +40,14 @@
         <div class="board-section-head">
           <div>
             <p class="eyebrow">Step 1 · Current workload</p>
-            <h2 id="summary-title">Hours and availability</h2>
-            <p>Fairness depends on time available, not everyone having the same number of assigned hours.</p>
+            <h2 id="summary-title">Hours and difficulty</h2>
+            <p>Compare each member’s assigned hours with their availability and use difficulty points to review how challenging their work is.</p>
           </div>
           <button type="button" id="reset-demo" class="board-secondary" aria-describedby="reset-note">Reset example</button>
         </div>
         <div id="workload-summary" class="board-summary" aria-label="Workload by member"></div>
         <p class="board-hint">Percentage = unfinished task hours ÷ available hours. More than 100% means more work is assigned than that person has time for.</p>
+        <p class="board-hint">Difficulty points add up the ratings of unfinished tasks. The summary lists any unrated tasks separately.</p>
         <p class="board-hint" id="reset-note">Reset clears this version’s saved plan and restores the starter example.</p>
       </section>
 
@@ -56,6 +57,7 @@
             <p class="eyebrow">Step 2 · Edit the work</p>
             <h2 id="tasks-title">Tasks and assignments</h2>
             <p>Change the owner of any <strong>unfinished, transferable</strong> task. Mark completed work to remove it from the remaining workload totals.</p>
+            <p id="difficulty-scale">Rate each task from 1 (easiest) to 10 (hardest), based on how challenging it is.</p>
           </div>
         </div>
         <div id="task-list" class="board-tasks"></div>
@@ -77,6 +79,10 @@
           <div class="board-field">
             <label for="new-task-hours">Estimated hours</label>
             <input id="new-task-hours" type="number" name="hours" min="0.01" step="0.01" max="1000" placeholder="e.g., 2" required>
+          </div>
+          <div class="board-field">
+            <label for="new-task-difficulty">Difficulty (1–10)</label>
+            <select id="new-task-difficulty" name="difficulty" aria-describedby="difficulty-scale"></select>
           </div>
           <div class="board-field">
             <label for="new-task-owner">Assigned member</label>

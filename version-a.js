@@ -14,13 +14,14 @@
   const save = document.getElementById("save-plan");
   const planStatus = document.getElementById("plan-status");
   const newTaskOwner = document.getElementById("new-task-owner");
+  const newTaskDifficulty = document.getElementById("new-task-difficulty");
 
   if (!core || !storage || !summary || !taskList || !form || !status || !reset ||
       !save || !planStatus || !newTaskOwner || (isGuided && !window.FairLoadGuidance)) {
     throw new Error("The FairLoad page is missing a required element or helper.");
   }
 
-  let state = core.createDemo();
+  let state = createStarterPlan();
   let nextTaskId = 5;
   let guidance;
 
@@ -39,6 +40,53 @@
     if (className) el.className = className;
     if (text !== undefined) el.textContent = String(text);
     return el;
+  }
+
+  function createStarterPlan() {
+    const plan = core.createDemo();
+    if (newTaskDifficulty) {
+      const exampleRatings = { "task-1": 5, "task-2": 7, "task-3": 3, "task-4": 4 };
+      for (const task of plan.tasks) {
+        const rating = exampleRatings[task.id];
+        if (validDifficulty(rating)) task.difficulty = rating;
+      }
+    }
+    return plan;
+  }
+
+  function validDifficulty(rating) {
+    return Number.isInteger(rating) && rating >= 1 && rating <= 10;
+  }
+
+  function difficultyOptions(select, rating) {
+    const unrated = element("option", null, "Unrated");
+    unrated.value = "";
+    select.append(unrated);
+    for (let points = 1; points <= 10; points++) {
+      const option = element("option", null, points);
+      option.value = String(points);
+      select.append(option);
+    }
+    select.value = validDifficulty(rating) ? String(rating) : "";
+  }
+
+  function setDifficulty(task, value) {
+    const rating = Number(value);
+    if (validDifficulty(rating)) task.difficulty = rating;
+    else delete task.difficulty;
+  }
+
+  function difficultyByOwner() {
+    const totals = new Map(state.members.map(function (member) {
+      return [member.id, { points: 0, unrated: 0 }];
+    }));
+    for (const task of state.tasks) {
+      if (task.status !== "unfinished") continue;
+      const total = totals.get(task.ownerId);
+      if (validDifficulty(task.difficulty)) total.points += task.difficulty;
+      else total.unrated++;
+    }
+    return totals;
   }
 
   function hoursText(n) {
@@ -69,6 +117,7 @@
   }
 
   function updateWorkloads() {
+    const difficulty = newTaskDifficulty ? difficultyByOwner() : null;
     for (const item of core.calculateWorkloads(state)) {
       const card = document.getElementById("workload-" + item.id);
       const meter = card.querySelector(".board-meter");
@@ -83,6 +132,13 @@
         ? "Capacity missing"
         : item.percent + "% of available time" + (item.isOverCapacity ? " · Over capacity" : "");
       percent.classList.toggle("over", item.isOverCapacity);
+
+      if (difficulty) {
+        const { points, unrated } = difficulty.get(item.id);
+        const label = points === 1 ? " difficulty point" : " difficulty points";
+        card.querySelector(".board-difficulty").textContent = points + label +
+          (unrated ? " · " + unrated + " unrated" : "");
+      }
     }
   }
 
@@ -137,6 +193,7 @@
 
     foot.append(percent, capacityWrap);
     card.append(top, meter, foot);
+    if (newTaskDifficulty) card.append(element("p", "board-difficulty"));
     return card;
   }
 
@@ -179,6 +236,20 @@
       markChanged();
       say("Estimated hours updated. Remaining workloads have been recalculated.");
     });
+
+    if (newTaskDifficulty) {
+      const difficulty = element("select");
+      difficulty.id = task.id + "-difficulty";
+      difficulty.setAttribute("aria-describedby", "difficulty-scale");
+      difficultyOptions(difficulty, task.difficulty);
+      field(grid, "Difficulty (1–10)", difficulty);
+      difficulty.addEventListener("change", function () {
+        setDifficulty(task, difficulty.value);
+        updateWorkloads();
+        markChanged();
+        say("Task difficulty updated. Compare difficulty points in the workload summary.");
+      });
+    }
 
     const owner = element("select");
     owner.id = task.id + "-owner";
@@ -318,14 +389,16 @@
     while (state.tasks.some(function (task) { return task.id === "task-" + nextTaskId; })) {
       nextTaskId++;
     }
-    state.tasks.push({
+    const task = {
       id: "task-" + nextTaskId++,
       title: title,
       estimatedHours: hours,
       ownerId: owner,
       status: "unfinished",
       transferable: transferable
-    });
+    };
+    if (newTaskDifficulty) setDifficulty(task, newTaskDifficulty.value);
+    state.tasks.push(task);
     form.reset();
     renderTasks();
     document.getElementById("new-task-title").focus();
@@ -350,7 +423,7 @@
       sayPlan("Could not clear the saved plan. Your board was kept as it is.", true);
       return;
     }
-    state = core.createDemo();
+    state = createStarterPlan();
     nextTaskId = 5;
     form.reset();
     render();
@@ -369,5 +442,6 @@
     });
   }
 
+  if (newTaskDifficulty) difficultyOptions(newTaskDifficulty);
   render();
 })();
