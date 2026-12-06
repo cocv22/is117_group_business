@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FairLoad Review 3 Build A/B record, demo links, setup, contributions and test evidence.">
+  <meta name="theme-color" content="#102e37">
+  <title>FairLoad — Review 3 Build A/B</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#build">Skip to Build A/B</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="index.html" aria-label="FairLoad homepage"><span class="mark" aria-hidden="true">≍</span><span>Fair<span class="brand-accent">Load</span></span></a>
+      <nav aria-label="Project navigation">
+        <a href="index.html">Home</a>
+        <a href="plan.html#plan">Review 2 Plan</a>
+        <a href="#build" aria-current="page">Build A/B</a>
+        <a href="#evidence">Test evidence</a>
+        <a href="#feedback">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="build">
+    <section class="research-hero">
+      <div class="shell">
+        <p class="eyebrow">IS117 Group Business · Review 3</p>
+        <h1>FairLoad Build A/B</h1>
+        <p class="research-lead">Compare two ways to review, reassign and save the same fictional student project workload.</p>
+        <div class="actions">
+          <a class="button button-primary" href="version-a.html">Try Version A · Manual</a>
+          <a class="button button-outline" href="version-b.html">Try Version B · Guided</a>
+        </div>
+        <p class="research-status">Assignment due December 7, 2026, at 11:30 a.m. ET. <a href="https://github.com/cocv22/is117_group_business/issues/16">Review 3 checklist</a></p>
+      </div>
+    </section>
+
+    <section class="section shell" id="setup">
+      <div class="section-heading"><h2>Demo task and setup</h2></div>
+      <div class="two-col">
+        <div>
+          <h3>Same task in A and B</h3>
+          <p>Start with 8h assigned to Member A and 2h to Member B, with 8h available each. Move a suitable 3h task so both members have 5h assigned. Save the plan, refresh in the same browser, and confirm the new owner and totals.</p>
+          <p>Use <strong>Reset example</strong> before each run. Each version stores its own plan in this browser. Use the fictional members and tasks provided.</p>
+        </div>
+        <div class="soft-panel">
+          <h3>Run a branch locally</h3>
+          <ol class="compact-list">
+            <li>From the <a href="https://github.com/cocv22/is117_group_business">shared repository</a>, check out <code>review3-build-record</code> for the full PR preview. After merge, use <code>main</code>.</li>
+            <li>From the repository root, run <code>python -m http.server 8000</code> or use VS Code Live Server.</li>
+            <li>Open <code>http://localhost:8000/<wbr>build.html#build</code>. Use the same port for each save/reload run.</li>
+          </ol>
+          <p class="small-note">Run core tests with <code>node --test tests/*.test.cjs</code>. The demos have no package dependencies.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="contributions">
+      <div class="section-heading"><h2>Team contributions</h2></div>
+      <div class="two-versions">
+        <article class="version">
+          <h3>Cesar Carrillo · <code>cocv22</code></h3>
+          <p>Built and iterated the manual workload board, including task editing, availability and keyboard focus. Coordinated the Build A/B implementation and record. Codex checked the written Version B sketch on desktop and at 375px on Cesar’s behalf.</p>
+          <p><a href="https://github.com/cocv22/is117_group_business/pull/13">Version A and sketch cross-check, PR #13</a></p>
+        </article>
+        <article class="version">
+          <h3>Aswath · <code>Asu245</code></h3>
+          <p>Wrote the Version B approval walkthrough and reviewed the Version A design, including capacity, transferability and the save flow. Hands-on teammate cross-check of either runnable demo is pending.</p>
+          <p><a href="https://github.com/cocv22/is117_group_business/pull/14">Version B sketch, PR #14</a> · <a href="https://github.com/cocv22/is117_group_business/pull/17">Version A design review, PR #17</a></p>
+        </article>
+      </div>
+      <p class="note">Codex prepared the guided board, shared saving and development tests at Cesar’s request. Aswath remains the assigned owner for guided rebalancing and shared saving. The implementation and actual test logs are in <a href="https://github.com/cocv22/is117_group_business/pull/19">PR #19</a>. See the <a href="docs/INTEGRATION.md">v1 integration contract</a>.</p>
+    </section>
+
+    <section class="section shell" id="evidence">
+      <div class="section-heading"><h2>Test evidence</h2><p>Codex development checks in Chromium and Node.js on December 6, 2026. Outside-team observations are pending.</p></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Development test results">
+        <table class="evidence-table">
+          <thead><tr><th scope="col">Check</th><th scope="col">Observed result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A manual reassignment</th><td>Passed. A keyboard-only 3h transfer at 375px produced 5h/5h at 62.5% each. Desktop task add, edit, removal, availability and validation passed.</td></tr>
+            <tr><th scope="row">B guided reassignment</th><td>Passed. Preview, edit and reject kept owners unchanged. Approval applied the selected transfer, and the default 3h move produced 5h/5h. An already balanced plan had no suitable move.</td></tr>
+            <tr><th scope="row">Save, reload and reset</th><td>Passed in both versions. Saved owners and totals returned after reload. Reset restored the starter sample and cleared only the current version’s save. Corrupt and denied storage showed errors.</td></tr>
+            <tr><th scope="row">Keyboard and 375px viewport</th><td>Passed. Both workflows could be completed by keyboard with visible focus and no horizontal page overflow. A physical-phone check is pending.</td></tr>
+            <tr><th scope="row">Core, suggestion and storage tests</th><td>12 Node test cases passed. See PR #19 for the commands and browser results.</td></tr>
+            <tr><th scope="row">GitHub Pages smoke test</th><td>See the <a href="https://github.com/cocv22/is117_group_business/pulls?q=is%3Apr+head%3Areview3-build-record">Build record PR</a> for verification of the hosted pages.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section shell" id="feedback">
+      <div class="section-heading"><h2>Outside-team feedback and launch decision</h2></div>
+      <div class="two-col">
+        <div class="soft-panel">
+          <h3>Uncoached comparison · Pending</h3>
+          <p>Record the observer, date, browser, run order, steps, save/reload outcomes and confusing points for both demos. Record elapsed seconds only if measured.</p>
+          <p><a href="https://github.com/cocv22/is117_group_business/issues/18">Outside-team feedback log, issue #18</a></p>
+        </div>
+        <div class="soft-panel">
+          <h3>Provisional launch choice · Pending</h3>
+          <p>Record A or B, the evidence supporting the choice, its tradeoffs, and the team decision on any reported issue. Add a fix or decision PR and the reviewer’s retry result when available.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-row"><span>FairLoad · Review 3</span><a href="https://github.com/cocv22/is117_group_business">Project repository</a></div></footer>
+</body>
+</html>
