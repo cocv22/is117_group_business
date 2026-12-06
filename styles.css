@@ -9,3 +9,10 @@
 .plan-table tr:focus-within{outline:2px solid #3f9586;outline-offset:-2px}
 .research-hero h1{max-width:970px}
 @media(max-width:610px){.plan-table td,.plan-table th{padding:14px}.research-hero .actions{gap:10px}}
+
+/* Review 2: keep optional technical notes readable and keyboard accessible */
+.technical-notes{margin-top:24px;border:1px solid var(--border);border-radius:12px;background:#fff;padding:18px 22px}
+.technical-notes summary{cursor:pointer;font-weight:750;color:var(--ink)}
+.technical-notes summary:focus-visible{outline:3px solid #22a993;outline-offset:4px;border-radius:4px}
+.technical-notes p{font-size:14px;color:var(--muted);line-height:1.7}
+.technical-notes code{overflow-wrap:anywhere}

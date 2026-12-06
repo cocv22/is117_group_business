@@ -19,7 +19,7 @@
 - **Five planned user stories:** explain the service; enter available capacity; enter unfinished tasks; review a reassignment; save and recover the plan after reload. Checks include invalid inputs and a hypothetical 8h/2h to 5h/5h transfer.
 - **Tools and safeguards:** HTML, CSS and vanilla JavaScript; localStorage with per-version keys; fictional task data only, no grades, private schedules, real coworker profiles, payment or remote submissions.
 - **Proposed division:** cocv22 handles manual board/task validation; Asu245 handles guided suggestions and plan storage. Each also has design tasks and cross-reviews the other's work. **The teammate has not yet confirmed or completed these assignments.**
-- **Real peer review requested:** [issue #9](https://github.com/cocv22/is117_group_business/issues/9). The issue is not evidence of a completed review; feedback and retest are pending.
+- **Peer feedback on Plan:** [issue #9](https://github.com/cocv22/is117_group_business/issues/9) now records a reviewer's reported concern that Section 4 was too technical. **Decision: accept.** The section was rewritten in plain language; a full task explain-back, the reviewer's identity, and a retry on the revised wording remain pending.
 - **Checks and metric planned:** keyboard controls, 375px phone layout, post-reload persistence, and time-to-complete measured with a stopwatch. No real results have been recorded.
 - **AI use:** ChatGPT proposed alternatives and draft specifications from our documented research; students are responsible for reviewing and deciding what to implement before asking for code.
 
