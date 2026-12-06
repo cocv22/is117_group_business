@@ -53,16 +53,19 @@ test("an already balanced plan has no suitable move", () => {
   assert.equal(guidance.findMoves(state).length, 0);
 });
 
-test("saved plans preserve owners, availability and estimates under separate keys", () => {
+test("saved plans preserve task fields and availability under separate keys", () => {
   const { storage, state, records } = demo();
   assert.equal(storage.load("A"), null);
   state.tasks[0].ownerId = "member-b";
   state.tasks[0].estimatedHours = 2.25;
+  state.tasks[0].difficulty = 7;
   state.members[1].availableHours = 6;
   storage.save("A", state);
 
   assert.equal(storage.load("A").tasks[0].ownerId, "member-b");
   assert.equal(storage.load("A").tasks[0].estimatedHours, 2.25);
+  assert.equal(storage.load("A").tasks[0].difficulty, 7);
+  assert.equal(storage.load("A").tasks[1].difficulty, undefined);
   assert.equal(storage.load("A").members[1].availableHours, 6);
   assert.equal(storage.load("B"), null);
   const saved = JSON.parse(records.get(key("A")));
