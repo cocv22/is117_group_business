@@ -1,0 +1,23 @@
+/* Version B-only styling for the suggested-move preview. */
+.move-preview {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #b9d9cd;
+  border-left: 4px solid #328e86;
+  border-radius: 12px;
+  background: #f2f7f3;
+  color: var(--ink);
+}
+.move-preview h3 { margin: 0 0 12px; font-size: 19px; }
+.move-preview-task { margin: 0 0 13px; }
+.move-preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.move-preview-member { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: 9px; background: #fff; }
+.move-preview-member h4 { margin: 0 0 10px; font-size: 15px; }
+.move-preview-member p { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.move-preview-member p strong { color: var(--ink); }
+.move-preview-note { margin: 14px 0 0; color: #315d62; font-size: 13px; font-weight: 700; }
+.move-preview[hidden] { display: none; }
+@media(max-width: 600px) {
+  .move-preview { padding: 14px; }
+  .move-preview-grid { grid-template-columns: 1fr; }
+}

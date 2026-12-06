@@ -16,12 +16,37 @@ function demo() {
     setItem(name, value) { records.set(name, value); },
     removeItem(name) { records.delete(name); }
   };
-  const context = { window: { localStorage } };
+  const elements = new Map();
+  function makeElement(tag) {
+    return {
+      tag,
+      textContent: "",
+      hidden: false,
+      selectedIndex: 0,
+      children: [],
+      listeners: Object.create(null),
+      addEventListener(type, callback) { this.listeners[type] = callback; },
+      replaceChildren(...children) {
+        this.children = children;
+        this.selectedIndex = children.length ? 0 : -1;
+      },
+      focus() { this.focused = true; },
+      fire(type) { if (this.listeners[type]) this.listeners[type]({ target: this }); }
+    };
+  }
+  const document = {
+    getElementById(id) {
+      if (!elements.has(id)) elements.set(id, makeElement("existing"));
+      return elements.get(id);
+    },
+    createElement(tag) { return makeElement(tag); }
+  };
+  const context = { window: { localStorage }, document };
   for (const filename of ["fairload-core.js", "fairload-storage.js", "version-b.js"]) {
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", filename), "utf8"), context, { filename });
   }
   const { FairLoadCore: core, FairLoadStorage: storage, FairLoadGuidance: guidance } = context.window;
-  return { core, storage, guidance, records, localStorage, state: core.createDemo() };
+  return { core, storage, guidance, records, localStorage, elements, state: core.createDemo() };
 }
 
 test("the common fixture suggests the first eligible 3h task without changing the owners", () => {
@@ -33,6 +58,57 @@ test("the common fixture suggests the first eligible 3h task without changing th
   assert.equal(moves[0].fromHours, 5);
   assert.equal(moves[0].toHours, 5);
   assert.deepEqual(Array.from(state.tasks, task => task.ownerId), startingOwners);
+});
+
+test("the guided preview explains before and after values without changing ownership, and reject keeps owners", () => {
+  const { guidance, elements, state } = demo();
+  const beforeOwners = Array.from(state.tasks, task => task.ownerId);
+  const applied = [];
+  guidance.connect(() => state, move => {
+    move.task.ownerId = move.to.id;
+    applied.push(move.task.id);
+  });
+
+  elements.get("suggest-move").fire("click");
+  assert.equal(elements.get("move-preview").hidden, false);
+  assert.equal(elements.get("move-preview-task").textContent, "Prepare project outline (3h)");
+  assert.equal(elements.get("move-from-before").textContent, "8h assigned / 8h available (100% of available time)");
+  assert.equal(elements.get("move-from-after").textContent, "5h assigned / 8h available (62.5% of available time)");
+  assert.equal(elements.get("move-to-before").textContent, "2h assigned / 8h available (25% of available time)");
+  assert.equal(elements.get("move-to-after").textContent, "5h assigned / 8h available (62.5% of available time)");
+  assert.match(elements.get("suggestion-status").textContent, /nothing changes until you approve/i);
+  assert.deepEqual(Array.from(state.tasks, task => task.ownerId), beforeOwners);
+
+  elements.get("move-options").selectedIndex = 2;
+  elements.get("move-options").fire("change");
+  assert.equal(elements.get("move-preview-task").textContent, "Create sample notes (2h)");
+  assert.deepEqual(Array.from(state.tasks, task => task.ownerId), beforeOwners);
+
+  elements.get("reject-move").fire("click");
+  assert.equal(elements.get("move-preview").hidden, true);
+  assert.match(elements.get("suggestion-status").textContent, /assignments are unchanged/i);
+  assert.deepEqual(Array.from(state.tasks, task => task.ownerId), beforeOwners);
+  assert.deepEqual(applied, []);
+});
+
+test("only approving the selected suggestion applies its owner change", () => {
+  const { guidance, elements, state } = demo();
+  const applied = [];
+  guidance.connect(() => state, move => {
+    move.task.ownerId = move.to.id;
+    applied.push(move.task.id);
+  });
+
+  elements.get("suggest-move").fire("click");
+  assert.equal(state.tasks[0].ownerId, "member-a");
+  elements.get("approve-move").fire("click");
+
+  assert.deepEqual(applied, ["task-1"]);
+  assert.equal(state.tasks[0].ownerId, "member-b");
+  const totals = guidance.findMoves(state);
+  assert.equal(elements.get("move-preview").hidden, true);
+  assert.match(elements.get("suggestion-status").textContent, /^Approved:/);
+  assert.equal(totals.length, 0);
 });
 
 test("completed and locked tasks are excluded and a recipient is never overloaded", () => {

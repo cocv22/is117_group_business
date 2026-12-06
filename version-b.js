@@ -39,6 +39,14 @@
     const alternatives = document.getElementById("move-options");
     const approve = document.getElementById("approve-move");
     const reject = document.getElementById("reject-move");
+    const previewPanel = document.getElementById("move-preview");
+    const previewTask = document.getElementById("move-preview-task");
+    const fromLabel = document.getElementById("move-from-label");
+    const fromBefore = document.getElementById("move-from-before");
+    const fromAfter = document.getElementById("move-from-after");
+    const toLabel = document.getElementById("move-to-label");
+    const toBefore = document.getElementById("move-to-before");
+    const toAfter = document.getElementById("move-to-after");
     let moves = [];
 
     function description(move) {
@@ -47,15 +55,31 @@
 
     function preview() {
       const move = moves[alternatives.selectedIndex];
-      detail.textContent = "Proposed: move " + description(move) + ". " +
-        move.from.label + " goes from " + core.formatHours(move.from.assignedHours) + " to " +
-        core.formatHours(move.fromHours) + "; " + move.to.label + " goes from " +
-        core.formatHours(move.to.assignedHours) + " to " + core.formatHours(move.toHours) + ".";
+      if (!move) {
+        previewPanel.hidden = true;
+        return;
+      }
+      function workload(hours, available) {
+        const percent = Math.round((hours / available) * 1000) / 10;
+        return core.formatHours(hours) + " assigned / " + core.formatHours(available) +
+          " available (" + percent + "% of available time)";
+      }
+      previewTask.textContent = move.task.title + " (" + core.formatHours(move.task.estimatedHours) + ")";
+      fromLabel.textContent = move.from.label;
+      fromBefore.textContent = workload(move.from.assignedHours, move.from.availableHours);
+      fromAfter.textContent = workload(move.fromHours, move.from.availableHours);
+      toLabel.textContent = move.to.label;
+      toBefore.textContent = workload(move.to.assignedHours, move.to.availableHours);
+      toAfter.textContent = workload(move.toHours, move.to.availableHours);
+      previewPanel.hidden = false;
+      detail.textContent = "Proposed: move " + description(move) +
+        ". Review the before and after workloads below; nothing changes until you approve the move.";
     }
 
     function close(message) {
       moves = [];
       review.hidden = true;
+      previewPanel.hidden = true;
       detail.textContent = message;
     }
 
