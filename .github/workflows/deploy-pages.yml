@@ -1,4 +1,4 @@
-name: Deploy Never Say Never research to GitHub Pages
+name: Deploy FairLoad site to GitHub Pages
 
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload static research site
+      - name: Upload FairLoad static site
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
