@@ -229,3 +229,33 @@ test("storage failures propagate for the board to display", () => {
   assert.throws(() => storage.save("A", state), /Storage unavailable/);
   assert.throws(() => storage.clear("B"), /Storage unavailable/);
 });
+
+test("Version B save and reload preserve an approved plan without touching Version A", () => {
+  const { storage, core, state, records } = demo(true);
+  const versionAStarter = core.createDemo();
+  state.tasks[0].ownerId = "member-b";
+  storage.save("B", state);
+
+  // Loading is the same deserialization path used when the page starts again.
+  const reloaded = storage.load("B");
+  assert.deepEqual(Array.from(core.calculateWorkloads(reloaded), load => load.assignedHours), [5, 5]);
+  assert.deepEqual(Array.from(core.calculateWorkloads(versionAStarter), load => load.assignedHours), [8, 2]);
+  assert.equal(records.has(key("A")), false);
+  assert.equal(records.has(key("B")), true);
+
+  storage.clear("B");
+  assert.equal(storage.load("B"), null);
+  assert.deepEqual(Array.from(core.calculateWorkloads(core.createDemo()), load => load.assignedHours), [8, 2]);
+});
+
+test("Version B keeps native keyboard controls and a single-column narrow preview", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "version-b.html"), "utf8");
+  const css = fs.readFileSync(path.join(__dirname, "..", "version-b.css"), "utf8");
+  assert.match(html, /<button[^>]+id="suggest-move"/);
+  assert.match(html, /<select id="move-options"/);
+  assert.match(html, /<button[^>]+id="approve-move"/);
+  assert.match(html, /<button[^>]+id="reject-move"/);
+  assert.match(html, /id="add-task-box"[^>]+aria-expanded="false"[^>]+aria-controls="add-task-section"/);
+  assert.match(html, /id="new-task-hours" type="range"[^>]+min="0\.25"[^>]+max="8"[^>]+step="0\.25"/);
+  assert.match(css, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.move-preview-grid\s*\{\s*grid-template-columns:\s*1fr;/);
+});
