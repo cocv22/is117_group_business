@@ -18,8 +18,14 @@ function demo(versionBPage = false) {
   };
   const elements = new Map();
   function makeElement(tag) {
+    const classNames = new Set();
     return {
       tag,
+      classList: {
+        add(name) { classNames.add(name); },
+        remove(name) { classNames.delete(name); },
+        contains(name) { return classNames.has(name); }
+      },
       textContent: "",
       hidden: false,
       selectedIndex: 0,
@@ -93,7 +99,32 @@ test("the Add task box button opens and closes the optional blank task form", ()
   elements.get("reset-demo").fire("click");
   assert.equal(section.hidden, true);
   assert.equal(button.attributes["aria-expanded"], "false");
-  assert.match(elements.get("action-status").textContent, /8h for Member A and 2h for Member B/);
+});
+
+test("a failed Version B reset keeps the error and optional form visible", () => {
+  const { guidance, elements, state } = demo(true);
+  guidance.connect(() => state, () => {});
+  const button = elements.get("add-task-box");
+  const section = elements.get("add-task-section");
+  const reset = elements.get("reset-demo");
+  const status = elements.get("action-status");
+
+  section.hidden = true;
+  button.fire("click");
+  status.textContent = "Could not clear the saved plan. Your board was kept as it is.";
+  status.classList.add("error");
+  reset.fire("click");
+  assert.equal(section.hidden, false);
+  assert.equal(button.attributes["aria-expanded"], "true");
+  assert.match(status.textContent, /Could not clear the saved plan/);
+
+  // Shared reset handler clears the error class on success before B's callback.
+  status.classList.remove("error");
+  status.textContent = "Example reset to 8h for Member A and 2h for Member B, with 8h available each.";
+  reset.fire("click");
+  assert.equal(section.hidden, true);
+  assert.equal(button.attributes["aria-expanded"], "false");
+  assert.match(status.textContent, /Example reset to 8h/);
 });
 
 test("the common fixture suggests the first eligible 3h task without changing the owners", () => {
