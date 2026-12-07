@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FairLoad Review 4 Improve record: launch decision, outside student feedback, evidence-linked fix and retry, contributions, setup and remaining checks.">
+  <meta name="theme-color" content="#102e37">
+  <title>FairLoad — Review 4 Improve</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="review-page">
+  <a class="skip-link" href="#improve">Skip to Improve record</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="index.html" aria-label="FairLoad homepage"><span class="mark" aria-hidden="true">≍</span><span>Fair<span class="brand-accent">Load</span></span></a>
+      <nav aria-label="Project navigation">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="plan.html#plan">Plan</a>
+        <a href="build.html#build">Build A/B</a>
+        <a href="improve.html#improve" aria-current="page">Improve</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="improve" tabindex="-1">
+    <section class="review-hero">
+      <div class="shell">
+        <p class="eyebrow">IS117 Group Business · Review 4</p>
+        <h1>FairLoad Improve</h1>
+        <p class="review-lead">A real outside-team student found selecting task hours tedious. We replaced hour entry with sliders, the same reviewer retried that control and found it easier, and the team retained <strong>Version A</strong> as the launch choice.</p>
+        <nav class="review-jump-links" aria-label="Improve record sections">
+          <a href="#task">Customer task</a>
+          <a href="#feedback">Feedback → fix → retry</a>
+          <a href="#checks">Checks</a>
+          <a href="#team">Team and setup</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section shell" id="task" aria-labelledby="task-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Launch choice</p>
+        <h2 id="task-heading">Version A: Manual assignment with difficulty ratings</h2>
+        <p>The outside reviewer preferred A because task difficulty ratings communicate effort that hours alone do not show. Version B remains a working guided alternative with a before/after preview and explicit approval.</p>
+      </div>
+      <div class="two-versions demo-options">
+        <article class="version demo-card">
+          <span class="version-tag">Selected to launch</span>
+          <h3>Version A · Manual</h3>
+          <p>Inspect hours and difficulty, reassign an eligible task, and save the plan.</p>
+          <a class="review-button" href="version-a.html">Open Version A</a>
+        </article>
+        <article class="version demo-card">
+          <span class="version-tag">Working comparison</span>
+          <h3>Version B · Guided</h3>
+          <p>Review suggested workload changes and approve or reject them before ownership changes.</p>
+          <a class="review-button" href="version-b.html">Open Version B</a>
+        </article>
+      </div>
+      <div class="soft-panel space-top">
+        <h3>One customer task, no coaching</h3>
+        <p>Start from fictional demo data: <strong>Member A has 8h assigned, Member B has 2h assigned</strong>, and each has 8h available. Move an unfinished, transferable <strong>3-hour task</strong> from A to B. Confirm both members now have <strong>5h assigned (62.5% of capacity each)</strong>. Select <strong>Save Plan</strong>, refresh the page in the same browser, and verify the same task owner and totals remain. Use <strong>Reset example</strong> before each run.</p>
+        <p class="small-note">Fictional classroom demo only. Saving uses browser-local storage on that device, not a server or real classmate accounts. No real team member receives assignments or notifications.</p>
+      </div>
+    </section>
+
+    <section class="section shell" id="feedback" aria-labelledby="feedback-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Observed feedback and decision</p>
+        <h2 id="feedback-heading">From a tedious control to a simpler one</h2>
+        <p>Evidence was gathered December 6, 2026 and recorded in <a href="https://github.com/cocv22/is117_group_business/issues/18">outside-team feedback issue #18</a>.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-num">01</span><div><h3>Uncoached outside-team run</h3><p>An outside-team student reportedly completed both initial A and B flows, including save and reload, without coaching. They preferred Version A because of difficulty ratings.</p></div></li>
+        <li><span class="step-num">02</span><div><h3>What slowed the participant</h3><p>Choosing a task's estimated hours felt tedious, although the task was technically usable. The participant's exact device, browser, completion times and run order were not recorded.</p></div></li>
+        <li><span class="step-num">03</span><div><h3>Decision: fix, not defer</h3><p>In <a href="https://github.com/cocv22/is117_group_business/pull/25">merged PR #25</a>, the team added draggable, capacity-aware hour sliders with live labels to both versions, plus a difficulty slider to Version A. The improvement directly addresses the observed friction.</p></div></li>
+        <li><span class="step-num">04</span><div><h3>Reviewer retry</h3><p>The <strong>same outside-team student retried hour selection</strong> after the fix and reportedly said it was <strong>easier</strong>. This is a qualitative control-level retry; an entire second end-to-end save/reload task has not yet been separately documented.</p></div></li>
+      </ol>
+      <div class="note">
+        <strong>Evidence distinction:</strong> The reviewer retested the improved hour selection. We do not claim they repeated the entire 8h/2h → 5h/5h and reload workflow afterward. A complete post-fix retry remains requested in <a href="https://github.com/cocv22/is117_group_business/issues/33">Review 4 issue #33</a>.
+      </div>
+      <p class="space-top"><strong>Disposition:</strong> The reported friction was resolved for the control that caused it, and the team chose to launch Version A. Later Version B preview and usability work in <a href="https://github.com/cocv22/is117_group_business/pull/29">PR #29</a> is additional iteration, not claimed as the outside reviewer's original request.</p>
+    </section>
+
+    <section class="section shell" id="checks" aria-labelledby="checks-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Checked</p>
+        <h2 id="checks-heading">Implementation and test evidence</h2>
+        <p>Automated tests, team cross-review and outside-student observations are separate kinds of evidence.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="evidence-table">
+          <thead><tr><th scope="col">Check</th><th scope="col">Result and evidence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Peer task and initial difficulty</th><td>Outside-team student reportedly completed the original uncoached task on both versions. Hour entry felt tedious; A was preferred for difficulty ratings. <a href="https://github.com/cocv22/is117_group_business/issues/18">Issue #18</a>.</td></tr>
+            <tr><th scope="row">Fix linked to feedback</th><td>Hour sliders with live readouts and capacity-aware ranges on both versions; difficulty slider on A. <a href="https://github.com/cocv22/is117_group_business/pull/25">PR #25</a>, merged and deployed.</td></tr>
+            <tr><th scope="row">Same outside student retry</th><td>Reported that the revised hour-selection control felt easier. This is <strong>not</strong> a documented complete second customer task. <a href="https://github.com/cocv22/is117_group_business/issues/18">Issue #18</a>.</td></tr>
+            <tr><th scope="row">Automated and development checks</th><td><a href="https://github.com/cocv22/is117_group_business/actions/runs/47732671215">GitHub Actions</a> passed 20/20 tests, JS syntax checks and diff checks for the extended Review 3 suite. Earlier checks and known limits are in the <a href="build.html#build">Build A/B record</a>.</td></tr>
+            <tr><th scope="row">Cross-review of Version A</th><td>Aswath reportedly reset 8h/2h, transferred a 3h task to reach 5h/5h, saved and reloaded, and confirmed persistence. <a href="https://github.com/cocv22/is117_group_business/issues/22">Issue #22</a>.</td></tr>
+            <tr><th scope="row">Cross-review of Version B</th><td>Cesar independently reported checking the current B reset, 3h approval, 5h/5h totals, save/reload, Add Task, cursor/focus behavior and 375px layout. <a href="https://github.com/cocv22/is117_group_business/issues/22">Issue #22</a>.</td></tr>
+            <tr><th scope="row">Remaining check</th><td>Outside student's complete post-fix end-to-end retry is not separately recorded. Full post-merge keyboard-only and physical-phone sessions were not separately logged. <a href="https://github.com/cocv22/is117_group_business/issues/33">Review 4 follow-up #33</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section shell" id="team" aria-labelledby="team-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Who built and checked the work</p>
+        <h2 id="team-heading">Team contributions, setup and AI disclosure</h2>
+      </div>
+      <div class="two-versions">
+        <article class="version">
+          <h3>Cesar Carrillo · <code>cocv22</code></h3>
+          <p>Developed and iterated Version A with Codex assistance, including manual reassignment, difficulty ratings, input validation and sliders. Coordinated the feedback-driven improvement and project record, integrated Version B and independently verified the published guided workflow. Evidence: <a href="https://github.com/cocv22/is117_group_business/pull/13">PR #13</a>, <a href="https://github.com/cocv22/is117_group_business/pull/25">#25</a>, <a href="https://github.com/cocv22/is117_group_business/issues/22">cross-review #22</a>.</p>
+        </article>
+        <article class="version">
+          <h3>Aswath · <code>Asu245</code></h3>
+          <p>Developed the guided Version B experience according to the team, documented the approval walkthrough, built the before-and-after preview and optional Add Task control, and checked Cesar's Version A workflow. Some earlier GitHub integration commits were made by Cesar on the team's behalf. Evidence: <a href="https://github.com/cocv22/is117_group_business/pull/14">PR #14</a>, <a href="https://github.com/cocv22/is117_group_business/pull/29">#29</a>, <a href="https://github.com/cocv22/is117_group_business/issues/22">cross-review #22</a>.</p>
+        </article>
+      </div>
+      <div class="two-col space-top">
+        <article class="soft-panel">
+          <h3>Repository and setup</h3>
+          <p><a href="https://github.com/cocv22/is117_group_business">Shared FairLoad repository</a> · <a href="build.html#build">Build A/B project record</a></p>
+          <ol class="compact-list">
+            <li>Check out the latest <code>main</code> branch.</li>
+            <li>From the repository root, run <code>python -m http.server 8000</code> or use a local static server.</li>
+            <li>Open <code>http://localhost:8000/improve.html#improve</code>, or the live GitHub Pages demos above.</li>
+            <li>Run <code>node --test tests/*.test.cjs</code> for the automated checks.</li>
+          </ol>
+          <p class="small-note">No installed packages or external API keys are required for these static demos.</p>
+        </article>
+        <article class="soft-panel">
+          <h3>AI help and limits</h3>
+          <p>ChatGPT and Codex assisted with research, planning, code preparation, tests, review and documentation. The students chose the launch direction, interpreted the outside student's actual feedback and checked the browser workflows. We distinguish test automation from human observation, and we do not invent missing participant timings or retest outcomes.</p>
+          <p>FairLoad is a fictional prototype; it does not notify teammates or store plans on a server. The unlogged full post-fix task retry is tracked openly in <a href="https://github.com/cocv22/is117_group_business/issues/33">issue #33</a>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-row"><span>FairLoad · Review 4 Improve</span><a href="https://github.com/cocv22/is117_group_business/issues/18">Outside feedback #18</a><a href="https://github.com/cocv22/is117_group_business/issues/33">Review 4 checklist #33</a><a href="https://github.com/cocv22/is117_group_business">Repository</a></div></footer>
+</body>
+</html>
