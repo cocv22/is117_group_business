@@ -1,0 +1,33 @@
+name: FairLoad review tests
+
+on:
+  push:
+    branches: ["review3-qa-reset-status-fix", "review3-aswath-guided-qa"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  node-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run automated FairLoad tests
+        run: node --test tests/*.test.cjs
+      - name: Validate JavaScript syntax
+        run: |
+          node --check version-a.js
+          node --check version-b.js
+          node --check fairload-core.js
+          node --check fairload-storage.js
+      - name: Check patch whitespace
+        run: git diff --check HEAD^ HEAD
