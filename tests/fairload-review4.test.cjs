@@ -19,7 +19,7 @@ test("Improve records actual feedback, code fix and narrowly scoped retry", () =
   const html = page("improve.html");
   assert.match(html, /issues\/18/);
   assert.match(html, /pull\/25/);
-  assert.match(html, /the same outside-team student retried hour selection/i);
+  assert.match(html, /same outside-team student retried hour selection/i);
   assert.match(html, /entire second end-to-end save\/reload task has not yet been separately documented/i);
   assert.match(html, /issues\/33/);
   assert.match(html, /Cesar Carrillo.*cocv22/);
