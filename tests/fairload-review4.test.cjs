@@ -15,12 +15,15 @@ test("Review 4 Improve has a direct anchor and both live demo links", () => {
   assert.match(html, /href="https:\/\/github\.com\/cocv22\/is117_group_business"/);
 });
 
-test("Improve records actual feedback, code fix and narrowly scoped retry", () => {
+test("Improve traces feedback, slider retry and the newly confirmed full-task retest", () => {
   const html = page("improve.html");
   assert.match(html, /issues\/18/);
   assert.match(html, /pull\/25/);
   assert.match(html, /same outside-team student retried hour selection/i);
-  assert.match(html, /entire second end-to-end save\/reload task has not yet been separately documented/i);
+  assert.match(html, /same outside-team student retried hour selection/i);
+  assert.match(html, /outside reviewer independently repeated the improved Version A customer task/i);
+  assert.match(html, /without hints/i);
+  assert.match(html, /saw the saved changes remain/i);
   assert.match(html, /issues\/33/);
   assert.match(html, /Cesar Carrillo.*cocv22/);
   assert.match(html, /Aswath.*Asu245/);

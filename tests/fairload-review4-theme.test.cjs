@@ -62,8 +62,10 @@ test("theme explicitly styles input controls, statuses, focus and both preview v
 test("Improve page reports feedback honestly and separates it from the team's theme choice", () => {
   const html = read("improve.html");
   assert.match(html, /all is smooth like last time, relatively easy to access with minimal guidance/);
-  assert.match(html, /some guidance was given/);
-  assert.match(html, /does not separately confirm every transfer, Save Plan, and refresh action/);
+  assert.match(html, /earlier positive qualitative report was not sufficient evidence on its own/);
+  assert.match(html, /subsequent complete reviewer retest \(student-reported\)/i);
+  assert.match(html, /without hints/);
+  assert.match(html, /saw the saved changes remain/);
   assert.match(html, /not requested by the reviewer/);
   assert.match(html, /issues\/18/);
   assert.match(html, /issues\/33/);
