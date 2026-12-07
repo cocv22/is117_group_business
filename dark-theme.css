@@ -1,0 +1,172 @@
+/* FairLoad team-selected dark navy theme, Review 4.
+   Loaded after shared and version-specific styles on all active pages.
+   This is a visual design decision, not a claimed reviewer-requested fix. */
+:root {
+  color-scheme: dark;
+  --ink: #f2f6ff;
+  --deep: #080d18;
+  --muted: #b8c8e4;
+  --border: #354968;
+  --bg: #080d18;
+  --white: #142039;
+  --mint: #94beff;
+  --teal: #94beff;
+  --orange: #f0aa85;
+  --line: #30435f;
+  --shadow: 0 22px 55px rgba(0, 0, 0, .3);
+  --theme-surface: #142039;
+  --theme-raised: #1b2d49;
+  --theme-input: #0f1b31;
+  --theme-focus: #b7d4ff;
+  --theme-link: #a6c8ff;
+  --theme-heat: #ffb99d;
+}
+body { background: var(--bg); color: var(--ink); }
+a { color: inherit; }
+a:hover { text-decoration-color: var(--theme-link); }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+.review-page :is(a, button, [tabindex="0"]):focus-visible,
+.review-page :is(.site-header, .footer) a:focus-visible,
+.board-primary:focus-visible,
+.board-secondary:focus-visible,
+.task-remove:focus-visible {
+  outline: 3px solid var(--theme-focus);
+  outline-offset: 3px;
+}
+.skip-link,
+.skip-link:focus { background: #243f66; color: #f2f6ff; border: 1px solid #92baff; }
+.site-header, .footer { background: #090f1e; border-color: var(--border); color: #cbd9ef; }
+.brand, .brand:hover { color: #f2f6ff; }
+.brand-accent { color: var(--mint); }
+.mark { background: #234775; color: #f2f6ff; border: 1px solid #5d88c4; }
+.nav nav a { color: #c5d5f0; }
+.nav nav a:hover { color: #fff; }
+.review-page .nav nav a:is(:hover, [aria-current="page"]) { background: #254473; color: #f7faff; }
+.review-page {
+  --review-surface: #101a2f;
+  --review-accent: #b4d2ff;
+  --review-accent-hover: #254e89;
+  --review-accent-border: #5078b4;
+  --review-focus: var(--theme-focus);
+  --review-text-muted: var(--muted);
+}
+.review-hero { background: radial-gradient(ellipse at 90% 5%, #1d365b 0, transparent 57%), #101a2f; border-bottom: 1px solid var(--border); }
+.review-hero :is(h1, h2) { color: var(--ink); }
+.review-hero .eyebrow { color: #a8cbff; }
+.review-lead, .review-page .section-heading p:not(.eyebrow) { color: var(--muted); }
+.review-text-link, .review-jump-links a { color: #b4d2ff; }
+.review-button { background: #192e4d; border-color: #719ad5; color: #ecf4ff; }
+.review-button:hover { background: #31598f; border-color: #a8cbff; color: #fff; }
+.review-snapshot, .hero-card { background: var(--theme-surface); color: var(--ink); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.snapshot-note, .mini-label, .small-note { color: var(--muted); }
+.snapshot-members meter { accent-color: #729ff8; }
+.snapshot-members meter::-webkit-meter-bar { border-color: #58749e; background: #2a3b59; }
+.snapshot-members meter::-webkit-meter-optimum-value { background: #739ef4; }
+.snapshot-members meter::-moz-meter-bar { background: #739ef4; }
+.hero, .research-hero, .board-hero { background: radial-gradient(ellipse at 95% 0, #1e3d6b 0, transparent 53%), #090f1e; color: #f2f6ff; }
+.hero :is(h1, h2), .research-hero :is(h1, h2), .board-hero :is(h1, h2) { color: #f2f6ff; }
+.hero .eyebrow, .research-hero .eyebrow, .board-hero .eyebrow { color: #a7c9ff; }
+.hero-lead, .research-lead, .research-status, .board-hero p { color: #c4d3ec; }
+.hero h1 span { color: #a7c9ff; }
+.button-primary { background: #315997; color: #fff; border-color: #8db7fa; }
+.button-outline { color: #e4edff; border-color: #809bc2; }
+.button-primary:hover, .button-outline:hover { background: #254778; color: #fff; }
+.status, .footer-row, .research-status { color: #c4d3ec; }
+.status-dot { background: #75a8ff; }
+.soft-panel, .data-card, .version, .steps li, .research-source, .technical-notes {
+  background: var(--theme-surface);
+  border-color: var(--border);
+  color: var(--ink);
+}
+.soft-panel p, .rule p, .version p, .data-card p, .research-source p,
+.section-heading p:not(.eyebrow), .steps p, .technical-notes p,
+.record .two-col p { color: var(--muted); }
+.rule { border-top-color: #587cb6; }
+.eyebrow, .overline, .source-kind, .step-num, .comparison-arrow { color: #a4c5ff; }
+.version-tag, .chip { background: #233e62; color: #c7e0ff; }
+.record-links, .note, .research-warning { background: #172943; border-color: #689bec; color: #dbe8ff; }
+.record-links a, .research-source a { color: var(--theme-link); border-color: #395274; }
+.research-warning { border-left-color: #719eff; }
+.research-source .source-limit, .card-footer { border-color: var(--border); }
+.stack, .meter { background: #2b3b57; }
+.stack-a, .dot-a, .load-a { background: #c58b70; }
+.stack-b, .dot-b, .load-b { background: #759fff; }
+.symbol { color: #a6c8ff; }
+.technical-notes summary { color: var(--ink); }
+.technical-notes summary:focus-visible { outline-color: var(--theme-focus); }
+.table-scroll { border-color: var(--border); }
+.evidence-table { background: var(--theme-surface); color: var(--ink); }
+.evidence-table :is(th, td) { border-color: var(--border); }
+.evidence-table thead th { background: #263c5e; color: #eef5ff; }
+.evidence-table tbody th[scope="row"],
+.review-page .evidence-table th[scope="row"] { background: #1d3050; color: #eaf3ff; }
+.evidence-table td { color: #dfebff; }
+
+/* Manual and guided workload boards: ensure every form, card, message and
+   before/after preview is readable with the new palette. */
+.board-scope { background: #172b48; border-color: #5a7fb4; }
+.board-scope strong { color: #a8cbff; }
+.board-scope p { color: #c6d7f1; }
+.board-section-head p, .board-footnote, .board-hint { color: var(--muted); }
+.board-member, .task-card, .board-form, .board-status, .move-preview-member {
+  background: var(--theme-surface);
+  border-color: var(--border);
+  color: var(--ink);
+  box-shadow: none;
+}
+.board-primary { background: #294d85; border-color: #719ce0; color: #f7faff; }
+.board-primary:hover { background: #3866a4; }
+.board-secondary { background: #1b2d49; border-color: #809bc2; color: #f2f6ff; }
+.board-secondary:hover { background: #294569; color: #fff; }
+.board-meter { background: #2a3a56; }
+.board-meter-fill { background: #719cf3; }
+.board-meter-fill.over { background: #f0a17d; }
+.board-member .utilization { color: #b6d2ff; }
+.board-member .utilization.over { color: #ffc4a6; }
+.board-capacity { color: var(--muted); }
+.board-capacity input,
+.task-field input:not([type=checkbox]):not([type=range]), .task-field select,
+.board-field input:not([type=checkbox]):not([type=range]), .board-field select {
+  background: var(--theme-input);
+  color: #f2f6ff;
+  border-color: #7186a8;
+}
+.board-capacity input:focus-visible,
+.task-field input:focus-visible, .task-field select:focus-visible,
+.board-field input:focus-visible, .board-field select:focus-visible,
+.board-member input:focus-visible { outline-color: var(--theme-focus); }
+:where(input, textarea)::placeholder { color: #aebed8; opacity: 1; }
+:where(input, select, textarea) { accent-color: #83afff; }
+.task-field input:disabled, .task-field select:disabled {
+  background: #25314a; color: #b1bfd8; border-color: #526581;
+}
+.task-field label, .board-field label { color: #d7e3f9; }
+.task-field--checkbox label, .board-field-checkbox label { color: #eaf2ff; }
+.task-number { color: #a8c8fc; }
+.task-progress { background: #273c5a; color: #c0d8fc; }
+.task-progress.done { background: #253e4c; color: #beded9; }
+.task-footer, .board-difficulty { border-color: var(--border); }
+.task-footer p { color: var(--muted); }
+.task-remove { background: #2d202d; border-color: #ad7483; color: #ffd8d4; }
+.task-remove:hover { background: #452d3d; }
+.board-finish { background: #1a2c47; border-color: #4a6d9f; }
+.board-finish p, .board-finish .board-save-status { color: #c8daf5; }
+.board-finish .board-save-status.error { color: #ffc6b6; }
+.board-status { border-left-color: #709fff; color: #d7e9ff; }
+.board-status.error { border-left-color: #f1a089; color: #ffd2c3; }
+.board-difficulty { color: var(--ink); }
+.slider-value { color: #eaf3ff; }
+.slider-limit { color: #b4c6e2; }
+.task-field input[type=range], .board-field input[type=range] { accent-color: #94beff; }
+.move-preview { background: #182a45; color: var(--ink); border-color: #4b709f; border-left-color: #86b6ff; }
+.move-preview-member { background: #101d32; border-color: #4c668b; }
+.move-preview-member p, .move-preview-note { color: #bfd4f3; }
+.move-preview-member p strong, .move-preview h3 { color: #f2f6ff; }
+
+/* Preserve the 375px single-column behavior from the original demos. */
+@media (max-width: 390px) {
+  .board-member, .task-card, .board-form { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-meter-fill { transition: none; }
+}

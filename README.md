@@ -11,7 +11,9 @@ FairLoad is a classroom demo for student project teams. Compare unfinished work 
 
 **Launch choice: Version A.** A real outside student originally completed the uncoached task on both demos and preferred A's difficulty ratings. The student said hour selection was tedious, so both versions received easier sliders (PR #25). The same student retried **hour selection** and reported that it was easier. A full post-fix repetition of the entire 8h/2h → 5h/5h + Save Plan + reload task has **not** been separately documented and is tracked as pending in issue #33. The Improve page distinguishes this limit rather than inventing a full retest.
 
-The optional near-black/navy visual redesign is a team proposal, **not** part of the documented peer-requested slider fix. If implemented, it must be separately verified for contrast, focus visibility and mobile layout.
+**Further reviewer follow-up:** The same student subsequently described the experience as “all is smooth like last time, relatively easy to access with minimal guidance.” This is positive reviewer-reported feedback, but not a confirmed fully uncoached second end-to-end save/reload run. See [Review 4 issue #33](https://github.com/cocv22/is117_group_business/issues/33).
+
+**Team-initiated visual redesign:** The active FairLoad pages now load `dark-theme.css` last, switching white/green surfaces to near-black and navy with light text and blue accents. This was requested by the team, **not** by the outside reviewer. The feedback-driven improvement for Review 4 remains the hour sliders in PR #25. Source checks cover theme-link placement and key text contrast; manual post-release keyboard and 375px checks are documented separately when performed.
 
 ## Review 3 — Build A/B
 

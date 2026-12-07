@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="FairLoad Review 4 Improve record: launch decision, outside student feedback, evidence-linked fix and retry, contributions, setup and remaining checks.">
-  <meta name="theme-color" content="#102e37">
+  <meta name="theme-color" content="#080d18">
   <title>FairLoad — Review 4 Improve</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dark-theme.css">
 </head>
 <body class="review-page">
   <a class="skip-link" href="#improve">Skip to Improve record</a>
@@ -77,9 +78,11 @@
         <li><span class="step-num">03</span><div><h3>Decision: fix, not defer</h3><p>In <a href="https://github.com/cocv22/is117_group_business/pull/25">merged PR #25</a>, the team added draggable, capacity-aware hour sliders with live labels to both versions, plus a difficulty slider to Version A. The improvement directly addresses the observed friction.</p></div></li>
         <li><span class="step-num">04</span><div><h3>Reviewer retry</h3><p>The <strong>same outside-team student retried hour selection</strong> after the fix and reportedly said it was <strong>easier</strong>. This is a qualitative control-level retry; an entire second end-to-end save/reload task has not yet been separately documented.</p></div></li>
       </ol>
+      <p class="space-top"><strong>Latest reviewer follow-up:</strong> After trying the updated experience again, the same reviewer told the team that <strong>“all is smooth like last time, relatively easy to access with minimal guidance.”</strong> This is positive qualitative feedback, but some guidance was given. The report does not separately confirm every transfer, Save Plan, and refresh action in this latest run, so we do not present it as a second completely uncoached task. <a href="https://github.com/cocv22/is117_group_business/issues/33">See issue #33</a>.</p>
       <div class="note">
         <strong>Evidence distinction:</strong> The reviewer retested the improved hour selection. We do not claim they repeated the entire 8h/2h → 5h/5h and reload workflow afterward. A complete post-fix retry remains requested in <a href="https://github.com/cocv22/is117_group_business/issues/33">Review 4 issue #33</a>.
       </div>
+      <p class="space-top"><strong>Team-selected visual improvement:</strong> We also adopted a near-black and dark-navy palette with high-contrast light text and blue accents across the active FairLoad pages. This aesthetic decision was proposed by the team, <strong>not requested by the reviewer</strong>, and does not replace the hour-slider feedback fix. Automated style-link and color-contrast checks are included in the design PR. Any post-release physical-device checks should be recorded separately.</p>
       <p class="space-top"><strong>Disposition:</strong> The reported friction was resolved for the control that caused it, and the team chose to launch Version A. Later Version B preview and usability work in <a href="https://github.com/cocv22/is117_group_business/pull/29">PR #29</a> is additional iteration, not claimed as the outside reviewer's original request.</p>
     </section>
 
@@ -99,6 +102,7 @@
             <tr><th scope="row">Automated and development checks</th><td><a href="https://github.com/cocv22/is117_group_business/actions/runs/47732671215">GitHub Actions</a> passed 20/20 tests, JS syntax checks and diff checks for the extended Review 3 suite. Earlier checks and known limits are in the <a href="build.html#build">Build A/B record</a>.</td></tr>
             <tr><th scope="row">Cross-review of Version A</th><td>Aswath reportedly reset 8h/2h, transferred a 3h task to reach 5h/5h, saved and reloaded, and confirmed persistence. <a href="https://github.com/cocv22/is117_group_business/issues/22">Issue #22</a>.</td></tr>
             <tr><th scope="row">Cross-review of Version B</th><td>Cesar independently reported checking the current B reset, 3h approval, 5h/5h totals, save/reload, Add Task, cursor/focus behavior and 375px layout. <a href="https://github.com/cocv22/is117_group_business/issues/22">Issue #22</a>.</td></tr>
+            <tr><th scope="row">Latest reviewer follow-up</th><td>The same reviewer said the updated experience was smooth and relatively easy to use <strong>with minimal guidance</strong>. This confirms a positive qualitative reaction, not an independently documented second full task run. <a href="https://github.com/cocv22/is117_group_business/issues/33">Issue #33</a>.</td></tr>
             <tr><th scope="row">Remaining check</th><td>Outside student's complete post-fix end-to-end retry is not separately recorded. Full post-merge keyboard-only and physical-phone sessions were not separately logged. <a href="https://github.com/cocv22/is117_group_business/issues/33">Review 4 follow-up #33</a>.</td></tr>
           </tbody>
         </table>
