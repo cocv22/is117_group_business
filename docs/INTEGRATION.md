@@ -1,6 +1,6 @@
-# FairLoad — Version A / Version B Integration Contract (draft)
+# FairLoad — Version A / Version B Integration Contract (Review 3 design record)
 
-The Review 3 demos use this v1 interface. Teammate cross-review is pending.
+This preserves the original v1 integration design. **Current status:** both versions have been built and cross-reviewed. Version A is the selected launch. See the [Build A/B record](../build.html#build), [Improve record](../improve.html#improve) and [team contributions issue #22](https://github.com/cocv22/is117_group_business/issues/22) for actual results. Any remaining future-tense design wording below describes the historical planning stage, not today's code.
 
 ## Responsibilities
 
