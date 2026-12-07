@@ -98,6 +98,7 @@ a:hover { text-decoration-color: var(--theme-link); }
 .evidence-table { background: var(--theme-surface); color: var(--ink); }
 .evidence-table :is(th, td) { border-color: var(--border); }
 .evidence-table thead th { background: #263c5e; color: #eef5ff; }
+.evidence-table tbody th[scope="row"],
 .review-page .evidence-table th[scope="row"] { background: #1d3050; color: #eaf3ff; }
 .evidence-table td { color: #dfebff; }
 
