@@ -49,7 +49,7 @@
         </div>
         <div id="workload-summary" class="board-summary" aria-label="Workload by member"></div>
         <p class="board-hint">Percentage = unfinished task hours ÷ available hours. More than 100% means more work is assigned than that person has time for.</p>
-        <p class="board-hint" id="reset-note">Reset clears this version’s saved plan and restores the starter example.</p>
+        <p class="board-hint" id="reset-note">Reset clears this version’s saved plan and restores Task 1. Add optional tasks when needed.</p>
       </section>
 
       <section class="board-section board-guidance" aria-labelledby="guidance-title">
@@ -99,13 +99,17 @@
           </div>
         </div>
         <div id="task-list" class="board-tasks"></div>
+        <div class="board-add-task-box">
+          <button type="button" id="add-task-box" class="board-secondary" aria-expanded="false" aria-controls="add-task-section">Add task box</button>
+          <p class="board-hint">Task 1 stays on the board. Add optional tasks only if you need them.</p>
+        </div>
       </section>
 
-      <section class="board-section" aria-labelledby="add-title">
+      <section class="board-section" id="add-task-section" aria-labelledby="add-title" hidden>
         <div class="board-section-head">
           <div>
-            <p class="eyebrow">Step 3 · Add work</p>
-            <h2 id="add-title">Add a sample task</h2>
+            <p class="eyebrow">Optional · Add work</p>
+            <h2 id="add-title">Add a task box</h2>
             <p>Use fictional task names only. No personal profiles or due dates are collected.</p>
           </div>
         </div>

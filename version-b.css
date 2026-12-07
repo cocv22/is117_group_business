@@ -17,7 +17,10 @@
 .move-preview-member p strong { color: var(--ink); }
 .move-preview-note { margin: 14px 0 0; color: #315d62; font-size: 13px; font-weight: 700; }
 .move-preview[hidden] { display: none; }
+.board-add-task-box { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; }
+.board-add-task-box .board-hint { margin: 0; }
 @media(max-width: 600px) {
   .move-preview { padding: 14px; }
   .move-preview-grid { grid-template-columns: 1fr; }
+  .board-add-task-box { align-items: flex-start; flex-direction: column; }
 }

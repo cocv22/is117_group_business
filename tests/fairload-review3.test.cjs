@@ -9,7 +9,7 @@ const vm = require("node:vm");
 
 const key = (version) => "fairload-demo-plan-v1-" + version;
 
-function demo() {
+function demo(versionBPage = false) {
   const records = new Map();
   const localStorage = {
     getItem(name) { return records.get(name) ?? null; },
@@ -24,8 +24,10 @@ function demo() {
       hidden: false,
       selectedIndex: 0,
       children: [],
+      attributes: Object.create(null),
       listeners: Object.create(null),
       addEventListener(type, callback) { this.listeners[type] = callback; },
+      setAttribute(name, value) { this.attributes[name] = value; },
       replaceChildren(...children) {
         this.children = children;
         this.selectedIndex = children.length ? 0 : -1;
@@ -35,19 +37,42 @@ function demo() {
     };
   }
   const document = {
+    body: versionBPage ? { dataset: { demoVersion: "B" } } : undefined,
     getElementById(id) {
       if (!elements.has(id)) elements.set(id, makeElement("existing"));
       return elements.get(id);
     },
     createElement(tag) { return makeElement(tag); }
   };
-  const context = { window: { localStorage }, document };
+  const context = { window: { localStorage, document }, document };
   for (const filename of ["fairload-core.js", "fairload-storage.js", "version-b.js"]) {
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", filename), "utf8"), context, { filename });
   }
   const { FairLoadCore: core, FairLoadStorage: storage, FairLoadGuidance: guidance } = context.window;
   return { core, storage, guidance, records, localStorage, elements, state: core.createDemo() };
 }
+
+test("a fresh Version B example keeps Task 1 and makes additional task boxes optional", () => {
+  const { state } = demo(true);
+  assert.deepEqual(Array.from(state.tasks, task => task.id), ["task-1"]);
+  assert.equal(state.tasks[0].estimatedHours, 3);
+  assert.equal(state.tasks[0].ownerId, "member-a");
+});
+
+test("the Add task box button opens and closes the optional blank task form", () => {
+  const { guidance, elements, state } = demo(true);
+  guidance.connect(() => state, () => {});
+  const button = elements.get("add-task-box");
+  const section = elements.get("add-task-section");
+  section.hidden = true;
+  button.fire("click");
+  assert.equal(section.hidden, false);
+  assert.equal(button.attributes["aria-expanded"], "true");
+  assert.equal(elements.get("new-task-title").focused, true);
+  button.fire("click");
+  assert.equal(section.hidden, true);
+  assert.equal(button.attributes["aria-expanded"], "false");
+});
 
 test("the common fixture suggests the first eligible 3h task without changing the owners", () => {
   const { guidance, state } = demo();

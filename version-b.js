@@ -4,6 +4,18 @@
 
   const core = global.FairLoadCore;
 
+  // Version B starts with the same first sample task, while keeping additional
+  // sample tasks optional. Saved plans still load through the shared storage.
+  if (global.document && global.document.body && global.document.body.dataset.demoVersion === "B") {
+    global.FairLoadCore = Object.freeze(Object.assign({}, core, {
+      createDemo: function () {
+        const state = core.createDemo();
+        state.tasks = state.tasks.slice(0, 1);
+        return state;
+      }
+    }));
+  }
+
   function findMoves(state) {
     const loads = core.calculateWorkloads(state);
     const byMember = new Map(loads.map(function (load) { return [load.id, load]; }));
@@ -47,7 +59,26 @@
     const toLabel = document.getElementById("move-to-label");
     const toBefore = document.getElementById("move-to-before");
     const toAfter = document.getElementById("move-to-after");
+    const addTaskButton = document.getElementById("add-task-box");
+    const addTaskSection = document.getElementById("add-task-section");
+    const addTaskTitle = document.getElementById("new-task-title");
+    const reset = document.getElementById("reset-demo");
+    const actionStatus = document.getElementById("action-status");
     let moves = [];
+
+    addTaskButton.addEventListener("click", function () {
+      const opening = addTaskSection.hidden;
+      addTaskSection.hidden = !opening;
+      addTaskButton.setAttribute("aria-expanded", String(opening));
+      if (opening) addTaskTitle.focus();
+    });
+
+    // The shared reset handler runs first; replace its A-style totals message.
+    reset.addEventListener("click", function () {
+      addTaskSection.hidden = true;
+      addTaskButton.setAttribute("aria-expanded", "false");
+      actionStatus.textContent = "Example reset to 3h for Member A and 0h for Member B, with 8h available each.";
+    });
 
     function description(move) {
       return move.task.title + " (" + core.formatHours(move.task.estimatedHours) + ") to " + move.to.label;
