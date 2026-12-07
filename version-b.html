@@ -7,6 +7,7 @@
   <title>FairLoad — Version B Guided Workload Board</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="version-a.css">
+  <link rel="stylesheet" href="version-b.css">
   <script src="fairload-core.js" defer></script>
   <script src="fairload-storage.js" defer></script>
   <script src="version-b.js" defer></script>
@@ -48,7 +49,7 @@
         </div>
         <div id="workload-summary" class="board-summary" aria-label="Workload by member"></div>
         <p class="board-hint">Percentage = unfinished task hours ÷ available hours. More than 100% means more work is assigned than that person has time for.</p>
-        <p class="board-hint" id="reset-note">Reset clears this version’s saved plan and restores the starter example.</p>
+        <p class="board-hint" id="reset-note">Reset clears this version’s saved plan and restores the shared four-task starter example.</p>
       </section>
 
       <section class="board-section board-guidance" aria-labelledby="guidance-title">
@@ -65,6 +66,23 @@
             <label for="move-options">Edit proposed move</label>
             <select id="move-options"></select>
           </div>
+          <section id="move-preview" class="move-preview" hidden aria-labelledby="move-preview-heading">
+            <h3 id="move-preview-heading">Before and after approval</h3>
+            <p class="move-preview-task"><strong>Suggested task:</strong> <span id="move-preview-task"></span></p>
+            <div class="move-preview-grid">
+              <article class="move-preview-member">
+                <h4><span id="move-from-label"></span> · task moves from</h4>
+                <p><strong>Before approval:</strong> <span id="move-from-before"></span></p>
+                <p><strong>After approval:</strong> <span id="move-from-after"></span></p>
+              </article>
+              <article class="move-preview-member">
+                <h4><span id="move-to-label"></span> · task moves to</h4>
+                <p><strong>Before approval:</strong> <span id="move-to-before"></span></p>
+                <p><strong>After approval:</strong> <span id="move-to-after"></span></p>
+              </article>
+            </div>
+            <p class="move-preview-note">Preview only. Task ownership and workload totals stay unchanged until you select Approve move.</p>
+          </section>
           <div class="guidance-actions">
             <button type="button" id="approve-move" class="board-primary">Approve move</button>
             <button type="button" id="reject-move" class="board-secondary">Reject move</button>
@@ -81,13 +99,17 @@
           </div>
         </div>
         <div id="task-list" class="board-tasks"></div>
+        <div class="board-add-task-box">
+          <button type="button" id="add-task-box" class="board-secondary" aria-expanded="false" aria-controls="add-task-section">Add task box</button>
+          <p class="board-hint">The four starter tasks stay on the board. Add optional tasks if your plan needs more.</p>
+        </div>
       </section>
 
-      <section class="board-section" aria-labelledby="add-title">
+      <section class="board-section" id="add-task-section" aria-labelledby="add-title" hidden>
         <div class="board-section-head">
           <div>
-            <p class="eyebrow">Step 3 · Add work</p>
-            <h2 id="add-title">Add a sample task</h2>
+            <p class="eyebrow">Optional · Add work</p>
+            <h2 id="add-title">Add a task box</h2>
             <p>Use fictional task names only. No personal profiles or due dates are collected.</p>
           </div>
         </div>
