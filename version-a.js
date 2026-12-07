@@ -428,7 +428,9 @@
     remove.addEventListener("click", function () {
       state.tasks = state.tasks.filter(function (item) { return item.id !== task.id; });
       renderTasks();
-      document.getElementById("new-task-title").focus();
+      // Version B hides the task form; focus its visible button instead.
+      // Version A keeps focus on the always-visible add-task field.
+      document.getElementById(isGuided ? "add-task-box" : "new-task-title").focus();
       markChanged();
       say("Removed “" + task.title + "” from the demo.");
     });
