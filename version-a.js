@@ -14,13 +14,21 @@
   const save = document.getElementById("save-plan");
   const planStatus = document.getElementById("plan-status");
   const newTaskOwner = document.getElementById("new-task-owner");
+  const newTaskDifficulty = document.getElementById("new-task-difficulty");
+  const newTaskHours = document.getElementById("new-task-hours");
+  const newTaskHoursValue = document.getElementById("new-task-hours-value");
+  const newTaskHoursLimit = document.getElementById("new-task-hours-limit");
+  const newTaskDifficultyValue = document.getElementById("new-task-difficulty-value");
+  const taskHourSliders = new Map();
 
   if (!core || !storage || !summary || !taskList || !form || !status || !reset ||
-      !save || !planStatus || !newTaskOwner || (isGuided && !window.FairLoadGuidance)) {
+      !save || !planStatus || !newTaskOwner || !newTaskHours || !newTaskHoursValue ||
+      !newTaskHoursLimit || (newTaskDifficulty && !newTaskDifficultyValue) ||
+      (isGuided && !window.FairLoadGuidance)) {
     throw new Error("The FairLoad page is missing a required element or helper.");
   }
 
-  let state = core.createDemo();
+  let state = createStarterPlan();
   let nextTaskId = 5;
   let guidance;
 
@@ -39,6 +47,46 @@
     if (className) el.className = className;
     if (text !== undefined) el.textContent = String(text);
     return el;
+  }
+
+  function createStarterPlan() {
+    const plan = core.createDemo();
+    if (newTaskDifficulty) {
+      const exampleRatings = { "task-1": 5, "task-2": 7, "task-3": 3, "task-4": 4 };
+      for (const task of plan.tasks) {
+        const rating = exampleRatings[task.id];
+        if (validDifficulty(rating)) task.difficulty = rating;
+      }
+    }
+    return plan;
+  }
+
+  function validDifficulty(rating) {
+    return Number.isInteger(rating) && rating >= 1 && rating <= 10;
+  }
+
+  function difficultyText(value) {
+    const n = Number(value);
+    return validDifficulty(n) ? n + " / 10" : "Unrated";
+  }
+
+  function setDifficulty(task, value) {
+    const rating = Number(value);
+    if (validDifficulty(rating)) task.difficulty = rating;
+    else delete task.difficulty;
+  }
+
+  function difficultyByOwner() {
+    const totals = new Map(state.members.map(function (member) {
+      return [member.id, { points: 0, unrated: 0 }];
+    }));
+    for (const task of state.tasks) {
+      if (task.status !== "unfinished") continue;
+      const total = totals.get(task.ownerId);
+      if (validDifficulty(task.difficulty)) total.points += task.difficulty;
+      else total.unrated++;
+    }
+    return totals;
   }
 
   function hoursText(n) {
@@ -69,6 +117,7 @@
   }
 
   function updateWorkloads() {
+    const difficulty = newTaskDifficulty ? difficultyByOwner() : null;
     for (const item of core.calculateWorkloads(state)) {
       const card = document.getElementById("workload-" + item.id);
       const meter = card.querySelector(".board-meter");
@@ -83,6 +132,13 @@
         ? "Capacity missing"
         : item.percent + "% of available time" + (item.isOverCapacity ? " · Over capacity" : "");
       percent.classList.toggle("over", item.isOverCapacity);
+
+      if (difficulty) {
+        const { points, unrated } = difficulty.get(item.id);
+        const label = points === 1 ? " difficulty point" : " difficulty points";
+        card.querySelector(".board-difficulty").textContent = points + label +
+          (unrated ? " · " + unrated + " unrated" : "");
+      }
     }
   }
 
@@ -93,6 +149,81 @@
     wrapper.append(label, control);
     parent.append(wrapper);
     return wrapper;
+  }
+
+  // Cap a new estimate at the selected member's availability. If an old saved task
+  // already exceeds that availability, keep its current value visible and editable
+  // instead of silently changing the stored plan.
+  function capacityFor(ownerId) {
+    const member = state.members.find(function (m) { return m.id === ownerId; });
+    return member ? member.availableHours : 8;
+  }
+
+  function hourBounds(ownerId, existingHours) {
+    const available = capacityFor(ownerId);
+    const current = core.validateHours(existingHours) || available;
+    const min = Math.min(0.25, available, current);
+    const max = Math.max(min, available, current);
+    const quarterAligned = Math.abs(Math.round((current - min) * 4) - (current - min) * 4) < 0.000001;
+    return { min: min, max: max, step: min === 0.25 && quarterAligned ? 0.25 : 0.01 };
+  }
+
+  function sliderField(parent, text, id, config, formatter, limitText) {
+    const slider = element("input", "task-slider");
+    slider.type = "range";
+    slider.id = id;
+    slider.min = String(config.min);
+    slider.max = String(config.max);
+    slider.step = String(config.step);
+    slider.value = String(config.value);
+    const wrapper = field(parent, text, slider);
+    wrapper.classList.add("task-field--slider");
+    const meta = element("div", "slider-meta");
+    const readout = element("output", "slider-value");
+    readout.htmlFor = id;
+    const limit = element("span", "slider-limit", limitText);
+    meta.append(readout, limit);
+    wrapper.append(meta);
+    function refresh() {
+      readout.textContent = formatter(slider.value);
+      slider.setAttribute("aria-valuetext", readout.textContent);
+    }
+    slider.addEventListener("input", refresh);
+    refresh();
+    return { input: slider, readout: readout, limit: limit, refresh: refresh };
+  }
+
+  function updateNewTaskHourDisplay() {
+    newTaskHoursValue.textContent = hoursText(Number(newTaskHours.value));
+    newTaskHours.setAttribute("aria-valuetext", newTaskHoursValue.textContent);
+  }
+
+  function updateHourLimits() {
+    for (const task of state.tasks) {
+      const control = taskHourSliders.get(task.id);
+      if (!control) continue;
+      const bounds = hourBounds(task.ownerId, task.estimatedHours);
+      control.input.min = String(bounds.min);
+      control.input.max = String(bounds.max);
+      control.input.step = String(bounds.step);
+      control.input.value = String(task.estimatedHours);
+      const available = capacityFor(task.ownerId);
+      control.limit.textContent = "Available: " + hoursText(available) +
+        (task.estimatedHours > available ? " · existing estimate exceeds capacity" : "");
+      control.refresh();
+    }
+
+    const available = capacityFor(newTaskOwner.value);
+    const bounds = hourBounds(newTaskOwner.value);
+    newTaskHours.min = String(bounds.min);
+    newTaskHours.max = String(available);
+    newTaskHours.step = String(bounds.step);
+    const candidate = Number(newTaskHours.value);
+    if (candidate > available || candidate < bounds.min) {
+      newTaskHours.value = String(Math.max(bounds.min, Math.min(available, candidate)));
+    }
+    newTaskHoursLimit.textContent = "Max " + hoursText(available) + " for this member";
+    updateNewTaskHourDisplay();
   }
 
   function buildMemberCard(member) {
@@ -131,12 +262,14 @@
       member.availableHours = next;
       hours.value = String(next);
       updateWorkloads();
+      updateHourLimits();
       markChanged();
       say(member.label + " now has " + hoursText(next) + " available for this demo project.");
     });
 
     foot.append(percent, capacityWrap);
     card.append(top, meter, foot);
+    if (newTaskDifficulty) card.append(element("p", "board-difficulty"));
     return card;
   }
 
@@ -157,28 +290,40 @@
     const nameWrap = field(grid, "Task description", title);
     nameWrap.classList.add("task-field--wide");
 
-    const estimate = element("input");
-    estimate.type = "number";
-    estimate.id = task.id + "-hours";
-    estimate.min = "0.01";
-    estimate.step = "0.01";
-    estimate.max = "1000";
-    estimate.required = true;
-    estimate.value = String(task.estimatedHours);
-    field(grid, "Estimated hours", estimate);
-    estimate.addEventListener("change", function () {
+    const bounds = hourBounds(task.ownerId, task.estimatedHours);
+    const estimateControl = sliderField(grid, "Estimated hours", task.id + "-hours", {
+      min: bounds.min, max: bounds.max, step: bounds.step, value: task.estimatedHours
+    }, function (value) { return hoursText(Number(value)); },
+    "Available: " + hoursText(capacityFor(task.ownerId)));
+    const estimate = estimateControl.input;
+    taskHourSliders.set(task.id, estimateControl);
+    estimate.addEventListener("input", function () {
       const next = core.validateHours(estimate.value);
-      if (next === null) {
-        estimate.value = String(task.estimatedHours);
-        say("Enter estimated task hours greater than zero, with up to two decimal places.", true);
-        return;
-      }
+      if (next === null) return;
       task.estimatedHours = next;
-      estimate.value = String(next);
       updateWorkloads();
       markChanged();
+    });
+    estimate.addEventListener("change", function () {
       say("Estimated hours updated. Remaining workloads have been recalculated.");
     });
+
+    if (newTaskDifficulty) {
+      const difficultyControl = sliderField(grid, "Difficulty (0 = unrated, 1–10)",
+        task.id + "-difficulty", { min: 0, max: 10, step: 1,
+          value: validDifficulty(task.difficulty) ? task.difficulty : 0 },
+        difficultyText, "10 = hardest");
+      const difficulty = difficultyControl.input;
+      difficulty.setAttribute("aria-describedby", "difficulty-scale");
+      difficulty.addEventListener("input", function () {
+        setDifficulty(task, difficulty.value);
+        updateWorkloads();
+        markChanged();
+      });
+      difficulty.addEventListener("change", function () {
+        say("Task difficulty updated. Compare difficulty points in the workload summary.");
+      });
+    }
 
     const owner = element("select");
     owner.id = task.id + "-owner";
@@ -200,6 +345,7 @@
       }
       task.ownerId = newOwner.id;
       updateWorkloads();
+      updateHourLimits();
       markChanged();
       say("Assigned “" + task.title + "” to " + newOwner.label + ". Review the updated workloads.");
     });
@@ -292,11 +438,13 @@
   }
 
   function renderTasks() {
+    taskHourSliders.clear();
     taskList.replaceChildren(...state.tasks.map(buildTaskCard));
     if (state.tasks.length === 0) {
       taskList.append(element("p", "board-hint", "No tasks yet. Use the form below to add a sample task."));
     }
     updateWorkloads();
+    updateHourLimits();
   }
 
   function render() {
@@ -318,14 +466,16 @@
     while (state.tasks.some(function (task) { return task.id === "task-" + nextTaskId; })) {
       nextTaskId++;
     }
-    state.tasks.push({
+    const task = {
       id: "task-" + nextTaskId++,
       title: title,
       estimatedHours: hours,
       ownerId: owner,
       status: "unfinished",
       transferable: transferable
-    });
+    };
+    if (newTaskDifficulty) setDifficulty(task, newTaskDifficulty.value);
+    state.tasks.push(task);
     form.reset();
     renderTasks();
     document.getElementById("new-task-title").focus();
@@ -350,7 +500,7 @@
       sayPlan("Could not clear the saved plan. Your board was kept as it is.", true);
       return;
     }
-    state = core.createDemo();
+    state = createStarterPlan();
     nextTaskId = 5;
     form.reset();
     render();
@@ -365,9 +515,20 @@
       move.task.ownerId = move.to.id;
       document.getElementById(move.task.id + "-owner").value = move.to.id;
       updateWorkloads();
+      updateHourLimits();
       markChanged();
     });
   }
 
+  newTaskOwner.addEventListener("change", updateHourLimits);
+  newTaskHours.addEventListener("input", updateNewTaskHourDisplay);
+  if (newTaskDifficulty) {
+    function updateNewDifficultyDisplay() {
+      newTaskDifficultyValue.textContent = difficultyText(newTaskDifficulty.value);
+      newTaskDifficulty.setAttribute("aria-valuetext", newTaskDifficultyValue.textContent);
+    }
+    newTaskDifficulty.addEventListener("input", updateNewDifficultyDisplay);
+    updateNewDifficultyDisplay();
+  }
   render();
 })();

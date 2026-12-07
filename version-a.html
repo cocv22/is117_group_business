@@ -40,13 +40,14 @@
         <div class="board-section-head">
           <div>
             <p class="eyebrow">Step 1 · Current workload</p>
-            <h2 id="summary-title">Hours and availability</h2>
-            <p>Fairness depends on time available, not everyone having the same number of assigned hours.</p>
+            <h2 id="summary-title">Hours and difficulty</h2>
+            <p>Compare each member’s assigned hours with their availability and use difficulty points to review how challenging their work is.</p>
           </div>
           <button type="button" id="reset-demo" class="board-secondary" aria-describedby="reset-note">Reset example</button>
         </div>
         <div id="workload-summary" class="board-summary" aria-label="Workload by member"></div>
         <p class="board-hint">Percentage = unfinished task hours ÷ available hours. More than 100% means more work is assigned than that person has time for.</p>
+        <p class="board-hint">Difficulty points add up the ratings of unfinished tasks. The summary lists any unrated tasks separately.</p>
         <p class="board-hint" id="reset-note">Reset clears this version’s saved plan and restores the starter example.</p>
       </section>
 
@@ -56,6 +57,7 @@
             <p class="eyebrow">Step 2 · Edit the work</p>
             <h2 id="tasks-title">Tasks and assignments</h2>
             <p>Change the owner of any <strong>unfinished, transferable</strong> task. Mark completed work to remove it from the remaining workload totals.</p>
+            <p id="difficulty-scale">Drag the difficulty slider from 1 (easiest) to 10 (hardest); 0 leaves the task unrated. Keyboard arrow keys also work.</p>
           </div>
         </div>
         <div id="task-list" class="board-tasks"></div>
@@ -74,9 +76,15 @@
             <label for="new-task-title">Task description</label>
             <input id="new-task-title" type="text" name="title" maxlength="100" placeholder="e.g., Check the page layout" required>
           </div>
-          <div class="board-field">
+          <div class="board-field board-field--slider">
             <label for="new-task-hours">Estimated hours</label>
-            <input id="new-task-hours" type="number" name="hours" min="0.01" step="0.01" max="1000" placeholder="e.g., 2" required>
+            <input id="new-task-hours" type="range" name="hours" min="0.25" max="8" step="0.25" value="2" aria-describedby="new-task-hours-value new-task-hours-limit" required>
+            <div class="slider-meta"><output class="slider-value" id="new-task-hours-value" for="new-task-hours">2h</output><span class="slider-limit" id="new-task-hours-limit">Max 8h for this member</span></div>
+          </div>
+          <div class="board-field board-field--slider">
+            <label for="new-task-difficulty">Difficulty (0 = unrated, 1–10)</label>
+            <input id="new-task-difficulty" type="range" name="difficulty" min="0" max="10" step="1" value="0" aria-describedby="difficulty-scale new-task-difficulty-value">
+            <div class="slider-meta"><output class="slider-value" id="new-task-difficulty-value" for="new-task-difficulty">Unrated</output><span class="slider-limit">10 = hardest</span></div>
           </div>
           <div class="board-field">
             <label for="new-task-owner">Assigned member</label>

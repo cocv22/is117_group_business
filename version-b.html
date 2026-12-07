@@ -118,9 +118,10 @@
             <label for="new-task-title">Task description</label>
             <input id="new-task-title" type="text" name="title" maxlength="100" placeholder="e.g., Check the page layout" required>
           </div>
-          <div class="board-field">
+          <div class="board-field board-field--slider">
             <label for="new-task-hours">Estimated hours</label>
-            <input id="new-task-hours" type="number" name="hours" min="0.01" step="0.01" max="1000" placeholder="e.g., 2" required>
+            <input id="new-task-hours" type="range" name="hours" min="0.25" max="8" step="0.25" value="2" aria-describedby="new-task-hours-value new-task-hours-limit" required>
+            <div class="slider-meta"><output class="slider-value" id="new-task-hours-value" for="new-task-hours">2h</output><span class="slider-limit" id="new-task-hours-limit">Max 8h for this member</span></div>
           </div>
           <div class="board-field">
             <label for="new-task-owner">Assigned member</label>

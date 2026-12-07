@@ -32,6 +32,7 @@ The Review 3 demos use this v1 interface. Teammate cross-review is pending.
 
 - `availableHours` means the number of hours a person can contribute to **this demo project period**, not a real schedule or evaluation of performance.
 - Remaining assigned work = sum of `estimatedHours` for that member's `unfinished` tasks.
+- Version A supports an optional task `difficulty` score, entered manually as a whole number from 1 to 10. It adds the valid scores of a member’s unfinished tasks and shows the count of unrated unfinished tasks separately. The score is saved in the existing v1 task record and is independent of estimated hours and utilization.
 - Utilization = (remaining assigned work / available hours) × 100. Only calculate if available hours are positive.
 - Completed work does **not** count toward remaining workload; completed or nontransferable tasks are ineligible for owner changes.
 - **Fair workload is relative to available hours, not equal hours.** The 8h/2h → 5h/5h example assumes equal member availability. Due-date assignment is **out of scope** for Version 1.
@@ -80,7 +81,8 @@ See the Review 3 PRs for actual results from these scenarios:
 6. Mark task nontransferable → its owner control is disabled, but other task fields remain editable.
 7. Enter a fictional new task, rename/edit it, and delete it; totals update.
 8. Keyboard-only navigate fields and buttons; phone width ~375px; clear success/failure messages.
-9. **Not implemented on Version A yet:** Save, reload and recover the same plan. Requires integration with Aswath's branch.
+9. Save, reload and recover the same plan.
+10. In Version A, rate and reassign an unfinished task. Check that difficulty points follow the owner, stay separate from hours, and reload with the plan. A task in an older save without a rating is shown as unrated.
 
 ## Review evidence
 

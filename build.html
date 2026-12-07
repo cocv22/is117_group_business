@@ -8,32 +8,52 @@
   <title>FairLoad — Review 3 Build A/B</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="review-page">
   <a class="skip-link" href="#build">Skip to Build A/B</a>
   <header class="site-header">
     <div class="shell nav">
       <a class="brand" href="index.html" aria-label="FairLoad homepage"><span class="mark" aria-hidden="true">≍</span><span>Fair<span class="brand-accent">Load</span></span></a>
       <nav aria-label="Project navigation">
         <a href="index.html">Home</a>
-        <a href="plan.html#plan">Review 2 Plan</a>
-        <a href="#build" aria-current="page">Build A/B</a>
-        <a href="#evidence">Test evidence</a>
-        <a href="#feedback">Feedback</a>
+        <a href="research.html">Research</a>
+        <a href="plan.html#plan">Plan</a>
+        <a href="build.html#build" aria-current="page">Build A/B</a>
       </nav>
     </div>
   </header>
 
-  <main id="build">
-    <section class="research-hero">
+  <main id="build" tabindex="-1">
+    <section class="review-hero">
       <div class="shell">
         <p class="eyebrow">IS117 Group Business · Review 3</p>
         <h1>FairLoad Build A/B</h1>
-        <p class="research-lead">Compare two ways to review, reassign and save the same fictional student project workload.</p>
-        <div class="actions">
-          <a class="button button-primary" href="version-a.html">Try Version A · Manual</a>
-          <a class="button button-outline" href="version-b.html">Try Version B · Guided</a>
-        </div>
-        <p class="research-status">Assignment due December 7, 2026, at 11:30 a.m. ET. <a href="https://github.com/cocv22/is117_group_business/issues/16">Review 3 checklist</a></p>
+        <p class="review-lead">Two working approaches to the same fictional workload problem. After independent outside-team testing and a reviewer-confirmed usability improvement, our team selected <strong>Version A</strong> for launch.</p>
+        <nav class="review-jump-links" aria-label="Build record sections">
+          <a href="#setup">Setup</a>
+          <a href="#evidence">Test evidence</a>
+          <a href="#feedback">Launch decision &amp; feedback</a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="demos" class="section shell" aria-labelledby="demo-links-title">
+      <div class="section-heading">
+        <h2 id="demo-links-title">Try the live demos</h2>
+        <p>Use the same browser and start with the same example in both versions.</p>
+      </div>
+      <div class="two-versions demo-options">
+        <article class="version demo-card">
+          <span class="version-tag">Version A · Selected to launch</span>
+          <h3>Manual workload board</h3>
+          <p>Review tasks, adjust estimated hours and 1–10 difficulty ratings with sliders, and choose a new owner for an eligible task yourself. The outside reviewer preferred this approach.</p>
+          <a class="review-button" href="version-a.html">Open Version A</a>
+        </article>
+        <article class="version demo-card">
+          <span class="version-tag">Version B · Working alternative</span>
+          <h3>Guided reassignment</h3>
+          <p>Request a suggested move, then edit, reject or approve it before the owner changes. Hour sliders are also available here; difficulty ratings are currently unique to Version A.</p>
+          <a class="review-button" href="version-b.html">Open Version B</a>
+        </article>
       </div>
     </section>
 
@@ -44,11 +64,12 @@
           <h3>Same task in A and B</h3>
           <p>Start with 8h assigned to Member A and 2h to Member B, with 8h available each. Move a suitable 3h task so both members have 5h assigned. Save the plan, refresh in the same browser, and confirm the new owner and totals.</p>
           <p>Use <strong>Reset example</strong> before each run. Each version stores its own plan in this browser. Use the fictional members and tasks provided.</p>
+          <p>The updated demos use draggable hour sliders whose normal maximum matches the selected member's availability. Previously saved estimates above that limit remain visible instead of being silently changed. Version A also lets users rate task difficulty from 1–10 (or leave it unrated at 0). Sliders support keyboard adjustment.</p>
         </div>
         <div class="soft-panel">
-          <h3>Run a branch locally</h3>
+          <h3>Run the deployed source locally</h3>
           <ol class="compact-list">
-            <li>From the <a href="https://github.com/cocv22/is117_group_business">shared repository</a>, check out <code>review3-build-record</code> for the full PR preview. After merge, use <code>main</code>.</li>
+            <li>From the <a href="https://github.com/cocv22/is117_group_business">shared repository</a>, check out <code>main</code> and pull the latest changes. GitHub Pages deploys from this branch.</li>
             <li>From the repository root, run <code>python -m http.server 8000</code> or use VS Code Live Server.</li>
             <li>Open <code>http://localhost:8000/<wbr>build.html#build</code>. Use the same port for each save/reload run.</li>
           </ol>
@@ -62,21 +83,21 @@
       <div class="two-versions">
         <article class="version">
           <h3>Cesar Carrillo · <code>cocv22</code></h3>
-          <p>Built and iterated the manual workload board, including task editing, availability and keyboard focus. Coordinated the Build A/B implementation and record. Codex checked the written Version B sketch on desktop and at 375px on Cesar’s behalf.</p>
-          <p><a href="https://github.com/cocv22/is117_group_business/pull/13">Version A and sketch cross-check, PR #13</a></p>
+          <p>Built and iterated the manual Version A board with Codex assistance, including task editing, availability, difficulty ratings, input validation and keyboard focus. Coordinated the A/B integration, the reviewer-feedback fix and this project record. Personally reported live Version A checks for assignments, save/reload, 375px layout, workload and difficulty recalculation, and the new sliders.</p>
+          <p><a href="https://github.com/cocv22/is117_group_business/pull/13">Version A, PR #13</a> · <a href="https://github.com/cocv22/is117_group_business/pull/24">difficulty ratings, PR #24</a> · <a href="https://github.com/cocv22/is117_group_business/pull/25">slider usability fix, PR #25</a></p>
         </article>
         <article class="version">
           <h3>Aswath · <code>Asu245</code></h3>
-          <p>Wrote the Version B approval walkthrough and reviewed the Version A design, including capacity, transferability and the save flow. Hands-on teammate cross-check of either runnable demo is pending.</p>
-          <p><a href="https://github.com/cocv22/is117_group_business/pull/14">Version B sketch, PR #14</a> · <a href="https://github.com/cocv22/is117_group_business/pull/17">Version A design review, PR #17</a></p>
+          <p>Wrote the Version B approval walkthrough and cross-reviewed the Version A design, including capacity, transfer rules and save behavior. A teammate reported completing a hands-on check of Version B successfully; detailed personal results and any independent software improvement still need to be recorded in the assigned cross-test issue.</p>
+          <p><a href="https://github.com/cocv22/is117_group_business/pull/14">Version B design, PR #14</a> · <a href="https://github.com/cocv22/is117_group_business/pull/17">Version A review, PR #17</a> · <a href="https://github.com/cocv22/is117_group_business/issues/22">cross-test follow-up, issue #22</a></p>
         </article>
       </div>
-      <p class="note">Codex prepared the guided board, shared saving and development tests at Cesar’s request. Aswath remains the assigned owner for guided rebalancing and shared saving. The implementation and actual test logs are in <a href="https://github.com/cocv22/is117_group_business/pull/19">PR #19</a>. See the <a href="docs/INTEGRATION.md">v1 integration contract</a>.</p>
+      <p class="note">At Cesar's request, Codex prepared the runnable guided board, shared browser saving and development tests in merged <a href="https://github.com/cocv22/is117_group_business/pull/19">PR #19</a>. That code was committed under <code>cocv22</code>; the earlier Aswath walkthrough/review are not being represented as authorship of that implementation. See the <a href="docs/INTEGRATION.md">v1 integration contract</a> and the open <a href="https://github.com/cocv22/is117_group_business/issues/22">teammate follow-up issue #22</a>.</p>
     </section>
 
     <section class="section shell" id="evidence">
-      <div class="section-heading"><h2>Test evidence</h2><p>Codex development checks in Chromium and Node.js on December 6, 2026. Outside-team observations are pending.</p></div>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Development test results">
+      <div class="section-heading"><h2>Test evidence</h2><p>December 6, 2026. Development checks, reported hands-on checks and uncoached outside-team observations are distinguished below; timings and the outside reviewer's device/browser were not recorded.</p></div>
+      <div class="table-scroll">
         <table class="evidence-table">
           <thead><tr><th scope="col">Check</th><th scope="col">Observed result</th></tr></thead>
           <tbody>
@@ -84,8 +105,13 @@
             <tr><th scope="row">B guided reassignment</th><td>Passed. Preview, edit and reject kept owners unchanged. Approval applied the selected transfer, and the default 3h move produced 5h/5h. An already balanced plan had no suitable move.</td></tr>
             <tr><th scope="row">Save, reload and reset</th><td>Passed in both versions. Saved owners and totals returned after reload. Reset restored the starter sample and cleared only the current version’s save. Corrupt and denied storage showed errors.</td></tr>
             <tr><th scope="row">Keyboard and 375px viewport</th><td>Passed. Both workflows could be completed by keyboard with visible focus and no horizontal page overflow. A physical-phone check is pending.</td></tr>
-            <tr><th scope="row">Core, suggestion and storage tests</th><td>12 Node test cases passed. See PR #19 for the commands and browser results.</td></tr>
-            <tr><th scope="row">GitHub Pages smoke test</th><td>See the <a href="https://github.com/cocv22/is117_group_business/pulls?q=is%3Apr+head%3Areview3-build-record">Build record PR</a> for verification of the hosted pages.</td></tr>
+            <tr><th scope="row">Core, suggestion and storage tests</th><td>12 Node test cases passed. See <a href="https://github.com/cocv22/is117_group_business/pull/19">PR #19</a> for the commands and browser results.</td></tr>
+            <tr><th scope="row">GitHub Pages smoke test</th><td>Development check passed at 375px. The homepage and both demos loaded, and transfer, save, reload and reset passed in both demos. See <a href="https://github.com/cocv22/is117_group_business/pull/20">merged PR #20</a>.</td></tr>
+            <tr><th scope="row">Team member's live Version A checks</th><td>Reported passed: starting 8h/2h; moving a 3h unfinished transferable task to achieve 5h/5h; save/reload and reset; completed/nontransferable owner restrictions; invalid zero-hour task and availability rejection; add/edit/remove task; overload at 200%; and no horizontal overflow at 375px.</td></tr>
+            <tr><th scope="row">Difficulty and slider checks</th><td>Reported passed on live Version A: difficulty rating persisted after save/reload; changing 3h to 4h with the slider raised Member A from 8h to 9h (112.5%); changing difficulty from 5 to 8 raised Member A's difficulty total from 15 to 18 without changing hours. General functionality checks were also reported working. Slider changes are in <a href="https://github.com/cocv22/is117_group_business/pull/25">PR #25</a>; prior difficulty addition in <a href="https://github.com/cocv22/is117_group_business/pull/24">PR #24</a>.</td></tr>
+            <tr><th scope="row">Teammate Version B check</th><td>A teammate reported working through Version B's checking process successfully. Specific per-action results of their hands-on run are not independently logged yet; see <a href="https://github.com/cocv22/is117_group_business/issues/22">issue #22</a>.</td></tr>
+            <tr><th scope="row">Outside-team uncoached comparison</th><td>Passed in both versions, as reported: an outside-team participant independently completed save, refresh and persistence verification. They preferred Version A for difficulty ratings. See <a href="https://github.com/cocv22/is117_group_business/issues/18">feedback issue #18</a>.</td></tr>
+            <tr><th scope="row">User-feedback fix and reviewer retry</th><td>The outside participant called hour entry tedious. In merged <a href="https://github.com/cocv22/is117_group_business/pull/25">PR #25</a>, both versions gained hour sliders, and Version A gained difficulty sliders. The same outside reviewer retried hour selection and reported it was easier. GitHub Pages deployment succeeded; <a href="https://github.com/cocv22/is117_group_business/issues/18">issue #18</a> was closed after the retest.</td></tr>
           </tbody>
         </table>
       </div>
@@ -95,17 +121,21 @@
       <div class="section-heading"><h2>Outside-team feedback and launch decision</h2></div>
       <div class="two-col">
         <div class="soft-panel">
-          <h3>Uncoached comparison · Pending</h3>
-          <p>Record the observer, date, browser, run order, steps, save/reload outcomes and confusing points for both demos. Record elapsed seconds only if measured.</p>
-          <p><a href="https://github.com/cocv22/is117_group_business/issues/18">Outside-team feedback log, issue #18</a></p>
+          <h3>Uncoached outside-team comparison · Completed</h3>
+          <p>An outside-team student independently tried both Version A and Version B with fictional task data and successfully verified saved changes after refreshing both pages. The student found both usable but preferred Version A because its difficulty ratings reflect how demanding each task is, rather than judging workload only by time.</p>
+          <p>The reviewer described hour selection as <strong>tedious</strong>, not broken. The team chose to <strong>fix</strong> that friction: hour sliders were added in both versions, and difficulty sliders in Version A, in <a href="https://github.com/cocv22/is117_group_business/pull/25">merged PR #25</a>. On retest, the same reviewer said selecting hours was easier.</p>
+          <p>Observed feedback and follow-up are documented in <a href="https://github.com/cocv22/is117_group_business/issues/18">closed issue #18</a>. Reviewer's name, browser, device, version order and elapsed seconds were not recorded; no measurements are claimed.</p>
         </div>
         <div class="soft-panel">
-          <h3>Provisional launch choice · Pending</h3>
-          <p>Record A or B, the evidence supporting the choice, its tradeoffs, and the team decision on any reported issue. Add a fix or decision PR and the reviewer’s retry result when available.</p>
+          <h3>Launch decision · Version A selected</h3>
+          <p><strong>We selected Version A</strong> after reviewing the uncoached comparison and tests. Both versions supported the required rebalancing and browser persistence, but Version A gives the coordinator direct assignment control and difficulty ratings in addition to available hours. Those ratings were the outside reviewer's stated reason for preferring it.</p>
+          <p><strong>Tradeoff:</strong> Version B helps an unfamiliar coordinator by proposing a move before approval, whereas Version A requires the coordinator to decide and select the owner manually. We retain Version B as the working comparison, not the launch choice.</p>
+          <p><strong>Current scope:</strong> This is a fictional classroom demonstration using browser-local storage, not a production assignment system. Peer feedback was addressed and retested; the remaining teammate contribution/cross-check record is tracked in <a href="https://github.com/cocv22/is117_group_business/issues/22">issue #22</a>.</p>
+          <p><a href="version-a.html">Open the selected launch version</a> · <a href="https://github.com/cocv22/is117_group_business">See the source repository</a></p>
         </div>
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="shell footer-row"><span>FairLoad · Review 3</span><a href="https://github.com/cocv22/is117_group_business">Project repository</a></div></footer>
+  <footer class="footer"><div class="shell footer-row"><span>FairLoad · Review 3</span><a href="https://github.com/cocv22/is117_group_business/issues/16">Review 3 checklist</a><a href="https://github.com/cocv22/is117_group_business">Project repository</a></div></footer>
 </body>
 </html>

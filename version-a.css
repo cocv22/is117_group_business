@@ -42,7 +42,7 @@
 .task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .task-field{display:flex;flex-direction:column;gap:6px}
 .task-field label{font-size:12px;font-weight:750;color:var(--muted)}
-.task-field input:not([type=checkbox]),.task-field select,.board-field input:not([type=checkbox]),.board-field select{min-width:0;width:100%;border:1px solid #a9bebb;border-radius:8px;background:white;color:var(--ink);padding:9px 11px;font:inherit;font-size:14px}
+.task-field input:not([type=checkbox]):not([type=range]),.task-field select,.board-field input:not([type=checkbox]):not([type=range]),.board-field select{min-width:0;width:100%;border:1px solid #a9bebb;border-radius:8px;background:white;color:var(--ink);padding:9px 11px;font:inherit;font-size:14px}
 .task-field--wide{grid-column:1/-1}
 .task-field--checkbox{justify-content:end}
 .task-field--checkbox label{display:flex;align-items:center;gap:10px;min-height:42px;color:var(--ink);font-size:14px;cursor:pointer}
@@ -74,3 +74,23 @@
 .board-finish .board-primary{flex-shrink:0}
 .board-finish .board-save-status{margin-top:8px;font-weight:700}
 .board-finish .board-save-status.error{color:#993d30}
+
+.board-section-head #difficulty-scale { margin-top: 8px; }
+.board-difficulty {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Touch-friendly, keyboard-accessible hour and difficulty sliders. */
+.task-field input[type=range],.board-field input[type=range]{
+  display:block;width:100%;min-width:0;height:28px;margin:2px 0;padding:0;
+  border:0;background:transparent;accent-color:var(--teal);cursor:pointer
+}
+.task-field--slider,.board-field--slider{min-width:0}
+.slider-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.slider-value{font-weight:800;font-size:14px;color:var(--deep);font-variant-numeric:tabular-nums}
+.slider-limit{font-size:11px;color:var(--muted);line-height:1.3}
