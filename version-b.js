@@ -61,11 +61,12 @@
       if (opening) addTaskTitle.focus();
     });
 
-    // The shared reset handler runs first; replace its A-style totals message.
+    // The shared reset handler runs first and exposes failure through action-status.
+    // Do not claim a reset succeeded when browser storage could not be cleared.
     reset.addEventListener("click", function () {
+      if (actionStatus.classList.contains("error")) return;
       addTaskSection.hidden = true;
       addTaskButton.setAttribute("aria-expanded", "false");
-      actionStatus.textContent = "Example reset to 8h for Member A and 2h for Member B, with 8h available each.";
     });
 
     function description(move) {
