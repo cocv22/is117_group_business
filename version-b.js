@@ -4,18 +4,6 @@
 
   const core = global.FairLoadCore;
 
-  // Version B starts with the same first sample task, while keeping additional
-  // sample tasks optional. Saved plans still load through the shared storage.
-  if (global.document && global.document.body && global.document.body.dataset.demoVersion === "B") {
-    global.FairLoadCore = Object.freeze(Object.assign({}, core, {
-      createDemo: function () {
-        const state = core.createDemo();
-        state.tasks = state.tasks.slice(0, 1);
-        return state;
-      }
-    }));
-  }
-
   function findMoves(state) {
     const loads = core.calculateWorkloads(state);
     const byMember = new Map(loads.map(function (load) { return [load.id, load]; }));
@@ -77,7 +65,7 @@
     reset.addEventListener("click", function () {
       addTaskSection.hidden = true;
       addTaskButton.setAttribute("aria-expanded", "false");
-      actionStatus.textContent = "Example reset to 3h for Member A and 0h for Member B, with 8h available each.";
+      actionStatus.textContent = "Example reset to 8h for Member A and 2h for Member B, with 8h available each.";
     });
 
     function description(move) {

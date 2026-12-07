@@ -52,11 +52,32 @@ function demo(versionBPage = false) {
   return { core, storage, guidance, records, localStorage, elements, state: core.createDemo() };
 }
 
-test("a fresh Version B example keeps Task 1 and makes additional task boxes optional", () => {
-  const { state } = demo(true);
-  assert.deepEqual(Array.from(state.tasks, task => task.id), ["task-1"]);
+test("a fresh Version B example matches the shared starter and approves the 3h move to 5h/5h", () => {
+  const { core, guidance, elements, state } = demo(true);
+  assert.deepEqual(Array.from(state.tasks, task => task.id), ["task-1", "task-2", "task-3", "task-4"]);
   assert.equal(state.tasks[0].estimatedHours, 3);
   assert.equal(state.tasks[0].ownerId, "member-a");
+  const before = guidance.findMoves(state)[0];
+  assert.equal(before.task.id, "task-1");
+  assert.equal(before.to.id, "member-b");
+  assert.equal(before.fromHours, 5);
+  assert.equal(before.toHours, 5);
+  assert.deepEqual(Array.from(state.tasks, task => task.ownerId), ["member-a", "member-a", "member-a", "member-b"]);
+  const applied = [];
+  guidance.connect(() => state, move => {
+    move.task.ownerId = move.to.id;
+    applied.push(move.task.id);
+  });
+  elements.get("suggest-move").fire("click");
+  assert.equal(elements.get("move-preview-task").textContent, "Prepare project outline (3h)");
+  assert.match(elements.get("move-from-after").textContent, /5h assigned/);
+  assert.match(elements.get("move-to-after").textContent, /5h assigned/);
+  assert.deepEqual(Array.from(state.tasks, task => task.ownerId), ["member-a", "member-a", "member-a", "member-b"]);
+  elements.get("approve-move").fire("click");
+  assert.deepEqual(applied, ["task-1"]);
+  const after = core.calculateWorkloads(state);
+  assert.deepEqual(Array.from(after, load => load.assignedHours), [5, 5]);
+  assert.deepEqual(Array.from(after, load => load.percent), [62.5, 62.5]);
 });
 
 test("the Add task box button opens and closes the optional blank task form", () => {
@@ -69,9 +90,10 @@ test("the Add task box button opens and closes the optional blank task form", ()
   assert.equal(section.hidden, false);
   assert.equal(button.attributes["aria-expanded"], "true");
   assert.equal(elements.get("new-task-title").focused, true);
-  button.fire("click");
+  elements.get("reset-demo").fire("click");
   assert.equal(section.hidden, true);
   assert.equal(button.attributes["aria-expanded"], "false");
+  assert.match(elements.get("action-status").textContent, /8h for Member A and 2h for Member B/);
 });
 
 test("the common fixture suggests the first eligible 3h task without changing the owners", () => {
