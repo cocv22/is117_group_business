@@ -2,6 +2,17 @@
 
 FairLoad is a classroom demo for student project teams. Compare unfinished work with each member’s availability, review a reassignment, and save the fictional plan in your browser.
 
+## Review 4 — Improve
+
+- [Improve project record and Canvas submission link](https://cocv22.github.io/is117_group_business/improve.html#improve)
+- [Outside-team feedback and reviewer slider retry, issue #18](https://github.com/cocv22/is117_group_business/issues/18)
+- [Feedback-driven hour slider improvement, merged PR #25](https://github.com/cocv22/is117_group_business/pull/25)
+- [Review 4 full-task retest follow-up, issue #33](https://github.com/cocv22/is117_group_business/issues/33)
+
+**Launch choice: Version A.** A real outside student originally completed the uncoached task on both demos and preferred A's difficulty ratings. The student said hour selection was tedious, so both versions received easier sliders (PR #25). The same student retried **hour selection** and reported that it was easier. A full post-fix repetition of the entire 8h/2h → 5h/5h + Save Plan + reload task has **not** been separately documented and is tracked as pending in issue #33. The Improve page distinguishes this limit rather than inventing a full retest.
+
+The optional near-black/navy visual redesign is a team proposal, **not** part of the documented peer-requested slider fix. If implemented, it must be separately verified for contrast, focus visibility and mobile layout.
+
 ## Review 3 — Build A/B
 
 - [Build A/B project record and Canvas submission link](https://cocv22.github.io/is117_group_business/build.html#build)
