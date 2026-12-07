@@ -290,3 +290,17 @@ test("Version B keeps native keyboard controls and a single-column narrow previe
   assert.match(html, /id="new-task-hours" type="range"[^>]+min="0\.25"[^>]+max="8"[^>]+step="0\.25"/);
   assert.match(css, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.move-preview-grid\s*\{\s*grid-template-columns:\s*1fr;/);
 });
+
+test("task deletion focuses a visible control for both layouts", () => {
+  const source = fs.readFileSync(path.join(__dirname, "..", "version-a.js"), "utf8");
+  const htmlA = fs.readFileSync(path.join(__dirname, "..", "version-a.html"), "utf8");
+  const htmlB = fs.readFileSync(path.join(__dirname, "..", "version-b.html"), "utf8");
+  const start = source.indexOf('remove.addEventListener("click"');
+  const end = source.indexOf('    });', start);
+  assert.ok(start !== -1 && end > start, "task-removal handler exists");
+  const removalHandler = source.slice(start, end);
+  assert.match(removalHandler, /document\.getElementById\(isGuided \? "add-task-box" : "new-task-title"\)\.focus\(\)/);
+  assert.match(htmlA, /<input id="new-task-title"/);
+  assert.match(htmlB, /<button[^>]+id="add-task-box"[^>]*>/);
+  assert.match(htmlB, /<section[^>]+id="add-task-section"[^>]+hidden/);
+});
